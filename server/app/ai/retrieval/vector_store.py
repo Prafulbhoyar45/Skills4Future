@@ -9,6 +9,8 @@ No search orchestration here — just the store primitive returning scored candi
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -25,6 +27,14 @@ class VectorStore:
         self._session = session
         self._metric = metric
 
+    async def _active_kb_version_id(self):  # type: ignore[no-untyped-def]
+        """Resolve the published KB version (``is_active``)."""
+        from app.infrastructure.persistence.models.knowledge import KnowledgeBaseVersion
+
+        return (await self._session.execute(
+            select(KnowledgeBaseVersion.id).where(KnowledgeBaseVersion.is_active.is_(True))
+        )).scalars().first()
+
     async def similarity_search(
         self,
         query_vector: list[float],
@@ -32,6 +42,15 @@ class VectorStore:
         *,
         top_k: int,
     ) -> list[RetrievedChunk]:
+        # Immutable-version activation (RC3): when the caller does not pin a version, scope the
+        # search to the PUBLISHED version. Without this, `is_active` does not gate retrieval and
+        # archived versions stay searchable, so publishing a new KB version would have no effect
+        # and rollback would be meaningless. Ranking/ANN behaviour is unchanged — only the
+        # pre-filter scope. An explicitly supplied kb_version_id still wins (used by diagnostics).
+        if flt.kb_version_id is None:
+            active = await self._active_kb_version_id()
+            if active is not None:
+                flt = replace(flt, kb_version_id=active)
         distance = Embedding.vector.cosine_distance(query_vector).label("distance")
         stmt = (
             select(Chunk, ChunkMetadata, distance)

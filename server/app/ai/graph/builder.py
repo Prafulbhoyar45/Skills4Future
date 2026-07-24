@@ -46,7 +46,12 @@ def build_graph(deps: GraphDependencies):  # type: ignore[no-untyped-def]
         {"language_detection": "language_detection", "abstain": "abstain"},
     )
     g.add_edge("language_detection", "query_processing")
-    g.add_edge("query_processing", "retrieval")
+    # RC3 runtime security enforcement: pre-retrieval injection screening can divert to abstain,
+    # so a blocked request never reaches the vector store.
+    g.add_conditional_edges(
+        "query_processing", n.route_after_query_processing,
+        {"retrieval": "retrieval", "abstain": "abstain"},
+    )
     g.add_edge("retrieval", "reranking")
     g.add_edge("reranking", "grounding_validation")
     g.add_conditional_edges(

@@ -97,6 +97,9 @@ async def run_pipeline(deps: GraphDependencies, query: str, *, role: RoleType = 
         return await _abstain()
     state.update(await n.language_detection(state))
     state.update(await n.query_processing(state))
+    # RC3: pre-retrieval injection screening can divert to abstain (mirrors builder.py).
+    if n.route_after_query_processing(state) == "abstain":
+        return await _abstain()
     state.update(await n.retrieval(state))
     state.update(await n.reranking(state))
     state.update(await n.grounding_validation(state))

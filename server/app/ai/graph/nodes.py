@@ -22,7 +22,7 @@ from app.ai.contracts import (
 )
 from app.ai.graph.deps import GraphDependencies
 from app.ai.graph.state import GraphState
-from app.ai.guardrails import ValidationVerdict, build_abstention
+from app.ai.guardrails import PromptInjectionDetector, ValidationVerdict, build_abstention
 from app.ai.prompting import PromptVariables
 from app.ai.providers import GenerationParams, ProviderUnavailableError
 from app.infrastructure.persistence.enums import AnswerOutcome
@@ -74,7 +74,36 @@ class GraphNodes:
 
     async def query_processing(self, state: GraphState) -> GraphState:
         # Foundation: pass-through (reference resolution/condensation is a later enhancement).
-        return {"processed_query": state["query"]}
+        processed: GraphState = {"processed_query": state["query"]}
+
+        # --- RC3 runtime security enforcement: screen BEFORE retrieval -------------------------
+        # Blocking here (rather than after retrieval) means an injection attempt never reaches the
+        # vector store and no knowledge-base context is assembled for it. On detection the request
+        # follows the EXISTING abstention path — grounded-or-abstain is preserved and no answer is
+        # fabricated. Disable with GraphConfig.injection_enforcement_enabled = False.
+        if not getattr(self.d.config, "injection_enforcement_enabled", True):
+            return processed
+        detector = self.d.injection_detector or PromptInjectionDetector()
+        verdict = detector.detect(state["query"])
+        if verdict.detected:
+            # Audit trail: rule + severity, never the raw user text (avoids logging PII/payloads).
+            _log.warning(
+                "ai.security.injection_blocked",
+                extra={
+                    "event": "ai.security.injection_blocked",
+                    "rule": verdict.rule,
+                    "severity": verdict.severity.value if verdict.severity else None,
+                    "stage": "pre_retrieval",
+                    "action": "abstain",
+                },
+            )
+            # The abstain node records the abstention metric via the existing AIMetrics API.
+            return {
+                **processed,
+                "candidates": [],
+                "abstention_reason": AbstentionReason.UNSAFE,
+            }
+        return processed
 
     async def retrieval(self, state: GraphState) -> GraphState:
         # The approved KB is English (single-language corpus). The query embedding model is
@@ -254,6 +283,10 @@ class GraphNodes:
     # ---------- routing ----------
     def route_after_input(self, state: GraphState) -> str:
         return "abstain" if state.get("abstention_reason") else "language_detection"
+
+    def route_after_query_processing(self, state: GraphState) -> str:
+        """RC3: divert to abstain when pre-retrieval screening blocked the request."""
+        return "abstain" if state.get("abstention_reason") else "retrieval"
 
     def route_after_grounding(self, state: GraphState) -> str:
         return "prompt_building" if state.get("grounding_passed") else "abstain"

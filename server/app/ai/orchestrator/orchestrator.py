@@ -12,6 +12,8 @@ performed by the API layer's use-case in a later phase; the orchestrator returns
 
 from __future__ import annotations
 
+import os
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ai.citations import CitationGenerator, CitationResolver
@@ -103,6 +105,10 @@ def build_orchestrator(
             rerank_top_k=ai.rerank_top_k,
             max_context_tokens=ai.max_context_tokens,
             chat_model=ai.chat_model,
+            # RC3: runtime injection enforcement, operator-configurable without a code change.
+            injection_enforcement_enabled=(
+                os.getenv("S4F_AI_INJECTION_ENFORCE", "true").lower() != "false"
+            ),
         ),
     )
     return AIOrchestrator(deps)
