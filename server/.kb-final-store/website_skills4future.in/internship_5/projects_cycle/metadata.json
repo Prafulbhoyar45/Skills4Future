@@ -1,0 +1,21 @@
+{
+  "title": "Shell-Edunet Skills4Future AICTE Internship — Internship 5 — Projects & Cycle",
+  "language": "en",
+  "category": "program",
+  "page_type": "program",
+  "connector_version": "3.1.0",
+  "normalized_checksum": "6f3be5ff657dc8705d6b687cea6a101fa2208b5f5fa7440ba498b69a18880523",
+  "document_type": "Internship",
+  "internship_number": 5,
+  "projects": [
+    "Air Quality Index Prediction Model with Python",
+    "Analyzing Agricultural Productivity Across Indian States",
+    "Forest Fire Detection Using Deep learning",
+    "Power BI Driven Exhaustive Analysis of Indian Agriculture Sector"
+  ],
+  "tracks": [
+    "Data Analytics (Power BI)",
+    "AI/ML (Python)"
+  ],
+  "source_url": "https://skills4future.in/internship5"
+}

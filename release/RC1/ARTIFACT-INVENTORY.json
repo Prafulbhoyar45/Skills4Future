@@ -1,0 +1,14 @@
+{
+  "ci_workflows": 4,
+  "client_ts_files": 100,
+  "docs": 99,
+  "golden_cases_files": 2,
+  "key_entrypoints": {
+    "arch_check": "scripts/arch_check.py",
+    "client_root": "client/app/layout.tsx",
+    "release_gate": "evaluation/harness/release_gate.py",
+    "server_asgi": "server/app/main.py"
+  },
+  "phase_exit_reports": 9,
+  "server_python_files": 211
+}

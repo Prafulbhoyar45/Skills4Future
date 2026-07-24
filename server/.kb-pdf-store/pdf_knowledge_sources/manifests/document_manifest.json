@@ -1,0 +1,115 @@
+{
+  "job_id": "job-f85a7a96c3a0",
+  "connector_id": "pdf:knowledge_sources",
+  "count": 9,
+  "documents": [
+    {
+      "document_id": "3b61f770618944ce701e3e7c",
+      "canonical_url": "pdf://knowledge_sources/website/capstone_stories/capstone_project_v1.pdf",
+      "title": "Skills4Future Capstone Project Stories",
+      "page_type": "program",
+      "category": "program",
+      "language": "en",
+      "normalized_checksum": "a9e73cddbbca50b61b5732692e8ae1000a7ac1a23af5c5b5cdc31ca984916177",
+      "word_count": 363,
+      "approval_state": "draft",
+      "path": "3b61f770618944ce701e3e7c/"
+    },
+    {
+      "document_id": "ec4c1fb763556d31f2e8a1de",
+      "canonical_url": "pdf://knowledge_sources/website/faculty_development_program/faculty_development_program_2_v1.pdf",
+      "title": "Faculty Development Program (Part 2)",
+      "page_type": "program",
+      "category": "program",
+      "language": "en",
+      "normalized_checksum": "a63422f8714915376900ce19192ddd8de0b61971a8835e06414570b4b9553471",
+      "word_count": 338,
+      "approval_state": "draft",
+      "path": "ec4c1fb763556d31f2e8a1de/"
+    },
+    {
+      "document_id": "0e9abf8a3bdf7e445471a30a",
+      "canonical_url": "pdf://knowledge_sources/website/home/home_page_overview_v1.pdf",
+      "title": "Skills4Future Homepage Overview",
+      "page_type": "homepage",
+      "category": "program",
+      "language": "en",
+      "normalized_checksum": "8de3616695637291e2b66ccd617663ee2f83b31b0603d3913937a1543ab98db7",
+      "word_count": 255,
+      "approval_state": "draft",
+      "path": "0e9abf8a3bdf7e445471a30a/"
+    },
+    {
+      "document_id": "5675db71d2f8d131b5a71804",
+      "canonical_url": "pdf://knowledge_sources/website/impact_stories/impact_stories_v1.pdf",
+      "title": "Skills4Future Impact Stories",
+      "page_type": "program",
+      "category": "program",
+      "language": "en",
+      "normalized_checksum": "8e66cee29fb416c878b8cb076c2b9df182e4130488144c080cda83d8956731a3",
+      "word_count": 383,
+      "approval_state": "draft",
+      "path": "5675db71d2f8d131b5a71804/"
+    },
+    {
+      "document_id": "5ee0dd1cd9d6ea11d4a9231a",
+      "canonical_url": "pdf://knowledge_sources/website/internships/internship_1/internship_1_v1.pdf",
+      "title": "Internship 1",
+      "page_type": "program",
+      "category": "program",
+      "language": "en",
+      "normalized_checksum": "31835a0cb1beee5b55fac29baf7b217a5fae77684d48227873348568c482cdbf",
+      "word_count": 4060,
+      "approval_state": "draft",
+      "path": "5ee0dd1cd9d6ea11d4a9231a/"
+    },
+    {
+      "document_id": "3d37057d455b1c509c3091a8",
+      "canonical_url": "pdf://knowledge_sources/website/internships/internship_2/internship_2_v1.pdf",
+      "title": "Internship 2",
+      "page_type": "program",
+      "category": "program",
+      "language": "en",
+      "normalized_checksum": "7d484a2e10348218adb9ae6e7374e3aa5b16960290c8c43df34553c560ac0e94",
+      "word_count": 348,
+      "approval_state": "draft",
+      "path": "3d37057d455b1c509c3091a8/"
+    },
+    {
+      "document_id": "a16205d7e04ed8cf9a47380f",
+      "canonical_url": "pdf://knowledge_sources/website/internships/internship_3/internship_3_v1.pdf",
+      "title": "Internship 3",
+      "page_type": "program",
+      "category": "program",
+      "language": "en",
+      "normalized_checksum": "03b3abbb444a6bda48e6effb9eaca1056fbb85e63874741b1e2881d379f6174e",
+      "word_count": 787,
+      "approval_state": "draft",
+      "path": "a16205d7e04ed8cf9a47380f/"
+    },
+    {
+      "document_id": "e85d28c53d7a9e3ec2398cc7",
+      "canonical_url": "pdf://knowledge_sources/website/program_partners/program_partners_v1.pdf",
+      "title": "Skills4Future Program Partners",
+      "page_type": "about",
+      "category": "about",
+      "language": "en",
+      "normalized_checksum": "91dbfa96f9c8d01faa9b41bf5974292417c10daff817dac47cddc78a7464a49e",
+      "word_count": 298,
+      "approval_state": "draft",
+      "path": "e85d28c53d7a9e3ec2398cc7/"
+    },
+    {
+      "document_id": "6ee7af950b01ff3e26ebfbff",
+      "canonical_url": "pdf://knowledge_sources/website/student_development_program/student_development_program_v1.pdf",
+      "title": "Student Development Program",
+      "page_type": "program",
+      "category": "program",
+      "language": "en",
+      "normalized_checksum": "fae8226620c00424ea9bacaaa964bd729ee7f470de11651436e3eff0106aa843",
+      "word_count": 250,
+      "approval_state": "draft",
+      "path": "6ee7af950b01ff3e26ebfbff/"
+    }
+  ]
+}

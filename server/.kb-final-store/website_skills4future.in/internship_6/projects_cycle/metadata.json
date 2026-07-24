@@ -1,0 +1,22 @@
+{
+  "title": "Shell-Edunet Skills4Future AICTE Internship — Internship 6 — Projects & Cycle",
+  "language": "en",
+  "category": "program",
+  "page_type": "program",
+  "connector_version": "3.1.0",
+  "normalized_checksum": "4a07c2d0278bd89c6da54fd3112b3cbe2e6f5dd7fabd0756987889a89807d29f",
+  "document_type": "Internship",
+  "internship_number": 6,
+  "projects": [
+    "Analyzing Agricultural Productivity Across Indian States using Power BI",
+    "Crop and Fertilizer Recommendation System using Machine Learning",
+    "Energy consumption trend analysis using Power BI",
+    "Forest Fire Detection Using Deep Learning",
+    "Plant Disease Detection System for Sustainable Agriculture"
+  ],
+  "tracks": [
+    "Data Analytics (Power BI)",
+    "AI/ML (Python)"
+  ],
+  "source_url": "https://skills4future.in/internship6"
+}

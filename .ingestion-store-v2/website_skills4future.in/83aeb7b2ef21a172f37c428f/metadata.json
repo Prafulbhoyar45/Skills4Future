@@ -1,0 +1,42 @@
+{
+  "document_id": "83aeb7b2ef21a172f37c428f",
+  "source": "website:skills4future.in",
+  "url": "https://skills4future.in/gallery",
+  "canonical_url": "https://skills4future.in/gallery",
+  "title": "Gallery | Skills4Future Program",
+  "language": "en",
+  "page_type": "program",
+  "category": "program",
+  "section": null,
+  "subsection": null,
+  "markdown": "# Gallery | Skills4Future Program\n\n![Group picture of NSTI students](images/gallery-thumb/Lab inauguration at GEC, Surat.jpeg)\n",
+  "raw_checksum": "5ac1b269e262b8193cc2a31527dff3191743eeebbc125f33c07290802770be63",
+  "normalized_checksum": "7f892fe37827a31e021cb5398a7f0b0c3c057ed0e9d6480fd927c2d06cb64648",
+  "last_modified": null,
+  "discovered_at": "2026-07-22T13:12:14.709381+00:00",
+  "knowledge_version": null,
+  "approval_state": "draft",
+  "connector_version": "3.1.0",
+  "metadata": {
+    "category": "program",
+    "language": "en",
+    "keywords": [
+      "gallery",
+      "skills",
+      "future",
+      "program",
+      "group",
+      "picture",
+      "nsti",
+      "students",
+      "images",
+      "gallery-thumb",
+      "lab",
+      "inauguration"
+    ],
+    "reading_time_minutes": 1,
+    "word_count": 14,
+    "program": "Skills4Future",
+    "course": null
+  }
+}

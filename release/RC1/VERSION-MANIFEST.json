@@ -1,0 +1,31 @@
+{
+  "architecture_baseline": "v1.0 (frozen, ARB-approved)",
+  "components": {
+    "api_contract": "v1 (/api/v1)",
+    "client": {
+      "name": "skills4future-client",
+      "node": ">=20 <21",
+      "version": "0.1.0"
+    },
+    "evaluation_gate": "gate-v1 (thresholds TBC OI-3)",
+    "golden_dataset": "golden/v1 (seed; TBC OI-1/OI-8)",
+    "server": {
+      "name": "skills4future-server",
+      "python": ">=3.12,<3.13",
+      "version": "0.1.0"
+    }
+  },
+  "phases_completed": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9"
+  ],
+  "product": "Skills4Future AI Chat Agent",
+  "release": "RC1"
+}

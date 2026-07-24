@@ -1,0 +1,18 @@
+{
+  "id": "capstone_project",
+  "title": "Skills4Future Capstone Project Stories",
+  "version": "1.0",
+  "document_type": "capstone",
+  "language": "en",
+  "priority": "medium",
+  "source": "https://skills4future.in",
+  "topics": [
+    "capstone",
+    "projects",
+    "showcase"
+  ],
+  "chunk_strategy": {
+    "size": 1000,
+    "overlap": 150
+  }
+}

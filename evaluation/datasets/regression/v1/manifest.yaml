@@ -1,0 +1,5 @@
+dataset: regression
+version: 1
+created: "2026-07-17"
+purpose: "Locked past-failure cases — must never recur (AIEO §6)."
+files: ["cases.jsonl"]

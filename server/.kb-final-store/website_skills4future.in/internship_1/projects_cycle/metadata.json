@@ -1,0 +1,22 @@
+{
+  "title": "Shell-Edunet Skills4Future AICTE Internship — Internship 1 — Projects & Cycle",
+  "language": "en",
+  "category": "program",
+  "page_type": "program",
+  "connector_version": "3.1.0",
+  "normalized_checksum": "04bd9f2505b7f9ecac6e56985b276e5a7b06a6cd51fe65e783abb89682fccc86",
+  "document_type": "Internship",
+  "internship_number": 1,
+  "projects": [
+    "Air Quality Index Prediction Model with Python",
+    "Energy Consumption Trend Analysis with Power BI",
+    "Healthcare Prediction on Diabetic Patients using Python",
+    "Power BI Driven Exhaustive Analysis of Indian Agriculture Sector",
+    "Waste Classification Model using Image Processing and Python"
+  ],
+  "tracks": [
+    "Data Analytics (Power BI)",
+    "AI/ML (Python)"
+  ],
+  "source_url": "https://skills4future.in/internship"
+}

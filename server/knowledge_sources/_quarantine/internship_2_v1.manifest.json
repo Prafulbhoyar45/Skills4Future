@@ -1,0 +1,20 @@
+{
+  "id": "internship_2",
+  "title": "Internship 2",
+  "version": "1.0",
+  "document_type": "internship",
+  "language": "en",
+  "priority": "high",
+  "source": "https://skills4future.in/internship2",
+  "topics": [
+    "internship",
+    "cohort-2",
+    "projects",
+    "weekly-tasks",
+    "eligibility"
+  ],
+  "chunk_strategy": {
+    "size": 1000,
+    "overlap": 150
+  }
+}

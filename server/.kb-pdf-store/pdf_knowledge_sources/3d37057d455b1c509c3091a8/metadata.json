@@ -1,0 +1,42 @@
+{
+  "document_id": "3d37057d455b1c509c3091a8",
+  "source": "pdf:knowledge_sources",
+  "url": "pdf://knowledge_sources/website/internships/internship_2/internship_2_v1.pdf",
+  "canonical_url": "pdf://knowledge_sources/website/internships/internship_2/internship_2_v1.pdf",
+  "title": "Internship 2",
+  "language": "en",
+  "page_type": "program",
+  "category": "program",
+  "section": null,
+  "subsection": null,
+  "markdown": "# Internship 2\n\nSkills4Future Internship Knowledge Base  (Compiled) This PDF consolidates the internship information you provided across Internships 1–6. It includes the recurring structure used by Skills4Future programs: Common Internship Structure • Internship overview, objectives, eligibility, benefits, timeline and weekly workflow. • Data Analytics (Power BI) project track. • AI/ML project track. • Weekly milestones (Week 1–Week 4/5 depending on batch). • Submission guidelines (Word/PDF, PBIX, IPYNB, PPT, GitHub Repository links, Google Forms). Internship 1 Data Analytics: Energy Consumption Trend Analysis, Exhaustive Analysis of Indian Agriculture Sector. AI/ML: Healthcare Prediction on Diabetic Patients, Waste Classification using Image Processing, Air Quality Index Prediction. Internship 2 Data Analytics: Energy Consumption Trend Analysis, Trends of Email Marketing in India. AI/ML: Chatbot using NLP, Plant Disease Detection, Prediction of Disease Outbreaks. Internship 3 Data Analytics: Exhaustive Analysis of Indian Agriculture Sector, Sustainable Supply Chain Dashboard. AI/ML: Solar Power Output Prediction, Plastic Waste Classification CNN, Crop & Fertilizer Recommendation. Internship 4 Data Analytics: Exhaustive Analysis of Indian Agriculture Sector, Sustainable Supply Chain Dashboard. AI/ML: Plant Disease Detection, Healthcare Prediction, AQI Prediction. Internship 5 Data Analytics: Agricultural Productivity Across Indian States, Carbon Footprint Dashboard. AI/ML: Animal Recognition, Forest Fire Detection, Wind Power Forecasting. Internship 6 Data Analytics: Agricultural Productivity Across Indian States, Energy Consumption\n\nTrend Analysis. AI/ML: Crop & Fertilizer Recommendation, Forest Fire Detection, Plant Disease Detection. Weekly Workflow (Common) Week 1: Project planning, data collection, preprocessing, EDA, modeling preparation. Week 2: DAX/model building, feature engineering, visualization/model training. Week 3: Dashboard/model optimization, evaluation, testing, formatting, documentation, PPT. Week 4/5: Mock presentation and final presentation before experts. Submission Requirements • Word/PDF documentation • Power BI (.pbix) • Jupyter Notebook (.ipynb) • Python (.py) • PPT presentation • GitHub Repository links (where applicable) • Google Form submission links (batch specific) Note: The original content you shared contains dozens of Google Form URLs and repeated weekly instructions across internships. This compiled document summarizes all provided knowledge into a structured reference suitable for use as a Knowledge Base overview. For RAG ingestion, the detailed source content should be split into semantic markdown documents rather than a single PDF.\n",
+  "raw_checksum": "f0841527c72b921a30d4422f9f435c58d6a328a25cbbf57f2e1ad949f0ed875a",
+  "normalized_checksum": "7d484a2e10348218adb9ae6e7374e3aa5b16960290c8c43df34553c560ac0e94",
+  "last_modified": "2026-07-23T06:28:21.986210+00:00",
+  "discovered_at": "2026-07-24T07:17:27.447279+00:00",
+  "knowledge_version": null,
+  "approval_state": "draft",
+  "connector_version": "3.1.0",
+  "metadata": {
+    "category": "program",
+    "language": "en",
+    "keywords": [
+      "internship",
+      "data",
+      "analytics",
+      "week",
+      "analysis",
+      "prediction",
+      "indian",
+      "detection",
+      "pdf",
+      "across",
+      "weekly",
+      "power"
+    ],
+    "reading_time_minutes": 2,
+    "word_count": 348,
+    "program": "Skills4Future",
+    "course": null
+  }
+}

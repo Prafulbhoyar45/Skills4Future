@@ -1,0 +1,41 @@
+{
+  "document_id": "17417261d0c1b4fa447a2760",
+  "source": "website:skills4future.in",
+  "url": "https://skills4future.in/program-partners",
+  "canonical_url": "https://skills4future.in/program-partners",
+  "title": "Program Partners | Skills4Future Program",
+  "language": "en",
+  "page_type": "program",
+  "category": "program",
+  "section": null,
+  "subsection": null,
+  "markdown": "# Program Partners | Skills4Future Program\n\n### About Shell\n\n![Edunet Foundation](images/edunet-partners-logo.jpg)\n\n### About Edunet Foundation\n",
+  "raw_checksum": "d3bdc06f6d611d9a9b58978fdfb55a887119c7245cb787ad30272ea4350fc02e",
+  "normalized_checksum": "fc1c0a27156dc0939b94e03f94bbb9a0cb5ae843e9625d6505a8389cc6bf134c",
+  "last_modified": null,
+  "discovered_at": "2026-07-22T13:12:13.974678+00:00",
+  "knowledge_version": null,
+  "approval_state": "draft",
+  "connector_version": "3.1.0",
+  "metadata": {
+    "category": "program",
+    "language": "en",
+    "keywords": [
+      "program",
+      "partners",
+      "skills",
+      "future",
+      "about",
+      "edunet",
+      "foundation",
+      "shell",
+      "images",
+      "edunet-partners-logo",
+      "jpg"
+    ],
+    "reading_time_minutes": 1,
+    "word_count": 15,
+    "program": "Skills4Future",
+    "course": null
+  }
+}

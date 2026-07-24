@@ -1,0 +1,12 @@
+{
+  "job_id": "job-c85f38c033b8",
+  "connector_id": "website:skills4future.in",
+  "root_url": "https://skills4future.in/beneficiary-coverage",
+  "domain": "skills4future.in",
+  "started_at": "2026-07-22T13:12:12.925863+00:00",
+  "finished_at": "2026-07-22T13:12:25.299628+00:00",
+  "urls_discovered": 28,
+  "urls_visited": 28,
+  "pages_fetched": 23,
+  "pages_skipped": 0
+}

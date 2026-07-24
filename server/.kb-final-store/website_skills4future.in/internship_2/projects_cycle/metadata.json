@@ -1,0 +1,22 @@
+{
+  "title": "Shell-Edunet Skills4Future AICTE Internship — Internship 2 — Projects & Cycle",
+  "language": "en",
+  "category": "program",
+  "page_type": "program",
+  "connector_version": "3.1.0",
+  "normalized_checksum": "78ff336c5113be09b7f71c47bd597f76d2bae58e09255a824011ca9def07ec0b",
+  "document_type": "Internship",
+  "internship_number": 2,
+  "projects": [
+    "Energy Consumption Trend Analysis with Power BI",
+    "Implementation of Chatbot using NLP",
+    "Plant Disease Detection System for Sustainable Agriculture",
+    "Prediction of Disease Outbreak Prediction using Machine Learning",
+    "Trends of Email Marketing in India Using Power BI"
+  ],
+  "tracks": [
+    "Data Analytics (Power BI)",
+    "AI/ML (Python)"
+  ],
+  "source_url": "https://skills4future.in/internship2"
+}

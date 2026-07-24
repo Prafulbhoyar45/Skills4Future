@@ -1,0 +1,39 @@
+# Normalize line endings across Windows/macOS/Linux (platform: win32 primary).
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell scripts must stay LF (executed in CI on Linux)
+*.sh text eol=lf
+
+# Explicit text types
+*.py    text eol=lf
+*.ts    text eol=lf
+*.tsx   text eol=lf
+*.js    text eol=lf
+*.json  text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.md    text eol=lf
+*.toml  text eol=lf
+*.cfg   text eol=lf
+Dockerfile text eol=lf
+
+# Binaries
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+
+# Generated contract artifacts — mark so diffs are collapsed in review
+shared-contracts/generated/** linguist-generated=true
+
+# Keep lockfiles in diffs but treat as generated for language stats
+package-lock.json linguist-generated=true

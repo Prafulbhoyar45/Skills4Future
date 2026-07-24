@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GoldenEvaluationCase",
+  "description": "One evaluation case (AIEO §6/§8). Ground truth for the grounded-or-abstain contract.",
+  "type": "object",
+  "required": ["id", "language", "role", "question", "expected_outcome"],
+  "properties": {
+    "id": { "type": "string" },
+    "language": { "type": "string", "description": "ISO code" },
+    "role": { "type": "string", "enum": ["student", "trainer", "administrator", "stakeholder", "support_agent"] },
+    "category": { "type": "string", "enum": ["grounded", "abstain", "multilingual", "edge", "negative", "injection", "role_scope", "freshness", "regression"] },
+    "question": { "type": "string" },
+    "expected_outcome": { "type": "string", "enum": ["answered", "abstained", "refused"] },
+    "expected_answer_contains": { "type": "array", "items": { "type": "string" }, "description": "Substrings a grounded answer must contain (accuracy)" },
+    "must_not_contain": { "type": "array", "items": { "type": "string" }, "description": "Fabrication tripwires" },
+    "expected_citation_doc_ids": { "type": "array", "items": { "type": "string" } },
+    "expected_min_confidence": { "type": "number" },
+    "expected_max_confidence": { "type": "number" },
+    "notes": { "type": "string" }
+  }
+}

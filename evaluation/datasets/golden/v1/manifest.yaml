@@ -1,0 +1,13 @@
+# Golden dataset manifest (AIEO §11 dataset versioning).
+dataset: golden
+version: 1
+created: "2026-07-17"
+owner: "AI + Content (Responsible-AI Board)"
+languages: ["en"]           # [TBC OI-1] — expands when the language set is ratified
+embedding_model: "TBC"      # [TBC OI-8] — dataset citations validated once model is fixed
+status: "seed"              # seed cases only; expanded before go-live (AC-11)
+files:
+  - cases.jsonl
+notes: >
+  Seed golden set for the grounded-or-abstain contract. NOT executed in this phase
+  (framework only, per Phase 2.8 spec). Numeric thresholds are [TBC OI-3].

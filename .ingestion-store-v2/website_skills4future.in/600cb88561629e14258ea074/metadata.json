@@ -1,0 +1,42 @@
+{
+  "document_id": "600cb88561629e14258ea074",
+  "source": "website:skills4future.in",
+  "url": "https://skills4future.in/beneficiary-coverage",
+  "canonical_url": "https://skills4future.in/beneficiary-coverage",
+  "title": "Beneficiary Coverage | Skills4Future Program",
+  "language": "en",
+  "page_type": "program",
+  "category": "program",
+  "section": null,
+  "subsection": null,
+  "markdown": "# Beneficiary Coverage | Skills4Future Program\n\n### Overall Outreach-FY 2025-2026\n\n| Course type | Target number | Colleges onboarded | Trained | In-training |\n| --- | --- | --- | --- | --- |\n| Advanced | 5000 | 51 | 4468 | 1039 |\n| Foundation | 30000 | 1785 | 24,266 | 227 |\n| Total | 35000 | 1,834 | 28,710 | 1,266 |\n\n| Course type | Target number | Colleges onboarded | Trained | In-training |\n| --- | --- | --- | --- | --- |\n| FDP | 500 | 12 | 508 | 61 |\n\n### Overall Outreach-FY 2024-2025\n\n| Course type | Target number | Colleges onboarded | Trained |\n| --- | --- | --- | --- |\n| Advanced | 5000 | 32 | 2135 |\n| Foundation | 30000 | 1440 | 27,486 |\n| Total | 35000 | 1472 | 29621 |\n\n| Course type | Target number | Colleges onboarded | Trained |\n| --- | --- | --- | --- |\n| FDP | 500 | 7 | 390 |\n",
+  "raw_checksum": "df15f81e7da32afdf87c1d625c15ba0067f92b59c63f629a999e665651033bcf",
+  "normalized_checksum": "0378be3f7f3b8cde2f188c60fbe7d325699ca5ea01fa86548bc53ab7915f2f66",
+  "last_modified": null,
+  "discovered_at": "2026-07-22T13:12:13.104146+00:00",
+  "knowledge_version": null,
+  "approval_state": "draft",
+  "connector_version": "3.1.0",
+  "metadata": {
+    "category": "program",
+    "language": "en",
+    "keywords": [
+      "course",
+      "type",
+      "target",
+      "number",
+      "colleges",
+      "onboarded",
+      "trained",
+      "beneficiary",
+      "coverage",
+      "skills",
+      "future",
+      "program"
+    ],
+    "reading_time_minutes": 1,
+    "word_count": 186,
+    "program": "Skills4Future",
+    "course": null
+  }
+}

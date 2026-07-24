@@ -1,0 +1,24 @@
+{
+  "folders": [
+    { "name": "root", "path": "." },
+    { "name": "server", "path": "server" },
+    { "name": "client", "path": "client" },
+    { "name": "docs", "path": "docs" }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.ruff_cache": true,
+      "**/.mypy_cache": true
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "charliermarsh.ruff",
+      "ms-python.python",
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "bradlc.vscode-tailwindcss"
+    ]
+  }
+}

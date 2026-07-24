@@ -1,0 +1,42 @@
+{
+  "document_id": "d302fca4d596e12272270eda",
+  "source": "website:skills4future.in",
+  "url": "https://skills4future.in/fdp",
+  "canonical_url": "https://skills4future.in/fdp",
+  "title": "Faculty Development Program | Skills4Future Program",
+  "language": "en",
+  "page_type": "program",
+  "category": "program",
+  "section": null,
+  "subsection": null,
+  "markdown": "# Faculty Development Program | Skills4Future Program\n\nThe Faculty Development Program (FDP) is a key component of the Skills4Future initiative, a partnership between Shell India Markets Private Limited and the Edunet Foundation, aimed at upskilling faculty from engineering institutions in Tamil Nadu, Karnataka, Maharashtra, and Gujarat. Focused on Green Skills and Artificial Intelligence, the FDP is designed to equip educators with the knowledge and tools necessary to teach emerging technologies critical for the future workforce. With a projected 20 million green jobs by 2030, the FDP helps faculty integrate these essential topics into curricula—thereby improving student employability and preparing them for in-demand careers. By providing support and resources, trained faculty members play a vital role in bridging the gap between academic learning and industry needs, empowering students to succeed in a rapidly evolving job market.\n\n### Faculty Streams\n\n###### Engineering\n\n- Hands-On Training: Delivered primarily through classroom settings, the program provides practical, experiential learning opportunities for faculty.\n- Comprehensive Training Duration: The program spans 3-5 days with approximately 20 hours of intensive training, accommodating the availability of teachers while ensuring thorough coverage of essential content.\n- Expert Facilitation: Each training session is led by a master trainer, ensuring effective delivery and personalized attention for all participants.\n\n### Course offered\n\nGreen Skills and Artificial Intelligence\n\n### Mode of Training\n\nWorkshop mode through master trainer at your institution\n\n### Training Duration\n\n20 hours of training spread across 3-5 days\n\n### FDP Outcome:\n\n- To bridge the industry-academia gap by focusing on the latest technology trends.\n- Exposure to different concepts, tools and algorithms in building intelligent systems through experiential learning.\n- Equip themselves with knowledge in areas of Data Visualization, AI, ML and Power BI.\n\n### Program Benefits:\n\n- Certification: Participants will be provided joint Free certification from Shell and Edunet foundation\n- Professional Growth and Development: Participants will acquire advanced teaching methodologies and the latest knowledge in emerging technologies, earning a certification that enhances their professional credentials and recognition.\n- Increased Teaching Effectiveness: Engage in hands-on training and gain access to extensive resources, enabling the application of new skills and innovative practices that enhance student engagement and outcomes.\n- Long-Term Impact on Educational Institutions: Develop local experts who sustain the program’s impact, create a network for ongoing skill transfer, and support institutions in achieving their educational goals with high-quality teaching.\n- Enhanced Knowledge and Skillset: Enhance teaching confidence, foster innovation in pedagogy, and empower faculty to drive positive change within educational institutions.\n\n### Program Content:\n\nTechnical Skill Development\n\nPedagogical Techniques\n\nSustainability and Green Technologies\n\nPost-Training Support\n\n#### Course Outline:\n\n| Sl. No. | Module | Units |\n| --- | --- | --- |\n|  | Green Skilling and Sustainability | Overview of sustainability: Definitions and Importance. Green skilling and its importance in the context of sustainability. Green Entrepreneur |\n| 2 | Data Analytics with Python | Numerical Python - NumPy Pandas (Data Manipulation and data analysis) |\n| 3. | Machine Learning Algorithms | Introduction – Machine Learning – Supervised, unsupervised ML Linear Machine learning model (linear regression/ logistic regression and it's Evaluation matrices). Dimensionality Reduction Techniques (PCA) Ensemble Machine learning models |\n| 4. | Deep Learning | Neural Networks – Neurons, Loss Functions, Weights Gradient Descent and Back propagation Convolutional Neural Network |\n| 5. | Computer Vision | Open cv and Keras Hand gesture Recognition Media pipe Library |\n| 6. | Generative AI and LLM | Overview of Large Language Models (LLMs) and their capabilities. Exploring pre-trained models like GPT-3/4 and their applications. |\n\n### Program Prerequisites:\n\n#### Hardware requirement:\n\n- Computer /laptop with 1:1 faculty to computer ratio\n- Dedicated Classroom / Lab for the session\n- High Speed Internet Access with 150 MBPS Speed\n- Computers/Desktop with required configuration - 8 GB RAM, Min i3 12th Gen Processor, 256 GB SSD / 512 GB HDD\n- Projector or Large Display Screen\n\n#### Software and tools requirement:\n\n- Visual Studio Code: https://code.visualstudio.com/download\n- Anaconda Navigator: Anaconda Navigator :: Anaconda.org\n- Git: For source code management. Git (git-scm.com)\n- GitHub: For collaboration, backup, and other source control management features: https://github.com/\n- GitHub Co-Pilot ( https://github.com/features/copilot )\n- Data Analysis and Machine Learning Libraries: NumPy, Pandas, Scikit-Learn, TensorFlow/ Keras, OpenCV.\n",
+  "raw_checksum": "fa5db628addda40c2054ff82db3001ec1d4321619a69c88b6b24818c4edb9958",
+  "normalized_checksum": "dd3a2da526e94231aa914088ccced874a58ef62056330b9500fddfb811e7ff6f",
+  "last_modified": null,
+  "discovered_at": "2026-07-22T13:12:13.839262+00:00",
+  "knowledge_version": null,
+  "approval_state": "draft",
+  "connector_version": "3.1.0",
+  "metadata": {
+    "category": "program",
+    "language": "en",
+    "keywords": [
+      "program",
+      "faculty",
+      "learning",
+      "training",
+      "green",
+      "skills",
+      "development",
+      "data",
+      "machine",
+      "future",
+      "fdp",
+      "institutions"
+    ],
+    "reading_time_minutes": 4,
+    "word_count": 704,
+    "program": "Skills4Future",
+    "course": null
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "job_id": "job-c85f38c033b8",
+  "count": 5,
+  "errors": [
+    {
+      "url": "https://skills4future.in/impact-stories",
+      "stage": "validate",
+      "error": "content too short (<120 chars)"
+    },
+    {
+      "url": "https://skills4future.in/regional-showcase",
+      "stage": "validate",
+      "error": "content too short (<120 chars)"
+    },
+    {
+      "url": "https://skills4future.in/advanced-student-registration",
+      "stage": "validate",
+      "error": "content too short (<120 chars)"
+    },
+    {
+      "url": "https://skills4future.in/foundation-student-registration",
+      "stage": "validate",
+      "error": "content too short (<120 chars)"
+    },
+    {
+      "url": "https://skills4future.in/fdp-registration/batch_code",
+      "stage": "validate",
+      "error": "content too short (<120 chars)"
+    }
+  ]
+}

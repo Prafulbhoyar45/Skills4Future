@@ -1,0 +1,42 @@
+{
+  "document_id": "6ee7af950b01ff3e26ebfbff",
+  "source": "pdf:knowledge_sources",
+  "url": "pdf://knowledge_sources/website/student_development_program/student_development_program_v1.pdf",
+  "canonical_url": "pdf://knowledge_sources/website/student_development_program/student_development_program_v1.pdf",
+  "title": "Student Development Program",
+  "language": "en",
+  "page_type": "program",
+  "category": "program",
+  "section": null,
+  "subsection": null,
+  "markdown": "# Student Development Program\n\nRegister here for Advanced course  Register here for Foundation course  Eligibility Criteria To apply for the Advanced course, you must: Be 18 years or older Enrolled in the pre-final and final year of Engineering related to Computer engineering, IT, Electronics and communication, Electrical engineering, Mechatronics, Data Science Be willing to pursue a career in Green skills and Artificial Intelligence Commit to the required hours for the program in addition to regular academics Have basic computer operating and programming skills as relevant Have access to a computer or laptop with an internet connection, either personally or through your institution To apply for Foundation course, you must: Be 17 years or older Be enrolled in year 2, 3 or 4 of Engineering degree in CS, IT, Electronics, Mechatronics, or a related field Commit to the required hours for the program in addition to regular academics Have access to a computer or laptop with an internet connection, either personally or through your institution\n\nAbout Course The program aims to enhance employability by equipping students with essential Green skills using Data Analytics and AI technologies, focusing on practical experience in these emerging fields to prepare them for future career opportunities in rapidly changing industries. Supported by Shell India Markets Private Limited with Edunet Foundation as the implementation partner Quick Links  About Program  Program Partners  Impact Stories  Gallery  FAQs  Contact Get In Touch  skills4future@edunetfoundation.org Copyright © 2026 Edunet Foundation. All rights reserved.\n",
+  "raw_checksum": "6097a4ac589f29f76a6921c65866ce4f2baebff4f80a00c6f9f82be6a10f3e0a",
+  "normalized_checksum": "fae8226620c00424ea9bacaaa964bd729ee7f470de11651436e3eff0106aa843",
+  "last_modified": "2026-07-23T06:44:26.437274+00:00",
+  "discovered_at": "2026-07-24T07:17:27.900403+00:00",
+  "knowledge_version": null,
+  "approval_state": "draft",
+  "connector_version": "3.1.0",
+  "metadata": {
+    "category": "program",
+    "language": "en",
+    "keywords": [
+      "program",
+      "course",
+      "foundation",
+      "engineering",
+      "computer",
+      "skills",
+      "student",
+      "development",
+      "register",
+      "here",
+      "advanced",
+      "apply"
+    ],
+    "reading_time_minutes": 1,
+    "word_count": 250,
+    "program": "Skills4Future",
+    "course": null
+  }
+}

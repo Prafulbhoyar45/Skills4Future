@@ -1,0 +1,80 @@
+{
+  "release": "RC1",
+  "offline_gates": {
+    "passed": 7,
+    "total": 7
+  },
+  "all_offline_passed": true,
+  "results": [
+    {
+      "gate": "architecture_fitness",
+      "status": "PASS",
+      "detail": "arch-check PASSED: architecture invariants hold."
+    },
+    {
+      "gate": "python_compile",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "gate": "scorer_tests",
+      "status": "PASS",
+      "detail": "4/4 passed"
+    },
+    {
+      "gate": "eval_gate_machinery",
+      "status": "PASS",
+      "detail": "10 cases; gate blocks non-performing = True"
+    },
+    {
+      "gate": "no_blocker_todos",
+      "status": "PASS",
+      "detail": "0 blocker markers"
+    },
+    {
+      "gate": "frontend_zero_ai",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "gate": "secret_hygiene",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "gate": "server_lint_type_test",
+      "status": "DEFERRED",
+      "detail": "cd server && ruff check . && mypy app && pytest (Postgres service)"
+    },
+    {
+      "gate": "client_build",
+      "status": "DEFERRED",
+      "detail": "cd client && npm ci && npm run check && npm run build"
+    },
+    {
+      "gate": "docker_build",
+      "status": "DEFERRED",
+      "detail": "docker build server && docker build client"
+    },
+    {
+      "gate": "openapi_validation",
+      "status": "DEFERRED",
+      "detail": "generate + validate OpenAPI 3.1 from FastAPI app"
+    },
+    {
+      "gate": "dependency_audit",
+      "status": "DEFERRED",
+      "detail": "pip-audit + npm audit (security.yml)"
+    },
+    {
+      "gate": "db_integration_and_eval_live",
+      "status": "DEFERRED",
+      "detail": "S4F_RUN_DB_TESTS=true pytest + live release-gate"
+    },
+    {
+      "gate": "staging_performance",
+      "status": "DEFERRED",
+      "detail": "loadtest.py + Lighthouse against a running instance"
+    }
+  ]
+}

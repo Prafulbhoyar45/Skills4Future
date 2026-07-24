@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────────────────────
+# config/base/app.example.yaml
+# Non-secret application defaults (LLD §9). Copy to app.yaml per env.
+# NEVER put secrets here — reference them by name; inject from vault (SIDA §5).
+# ─────────────────────────────────────────────────────────────
+
+app:
+  name: "skills4future-chat-agent"
+  environment: "development"     # development | qa | staging | production
+  api_version: "v1"              # AICD §1.4 URI major versioning
+
+server:
+  request_timeout_seconds: 30
+  # Chat/generation gets an extended budget with SSE keep-alive (AICD §3) — set in later phase.
+
+logging:
+  level: "INFO"                  # DEBUG | INFO | WARNING | ERROR (LLD §10)
+  format: "json"                 # structured JSON only (LLD §10)
+  redact_pii: true               # PII-aware redaction is on by default (SIDA §6)
+
+# Feature-flag foundation (LLD §9 / HLD §19). All optional capabilities default OFF.
+feature_flags:
+  voice_channel: false
+  whatsapp_channel: false
+  email_channel: false
+  live_agent_takeover: false
+  notifications: false
+
+# NOTE: AI thresholds, provider routing, and SLAs are TBC (ARB OI-3/OI-8) and are
+# introduced in the AI Layer phase — not in Phase 2.1.

@@ -1,0 +1,29 @@
+{
+  "job_id": "job-f85a7a96c3a0",
+  "duration": {
+    "started_at": "2026-07-24T07:17:26.307899+00:00",
+    "finished_at": "2026-07-24T07:17:27.904252+00:00"
+  },
+  "metrics": {
+    "pages_fetched": 9,
+    "pages_skipped": 0,
+    "extracted": 9,
+    "normalized": 9,
+    "validated": 9,
+    "invalid": 0,
+    "duplicates": 0,
+    "saved": 9,
+    "errors": 0,
+    "warnings": 0,
+    "retries": 0,
+    "by_page_type": {
+      "program": 7,
+      "homepage": 1,
+      "about": 1
+    },
+    "by_category": {
+      "program": 8,
+      "about": 1
+    }
+  }
+}
