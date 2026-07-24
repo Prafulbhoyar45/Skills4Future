@@ -96,3 +96,7 @@ playwright-report/
 client/test-results/
 client/playwright-report/
 server/audit.json
+
+kb_coverage_results.json
+kb_coverage_matrix.json
+kb_benchmark_results.json
