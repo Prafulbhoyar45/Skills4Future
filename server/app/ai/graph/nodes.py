@@ -113,7 +113,8 @@ class GraphNodes:
         # is handled by the prompt. Role + KB-version pre-filters are preserved.
         flt = RetrievalFilter(
             role=state["role"],
-            language=None,  # cross-language retrieval over the English KB (EDD §15 upstream fallback)
+            # cross-language retrieval over the English KB (EDD §15 upstream fallback)
+            language=None,
             kb_version_id=state.get("kb_version_id"),
         )
         try:

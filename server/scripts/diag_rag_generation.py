@@ -20,7 +20,7 @@ import httpx
 from sqlalchemy import select
 
 from app.infrastructure.persistence.engine import get_sessionmaker
-from app.infrastructure.persistence.models import Chunk, Document, DocumentVersion
+from app.infrastructure.persistence.models import Chunk, DocumentVersion
 from app.infrastructure.persistence.models.knowledge import KnowledgeBaseVersion
 
 API = "http://localhost:8000/api/v1"
@@ -70,12 +70,11 @@ async def main() -> None:
                 )
             ).all()
         }
-        titles = dict((await session.execute(select(Document.id, Document.title))).all())
         chunk_doc = dict((await session.execute(select(Chunk.id, Chunk.document_id))).all())
 
     async with httpx.AsyncClient(timeout=120) as cx:
         tok = (await cx.post(f"{API}/auth/login", json=CRED)).json()["access_token"]
-        H = {"Authorization": f"Bearer {tok}"}
+        headers = {"Authorization": f"Bearer {tok}"}
 
         grounded = abstained = 0
         cite_total = cite_valid = 0

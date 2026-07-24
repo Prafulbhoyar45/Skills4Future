@@ -211,7 +211,8 @@ async def main() -> None:
         )
     print(f"\nACTIVE now: {active}")
     print(f"KB v1 chunks after publish (must be unchanged = {v1_chunks}): {v1_after}")
-    print("ROLLBACK: UPDATE kb_versions SET is_active=(id='%s');" % v1.id)
+    # Printed operator hint only - this string is never executed as SQL.
+    print(f"ROLLBACK: UPDATE kb_versions SET is_active=(id='{v1.id}');")  # noqa: S608
 
 
 if __name__ == "__main__":

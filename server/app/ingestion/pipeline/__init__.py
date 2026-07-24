@@ -11,7 +11,7 @@ Produces normalized documents + manifests. **No embedding generation, no indexin
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timezone
+from datetime import UTC, datetime
 
 from app.ingestion.config import IngestionConfig
 from app.ingestion.connectors.base import Connector

@@ -69,7 +69,10 @@ async def test_fallback_chain_uses_next_provider() -> None:
 
 @pytest.mark.unit
 async def test_exhausted_chain_raises_for_abstention() -> None:
-    """Terminal failure must raise (the graph converts this to an abstention, never a fabrication)."""
+    """Terminal failure must raise.
+
+    The graph converts this into an abstention, never a fabrication.
+    """
     router = ProviderRouter(ProviderRegistry(), primary=ProviderType.GEMINI, fallbacks=[])
     with pytest.raises(ProviderUnavailableError):
         await router.generate("q", GenerationParams(model="none"))

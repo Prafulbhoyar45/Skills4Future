@@ -24,9 +24,10 @@ def extract(html: str) -> ParsedPage:
     parsed = parse(html)
     kept = []
     for block in parsed.blocks:
-        if block.type in (BlockType.PARAGRAPH, BlockType.HEADING, BlockType.QUOTE):
-            if not block.text or _BOILERPLATE_LINE.match(block.text.strip()):
-                continue
+        if block.type in (BlockType.PARAGRAPH, BlockType.HEADING, BlockType.QUOTE) and (
+            not block.text or _BOILERPLATE_LINE.match(block.text.strip())
+        ):
+            continue
         kept.append(block)
     parsed.blocks = kept
     return parsed

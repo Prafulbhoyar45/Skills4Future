@@ -23,7 +23,11 @@ FetchFn = Callable[[str], tuple[str, int, "str | None"]]
 
 def http_fetch(config: CrawlConfig) -> FetchFn:
     def _fetch(url: str) -> tuple[str, int, str | None]:
-        req = urllib.request.Request(url, headers={"User-Agent": config.user_agent})
+        req = urllib.request.Request(  # noqa: S310 - http(s) crawl is this connector's purpose;
+            # URLs are canonicalised and domain-restricted by discovery before reaching here.
+            url,
+            headers={"User-Agent": config.user_agent},
+        )
         with urllib.request.urlopen(req, timeout=config.request_timeout_seconds) as resp:  # noqa: S310
             charset = resp.headers.get_content_charset() or "utf-8"
             html = resp.read().decode(charset, "replace")
