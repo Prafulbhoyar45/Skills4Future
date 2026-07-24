@@ -174,7 +174,8 @@ class PdfConnector(Connector):
                 PdfIssue(
                     rel,
                     "image_only",
-                    f"{pages} pages, {len(text)} chars (<{_SCANNED_CHARS_PER_PAGE}/page) — likely scanned",
+                    f"{pages} pages, {len(text)} chars "
+                    f"(<{_SCANNED_CHARS_PER_PAGE}/page) — likely scanned",
                 )
             )
             return None

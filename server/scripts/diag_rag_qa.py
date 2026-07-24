@@ -206,7 +206,7 @@ async def main() -> None:
         hit1 = hit3 = total = 0
         oos_scores = []
         rows = []
-        for domain, lang, q, expect in Q:
+        for domain, _lang, q, expect in Q:
             vec = embed(q, dim)  # (throttled; excluded from latency)
             t0 = time.perf_counter()
             hits = await store.similarity_search(vec, flt, top_k=5)

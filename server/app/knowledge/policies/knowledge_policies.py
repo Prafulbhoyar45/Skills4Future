@@ -12,7 +12,9 @@ from app.infrastructure.persistence.enums import DocumentSourceFormat
 # MIME → source format mapping (EDD §6 / FR-5.1). Extend as formats are added.
 MIME_TO_FORMAT: dict[str, DocumentSourceFormat] = {
     "application/pdf": DocumentSourceFormat.PDF,
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": DocumentSourceFormat.DOCX,
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": (
+        DocumentSourceFormat.DOCX
+    ),
     "text/html": DocumentSourceFormat.HTML,
     "text/markdown": DocumentSourceFormat.TEXT,
     "text/plain": DocumentSourceFormat.TEXT,

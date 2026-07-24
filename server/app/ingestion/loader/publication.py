@@ -19,7 +19,7 @@ from app.knowledge.repositories import KnowledgeRepository
 from app.logging.context import correlation_id_var
 
 
-class PublicationBlocked(Exception):
+class PublicationBlocked(Exception):  # noqa: N818 - public raised name; renaming breaks callers
     """Raised when publication preconditions are not met."""
 
 

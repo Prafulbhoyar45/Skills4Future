@@ -102,7 +102,7 @@ ignore = ["S101"]  # allow `assert` in tests (see per-file override)
 # Documentation in this repository uses typographic punctuation (em/en dashes, curly quotes).
 # These are intentional in prose and carry no ambiguity risk in identifiers, so RUF001/RUF002
 # are told to accept them rather than being disabled.
-allowed-confusables = ["—", "–", "‘", "’", "“", "”", "×", "≥"]
+allowed-confusables = ["›", "»", "—", "–", "‘", "’", "“", "”", "×", "≥"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106"]  # asserts + dummy secrets allowed in tests

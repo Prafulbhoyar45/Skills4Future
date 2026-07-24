@@ -33,12 +33,18 @@ def _build_store(tmp_path: Path) -> tuple[str, str]:
     pages = {
         f"{root}/": pg(
             "Home",
-            "<h1>Home</h1><p>The Skills4Future program prepares learners for future ready careers with industry aligned training certification and mentorship support offered.</p><p><a href='/faq'>FAQ</a></p>",
+            "<h1>Home</h1>"
+            "<p>The Skills4Future program prepares learners for future ready careers with "
+            "industry aligned training certification and mentorship support offered.</p>"
+            "<p><a href='/faq'>FAQ</a></p>",
             f"{root}/",
         ),
         f"{root}/faq": pg(
             "FAQ",
-            "<h1>FAQ</h1><h2>Cost?</h2><p>The Skills4Future program is fully funded for all eligible students in the region and provides certification and mentorship throughout the training period.</p>",
+            "<h1>FAQ</h1><h2>Cost?</h2>"
+            "<p>The Skills4Future program is fully funded for all eligible students in "
+            "the region and provides certification and mentorship throughout the training "
+            "period.</p>",
             f"{root}/faq",
         ),
     }

@@ -46,6 +46,15 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             from app.infrastructure.persistence.engine import get_engine
 
             await get_engine().dispose()
-        except Exception:
-            pass
+        except Exception as exc:
+            # Previously swallowed silently: a failed pool disposal (leaked connections) was
+            # invisible in production. Shutdown still proceeds — we only make the failure
+            # observable. (Maintenance: observability improvement.)
+            _log.warning(
+                "app.shutdown.engine_dispose_failed",
+                extra={
+                    "event": "app.shutdown.engine_dispose_failed",
+                    "error_type": type(exc).__name__,
+                },
+            )
         _log.info("app.shutdown", extra={"event": "app.shutdown"})

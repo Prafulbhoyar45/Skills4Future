@@ -71,7 +71,8 @@ PAGES: dict[str, str] = {
     f"{ROOT}/privacy-policy": _page(
         "Privacy Policy",
         """<h1>Privacy Policy</h1>
-        <p>This policy explains how the Skills4Future program handles participant data and consent.</p>""",
+        <p>This policy explains how the Skills4Future program handles participant
+        data and consent.</p>""",
         canonical=f"{ROOT}/privacy-policy",
     ),
     # Duplicate content of the FAQ under a different URL (content dedup should catch it).
