@@ -71,8 +71,8 @@ async def test_provider_outage_falls_back_then_abstains() -> None:
 
     Exercises the provider router only — no database is required, so this runs as a unit test
     (it previously requested a non-existent ``db_session`` fixture and never executed)."""
-    from app.ai.providers.registry import ProviderRouter, ProviderRegistry, ProviderUnavailableError
     from app.ai.providers.base import GenerationParams
+    from app.ai.providers.registry import ProviderRegistry, ProviderRouter, ProviderUnavailableError
     from app.infrastructure.persistence.enums import ProviderType
 
     router = ProviderRouter(ProviderRegistry(), primary=ProviderType.OLLAMA, fallbacks=[])

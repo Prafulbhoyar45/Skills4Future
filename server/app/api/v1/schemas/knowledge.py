@@ -26,7 +26,7 @@ class RegisterDocumentRequest(BaseModel):
     def _valid_b64(cls, v: str) -> str:
         try:
             base64.b64decode(v, validate=True)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise ValueError("content_base64 is not valid base64") from exc
         return v
 

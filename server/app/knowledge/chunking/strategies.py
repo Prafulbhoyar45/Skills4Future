@@ -52,7 +52,7 @@ class SemanticChunkStrategy(ChunkStrategy):
 
     name = "semantic"
 
-    def chunk(self, text, *, config, metadata=None):  # type: ignore[no-untyped-def]  # noqa: ARG002
+    def chunk(self, text, *, config, metadata=None):  # type: ignore[no-untyped-def]
         raise NotImplementedError("Semantic chunking is implemented in the AI phase (needs embeddings)")
 
 
@@ -61,5 +61,5 @@ class RecursiveChunkStrategy(ChunkStrategy):
 
     name = "recursive"
 
-    def chunk(self, text, *, config, metadata=None):  # type: ignore[no-untyped-def]  # noqa: ARG002
+    def chunk(self, text, *, config, metadata=None):  # type: ignore[no-untyped-def]
         raise NotImplementedError("Recursive chunking is finalized in the AI phase")

@@ -26,18 +26,18 @@ from app.exceptions.errors import (
 )
 
 __all__ = [
-    "ErrorCategory",
+    "AIError",
     "AppError",
-    "ValidationError",
     "AuthenticationError",
     "AuthorizationError",
     "BusinessError",
-    "AIError",
-    "ProviderError",
     "DatabaseError",
-    "RetrievalError",
-    "RateLimitError",
-    "InternalError",
-    "ErrorEnvelope",
+    "ErrorCategory",
     "ErrorDetail",
+    "ErrorEnvelope",
+    "InternalError",
+    "ProviderError",
+    "RateLimitError",
+    "RetrievalError",
+    "ValidationError",
 ]

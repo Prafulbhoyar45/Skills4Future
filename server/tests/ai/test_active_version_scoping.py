@@ -45,13 +45,13 @@ async def test_store_scopes_to_active_version_when_unpinned() -> None:
             captured.setdefault("statements", []).append(stmt)  # type: ignore[union-attr]
 
             class _R:
-                def scalars(self_inner):  # type: ignore[no-untyped-def]
+                def scalars(self):  # type: ignore[no-untyped-def]
                     class _S:
-                        def first(self_s):  # type: ignore[no-untyped-def]
+                        def first(self):  # type: ignore[no-untyped-def]
                             return active
                     return _S()
 
-                def all(self_inner):  # type: ignore[no-untyped-def]
+                def all(self):  # type: ignore[no-untyped-def]
                     return []
             return _R()
 
@@ -77,10 +77,10 @@ async def test_explicit_version_is_not_overridden() -> None:
             seen.append(stmt)
 
             class _R:
-                def scalars(self_inner):  # type: ignore[no-untyped-def]
+                def scalars(self):  # type: ignore[no-untyped-def]
                     raise AssertionError("active-version lookup must NOT run when pinned")
 
-                def all(self_inner):  # type: ignore[no-untyped-def]
+                def all(self):  # type: ignore[no-untyped-def]
                     return []
             return _R()
 

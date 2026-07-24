@@ -62,4 +62,4 @@ class Deduplicator:
         self._contents.append(markdown)
 
 
-__all__ = ["Deduplicator", "normalized_content_checksum", "jaccard"]
+__all__ = ["Deduplicator", "jaccard", "normalized_content_checksum"]

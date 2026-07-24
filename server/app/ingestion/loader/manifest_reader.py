@@ -106,4 +106,4 @@ def read_manifest(store_dir: str | Path, connector_id: str) -> ManifestReadResul
     return result
 
 
-__all__ = ["read_manifest", "ManifestReadResult", "ManifestEntry"]
+__all__ = ["ManifestEntry", "ManifestReadResult", "read_manifest"]

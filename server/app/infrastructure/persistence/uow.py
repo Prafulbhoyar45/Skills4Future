@@ -44,7 +44,7 @@ class UnitOfWork:
     async def flush(self) -> None:
         await self._session.flush()
 
-    async def __aenter__(self) -> "UnitOfWork":
+    async def __aenter__(self) -> UnitOfWork:
         return self
 
     async def __aexit__(

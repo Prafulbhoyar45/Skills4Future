@@ -24,7 +24,7 @@ class Checkpoint:
         }
 
     @classmethod
-    def from_dict(cls, d: dict) -> "Checkpoint":
+    def from_dict(cls, d: dict) -> Checkpoint:
         return cls(
             job_id=d["job_id"], connector_id=d["connector_id"], kb_version_id=d.get("kb_version_id"),
             stage=d.get("stage", "manifest"),

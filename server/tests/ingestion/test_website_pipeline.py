@@ -7,15 +7,13 @@ dry-run (no writes), full run (docs + manifests), incremental resume.
 
 from __future__ import annotations
 
-import json
 from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
 from app.ingestion.config import DEFAULT_CONFIG, IngestionConfig
-from app.ingestion.connectors.website import WebsiteConnector
-from app.ingestion.connectors.website import discovery
+from app.ingestion.connectors.website import WebsiteConnector, discovery
 from app.ingestion.models import PageType
 from app.ingestion.pipeline import IngestionPipeline
 

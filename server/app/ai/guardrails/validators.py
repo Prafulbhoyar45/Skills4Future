@@ -41,7 +41,7 @@ class InputValidator:
 class OutputValidator:
     """Output moderation hook. Default allows; a moderation model plugs in later (AIEO §9)."""
 
-    def validate(self, answer: str) -> ValidationResult:  # noqa: ARG002
+    def validate(self, answer: str) -> ValidationResult:
         return ValidationResult(ValidationVerdict.PASS)
 
 

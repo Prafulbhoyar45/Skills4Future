@@ -40,4 +40,4 @@ def detect_changes(entries: list[ManifestEntry], prior: dict[str, str]) -> Chang
     return cs
 
 
-__all__ = ["detect_changes", "ChangeSet"]
+__all__ = ["ChangeSet", "detect_changes"]

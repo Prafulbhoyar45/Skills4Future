@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import uuid
 from collections.abc import Sequence
+from datetime import UTC
 from typing import Generic, TypeVar
 
 from sqlalchemy import func, select
@@ -120,9 +121,9 @@ class WriteRepository(Generic[_M]):
         """Soft delete if the model supports it (EDD §13); else raise."""
         if not isinstance(entity, SoftDeleteMixin):
             raise TypeError(f"{type(entity).__name__} does not support soft delete")
-        from datetime import datetime, timezone
+        from datetime import datetime
 
-        entity.deleted_at = datetime.now(timezone.utc)
+        entity.deleted_at = datetime.now(UTC)
 
 
 class BaseRepository(ReadRepository[_M], WriteRepository[_M]):

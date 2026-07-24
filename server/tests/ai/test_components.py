@@ -9,13 +9,17 @@ import pytest
 
 from app.ai.citations import CitationGenerator, CitationResolver
 from app.ai.confidence import ConfidenceCalculator, ConfidenceSignals, ThresholdModel
-from app.ai.contracts import RetrievedChunk
+from app.ai.contracts import AbstentionReason, RetrievedChunk
 from app.ai.guardrails import GroundingGate, HallucinationGuard, build_abstention
-from app.ai.contracts import AbstentionReason
 from app.ai.language import LanguageRouter
 from app.ai.prompting import PromptManager, PromptTemplate, PromptValidationError, PromptVariables
 from app.ai.prompting.manager import PromptRegistry
-from app.ai.providers import MockLLMProvider, ProviderRegistry, ProviderRouter, ProviderUnavailableError
+from app.ai.providers import (
+    MockLLMProvider,
+    ProviderRegistry,
+    ProviderRouter,
+    ProviderUnavailableError,
+)
 from app.infrastructure.persistence.enums import AnswerOutcome, ProviderType
 
 

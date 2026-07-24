@@ -69,4 +69,4 @@ class PublicationLoader:
         )
 
 
-__all__ = ["PublicationLoader", "PublicationBlocked"]
+__all__ = ["PublicationBlocked", "PublicationLoader"]

@@ -7,7 +7,6 @@ via the loader. No re-implementation is tested — only orchestration + integrit
 from __future__ import annotations
 
 import os
-import uuid
 from collections.abc import AsyncIterator
 from dataclasses import replace
 from pathlib import Path
@@ -136,8 +135,8 @@ async def test_full_load_register_approve_embed_verify_publish(db_session, tmp_p
     from app.ingestion.loader.publication import PublicationLoader
     from app.ingestion.loader.registration import RegistrationLoader
     from app.ingestion.loader.verification import VerificationLoader
-    from app.knowledge.storage.checksum import sha256_bytes
     from app.knowledge.repositories import DocumentRepository
+    from app.knowledge.storage.checksum import sha256_bytes
     from app.knowledge.versioning import VersionManager
 
     dim = get_settings().database.embedding_dimension

@@ -45,7 +45,7 @@ class ErrorEnvelope(BaseModel):
         error: AppError,
         *,
         details: list[ErrorDetail] | None = None,
-    ) -> "ErrorEnvelope":
+    ) -> ErrorEnvelope:
         """Build the envelope from a domain error + current request context.
 
         Correlation/trace ids are pulled from context vars (LLD §10) so the client

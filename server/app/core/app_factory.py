@@ -17,7 +17,7 @@ from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from app.api import API_V1_PREFIX, build_api_router
+from app.api import build_api_router
 from app.api.dto.common import LivenessResponse
 from app.config import Settings, get_settings
 from app.exceptions.handlers import register_exception_handlers

@@ -91,3 +91,8 @@ playwright-report/
 # Loader working store (Phase 3.2 checkpoints/scratch — never commit)
 .p32store/
 **/.p32store/
+
+# Phase 5.1 E2E artifacts
+client/test-results/
+client/playwright-report/
+server/audit.json

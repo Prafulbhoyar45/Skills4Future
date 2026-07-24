@@ -52,19 +52,19 @@ class User(UUIDPrimaryKeyMixin, TimestampMixin, SoftDeleteMixin, TenantScopedMix
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
     # Relationships
-    roles: Mapped[list["UserRole"]] = relationship(
+    roles: Mapped[list[UserRole]] = relationship(
         back_populates="user", cascade="all, delete-orphan", lazy="selectin"
     )
-    credential: Mapped["AuthCredential | None"] = relationship(
+    credential: Mapped[AuthCredential | None] = relationship(
         back_populates="user", uselist=False, cascade="all, delete-orphan", lazy="selectin"
     )
-    sessions: Mapped[list["Session"]] = relationship(
+    sessions: Mapped[list[Session]] = relationship(
         back_populates="user", cascade="all, delete-orphan", lazy="noload"
     )
-    refresh_tokens: Mapped[list["RefreshToken"]] = relationship(
+    refresh_tokens: Mapped[list[RefreshToken]] = relationship(
         back_populates="user", cascade="all, delete-orphan", lazy="noload"
     )
-    api_keys: Mapped[list["ApiKey"]] = relationship(
+    api_keys: Mapped[list[ApiKey]] = relationship(
         back_populates="user", cascade="all, delete-orphan", lazy="noload"
     )
 
@@ -79,7 +79,7 @@ class Role(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
     description: Mapped[str | None] = mapped_column(String(400), nullable=True)
 
-    permissions: Mapped[list["RolePermission"]] = relationship(
+    permissions: Mapped[list[RolePermission]] = relationship(
         back_populates="role", cascade="all, delete-orphan", lazy="selectin"
     )
 
@@ -92,7 +92,7 @@ class Permission(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     code: Mapped[str] = mapped_column(String(120), nullable=False, unique=True)
     description: Mapped[str | None] = mapped_column(String(400), nullable=True)
 
-    roles: Mapped[list["RolePermission"]] = relationship(
+    roles: Mapped[list[RolePermission]] = relationship(
         back_populates="permission", cascade="all, delete-orphan", lazy="noload"
     )
 
@@ -111,8 +111,8 @@ class RolePermission(TimestampMixin, Base):
         primary_key=True,
     )
 
-    role: Mapped["Role"] = relationship(back_populates="permissions", lazy="joined")
-    permission: Mapped["Permission"] = relationship(back_populates="roles", lazy="joined")
+    role: Mapped[Role] = relationship(back_populates="permissions", lazy="joined")
+    permission: Mapped[Permission] = relationship(back_populates="roles", lazy="joined")
 
 
 class UserRole(TimestampMixin, Base):
@@ -127,8 +127,8 @@ class UserRole(TimestampMixin, Base):
         PGUUID(as_uuid=True), ForeignKey("roles.id", ondelete="RESTRICT"), primary_key=True
     )
 
-    user: Mapped["User"] = relationship(back_populates="roles", lazy="joined")
-    role: Mapped["Role"] = relationship(lazy="joined")
+    user: Mapped[User] = relationship(back_populates="roles", lazy="joined")
+    role: Mapped[Role] = relationship(lazy="joined")
 
 
 class AuthCredential(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -147,4 +147,4 @@ class AuthCredential(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     password_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
     mfa_enabled: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
-    user: Mapped["User"] = relationship(back_populates="credential", lazy="joined")
+    user: Mapped[User] = relationship(back_populates="credential", lazy="joined")

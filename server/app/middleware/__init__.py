@@ -6,8 +6,8 @@ from app.middleware.logging import RequestLoggingMiddleware
 from app.middleware.security_headers import SecurityHeadersMiddleware
 
 __all__ = [
+    "BodySizeLimitMiddleware",
     "CorrelationIdMiddleware",
     "RequestLoggingMiddleware",
     "SecurityHeadersMiddleware",
-    "BodySizeLimitMiddleware",
 ]

@@ -23,11 +23,11 @@ class ValidationOutcome:
     errors: list[str]
 
     @staticmethod
-    def ok() -> "ValidationOutcome":
+    def ok() -> ValidationOutcome:
         return ValidationOutcome(True, [])
 
     @staticmethod
-    def fail(*errors: str) -> "ValidationOutcome":
+    def fail(*errors: str) -> ValidationOutcome:
         return ValidationOutcome(False, list(errors))
 
 

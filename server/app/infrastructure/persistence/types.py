@@ -6,7 +6,7 @@ Keeps enum/JSON column construction DRY and consistent across all models.
 from __future__ import annotations
 
 from enum import Enum
-from functools import lru_cache
+from functools import cache
 from typing import TypeVar
 
 from sqlalchemy import Enum as SAEnum
@@ -14,7 +14,7 @@ from sqlalchemy import Enum as SAEnum
 _E = TypeVar("_E", bound=Enum)
 
 
-@lru_cache(maxsize=None)
+@cache
 def _cached_enum(enum_cls: type[Enum], name: str) -> SAEnum:
     return SAEnum(
         enum_cls,

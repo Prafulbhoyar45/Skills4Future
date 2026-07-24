@@ -105,10 +105,10 @@ class Document(
         PGUUID(as_uuid=True), ForeignKey("documents.id", ondelete="SET NULL"), nullable=True
     )
 
-    versions: Mapped[list["DocumentVersion"]] = relationship(
+    versions: Mapped[list[DocumentVersion]] = relationship(
         back_populates="document", cascade="all, delete-orphan", lazy="noload"
     )
-    chunks: Mapped[list["Chunk"]] = relationship(
+    chunks: Mapped[list[Chunk]] = relationship(
         back_populates="document", cascade="all, delete-orphan", lazy="noload"
     )
 
@@ -137,7 +137,7 @@ class DocumentVersion(UUIDPrimaryKeyMixin, TimestampMixin, AuditColumnsMixin, Ba
     )
     approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
-    document: Mapped["Document"] = relationship(back_populates="versions", lazy="joined")
+    document: Mapped[Document] = relationship(back_populates="versions", lazy="joined")
 
 
 class Chunk(UUIDPrimaryKeyMixin, TimestampMixin, TenantScopedMixin, Base):
@@ -161,14 +161,14 @@ class Chunk(UUIDPrimaryKeyMixin, TimestampMixin, TenantScopedMixin, Base):
     ordinal: Mapped[int] = mapped_column(Integer, nullable=False)  # position within document
     content: Mapped[str] = mapped_column(Text, nullable=False)
 
-    embedding: Mapped["Embedding | None"] = relationship(
+    embedding: Mapped[Embedding | None] = relationship(
         back_populates="chunk", uselist=False, cascade="all, delete-orphan", lazy="noload"
     )
-    chunk_metadata: Mapped["ChunkMetadata | None"] = relationship(
+    chunk_metadata: Mapped[ChunkMetadata | None] = relationship(
         back_populates="chunk", uselist=False, cascade="all, delete-orphan", lazy="joined"
     )
-    document: Mapped["Document"] = relationship(back_populates="chunks", lazy="noload")
-    citations: Mapped[list["Citation"]] = relationship(
+    document: Mapped[Document] = relationship(back_populates="chunks", lazy="noload")
+    citations: Mapped[list[Citation]] = relationship(
         back_populates="chunk", lazy="noload"
     )
 
@@ -199,7 +199,7 @@ class Embedding(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     vector: Mapped[list[float]] = mapped_column(Vector(_EMBEDDING_DIM), nullable=False)
     embed_model_version: Mapped[str] = mapped_column(String(120), nullable=False)
 
-    chunk: Mapped["Chunk"] = relationship(back_populates="embedding", lazy="joined")
+    chunk: Mapped[Chunk] = relationship(back_populates="embedding", lazy="joined")
 
 
 class ChunkMetadata(TimestampMixin, Base):
@@ -238,4 +238,4 @@ class ChunkMetadata(TimestampMixin, Base):
     # Free-form provenance/source metadata (opaque).
     extra: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
 
-    chunk: Mapped["Chunk"] = relationship(back_populates="chunk_metadata", lazy="joined")
+    chunk: Mapped[Chunk] = relationship(back_populates="chunk_metadata", lazy="joined")

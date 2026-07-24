@@ -11,7 +11,7 @@ Rendering is deterministic; prompt hashing gives a stable content identity.
 from __future__ import annotations
 
 import hashlib
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from string import Template
 
 

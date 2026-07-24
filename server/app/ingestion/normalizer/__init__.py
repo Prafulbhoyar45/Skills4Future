@@ -74,4 +74,4 @@ def to_markdown(blocks: list[ContentBlock], *, title: str | None = None) -> str:
     return normalize_text("\n\n".join(parts))
 
 
-__all__ = ["to_markdown", "normalize_text"]
+__all__ = ["normalize_text", "to_markdown"]

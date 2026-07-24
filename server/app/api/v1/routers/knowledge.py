@@ -41,7 +41,7 @@ from app.knowledge.repositories import (
 )
 from app.knowledge.storage.base import UploadContext
 from app.knowledge.versioning import VersionManager
-from app.knowledge.workflow import WorkflowAction, WorkflowTransitionError
+from app.knowledge.workflow import WorkflowTransitionError
 
 router = APIRouter(tags=["knowledge"])
 

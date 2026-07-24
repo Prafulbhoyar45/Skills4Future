@@ -17,12 +17,12 @@ from app.config.settings import (
 )
 
 __all__ = [
-    "Settings",
-    "DatabaseSettings",
-    "ServerSettings",
-    "SecuritySettings",
-    "ObservabilitySettings",
-    "KnowledgeSettings",
     "AISettings",
+    "DatabaseSettings",
+    "KnowledgeSettings",
+    "ObservabilitySettings",
+    "SecuritySettings",
+    "ServerSettings",
+    "Settings",
     "get_settings",
 ]

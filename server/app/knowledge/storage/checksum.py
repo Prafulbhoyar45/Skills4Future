@@ -16,7 +16,7 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def sha256_stream(chunks: "list[bytes] | tuple[bytes, ...]") -> str:
+def sha256_stream(chunks: list[bytes] | tuple[bytes, ...]) -> str:
     """Return the hex SHA-256 over an iterable of byte chunks (memory-bounded)."""
     digest = hashlib.sha256()
     for chunk in chunks:

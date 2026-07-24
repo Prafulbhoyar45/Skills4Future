@@ -84,7 +84,7 @@ class PdfParser(Parser):
 
     format = DocumentSourceFormat.PDF
 
-    def parse(self, raw: bytes, *, content_type: str | None = None) -> ParsedDocument:  # noqa: ARG002
+    def parse(self, raw: bytes, *, content_type: str | None = None) -> ParsedDocument:
         raise NotImplementedError("PDF parsing is implemented with the ingestion worker (later phase)")
 
 
@@ -94,5 +94,5 @@ class DocxParser(Parser):
 
     format = DocumentSourceFormat.DOCX
 
-    def parse(self, raw: bytes, *, content_type: str | None = None) -> ParsedDocument:  # noqa: ARG002
+    def parse(self, raw: bytes, *, content_type: str | None = None) -> ParsedDocument:
         raise NotImplementedError("DOCX parsing is implemented with the ingestion worker (later phase)")

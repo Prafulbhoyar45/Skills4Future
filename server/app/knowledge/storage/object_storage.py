@@ -17,14 +17,14 @@ class ObjectStorageProvider:
     def __init__(self, bucket: str) -> None:
         self._bucket = bucket
 
-    async def put(self, context: UploadContext) -> StorageMetadata:  # noqa: ARG002
+    async def put(self, context: UploadContext) -> StorageMetadata:
         raise NotImplementedError("ObjectStorageProvider is wired in the Infrastructure phase")
 
-    async def get(self, storage_ref: str) -> bytes:  # noqa: ARG002
+    async def get(self, storage_ref: str) -> bytes:
         raise NotImplementedError
 
-    async def exists(self, storage_ref: str) -> bool:  # noqa: ARG002
+    async def exists(self, storage_ref: str) -> bool:
         raise NotImplementedError
 
-    async def delete(self, storage_ref: str) -> None:  # noqa: ARG002
+    async def delete(self, storage_ref: str) -> None:
         raise NotImplementedError

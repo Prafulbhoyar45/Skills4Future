@@ -16,7 +16,7 @@ class Scheduler:
     def run_now(self, task: Callable[[], object]) -> object:
         return task()
 
-    def schedule(self, cron: str, task: Callable[[], object]) -> None:  # noqa: ARG002
+    def schedule(self, cron: str, task: Callable[[], object]) -> None:
         raise NotImplementedError("Periodic scheduling is wired in a future phase (cron/queue).")
 
 

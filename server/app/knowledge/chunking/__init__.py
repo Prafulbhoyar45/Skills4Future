@@ -38,14 +38,14 @@ def build_default_chunk_registry() -> ChunkStrategyRegistry:
 
 
 __all__ = [
-    "ChunkStrategy",
     "ChunkDraft",
+    "ChunkStrategy",
+    "ChunkStrategyRegistry",
+    "ChunkValidationResult",
+    "ChunkValidator",
     "ChunkingConfig",
     "FixedSizeChunkStrategy",
-    "SemanticChunkStrategy",
     "RecursiveChunkStrategy",
-    "ChunkValidator",
-    "ChunkValidationResult",
-    "ChunkStrategyRegistry",
+    "SemanticChunkStrategy",
     "build_default_chunk_registry",
 ]

@@ -11,13 +11,13 @@ from app.knowledge.parsers.normalization import NormalizationPipeline, normalize
 from app.knowledge.parsers.registry import ParserRegistry, build_default_registry
 
 __all__ = [
-    "Parser",
-    "ParsedDocument",
-    "ContentBlock",
     "BlockType",
-    "UnsupportedFormatError",
-    "ParserRegistry",
-    "build_default_registry",
+    "ContentBlock",
     "NormalizationPipeline",
+    "ParsedDocument",
+    "Parser",
+    "ParserRegistry",
+    "UnsupportedFormatError",
+    "build_default_registry",
     "normalize_text",
 ]

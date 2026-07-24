@@ -21,11 +21,11 @@ from app.infrastructure.persistence.health import DatabaseHealth, check_database
 
 __all__ = [
     "Base",
+    "DatabaseHealth",
+    "check_database_health",
     "get_engine",
     "get_read_engine",
     "get_session",
     "get_sessionmaker",
     "reset_engines",
-    "DatabaseHealth",
-    "check_database_health",
 ]

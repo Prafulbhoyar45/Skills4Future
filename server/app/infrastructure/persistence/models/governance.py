@@ -7,10 +7,7 @@ lives in ``app/config`` (LLD §9); this persists tenant/DB-backed overrides. Sto
 
 from __future__ import annotations
 
-import uuid
-
-from sqlalchemy import Boolean, ForeignKey, String, Text, UniqueConstraint
-from sqlalchemy.dialects.postgresql import UUID as PGUUID
+from sqlalchemy import Boolean, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.infrastructure.persistence.base import Base

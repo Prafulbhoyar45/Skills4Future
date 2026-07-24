@@ -46,7 +46,7 @@ class HistoryBuilder:
 class SummarizationPlaceholder:
     """PLACEHOLDER — rolling summary via a model (no summarization model this phase)."""
 
-    def summarize(self, context: ConversationContext) -> str:  # noqa: ARG002
+    def summarize(self, context: ConversationContext) -> str:
         raise NotImplementedError("Summarization model is wired in a later phase")
 
 
@@ -61,9 +61,9 @@ class MemoryManager:
 
 
 __all__ = [
-    "Turn",
     "ConversationContext",
     "HistoryBuilder",
     "MemoryManager",
     "SummarizationPlaceholder",
+    "Turn",
 ]

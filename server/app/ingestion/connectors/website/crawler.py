@@ -11,7 +11,7 @@ import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Iterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import app.ingestion.connectors.website.discovery as discovery  # leaf import (avoids package cycle)
 from app.ingestion.config import CrawlConfig
@@ -38,7 +38,7 @@ class Crawler:
         self._fetch = fetch or http_fetch(config)
 
     def _now(self) -> str:
-        return datetime.now(timezone.utc).isoformat()
+        return datetime.now(UTC).isoformat()
 
     def new_state(self) -> CrawlState:
         root = discovery.canonicalize(self._config.root_url)

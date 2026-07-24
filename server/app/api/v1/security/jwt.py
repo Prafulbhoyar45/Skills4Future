@@ -11,7 +11,7 @@ Secrets are vault-injected in production (SIDA §5) — never in code/logs.
 from __future__ import annotations
 
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import jwt
 
@@ -63,7 +63,7 @@ def sign_access_token(
 ) -> str:
     """Mint an access token (dev/test helper; production issuance is a later phase)."""
     sec = get_settings().security
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     claims = {
         "sub": subject,
         "iss": sec.jwt_issuer,

@@ -12,12 +12,12 @@ from app.knowledge.validation.validators import (
 )
 
 __all__ = [
-    "ValidationOutcome",
-    "FileSizeValidator",
-    "SupportedTypeValidator",
     "ChecksumValidator",
+    "DuplicateDetector",
     "FileIntegrityValidator",
+    "FileSizeValidator",
     "MetadataValidator",
     "SchemaValidator",
-    "DuplicateDetector",
+    "SupportedTypeValidator",
+    "ValidationOutcome",
 ]

@@ -39,12 +39,12 @@ class VectorRetriever:
 class KeywordRetriever:
     """PLACEHOLDER — lexical/full-text retriever (EDD §5 hybrid). Reserved."""
 
-    async def retrieve(self, query: str, flt: RetrievalFilter, *, top_k: int) -> list[RetrievedChunk]:  # noqa: ARG002
+    async def retrieve(self, query: str, flt: RetrievalFilter, *, top_k: int) -> list[RetrievedChunk]:
         raise NotImplementedError("Keyword retrieval is a later enhancement (EDD §5 hybrid)")
 
 
 class HybridRetriever:
     """PLACEHOLDER — vector + lexical fusion (RRF). Reserved (EDD §5)."""
 
-    async def retrieve(self, query: str, flt: RetrievalFilter, *, top_k: int) -> list[RetrievedChunk]:  # noqa: ARG002
+    async def retrieve(self, query: str, flt: RetrievalFilter, *, top_k: int) -> list[RetrievedChunk]:
         raise NotImplementedError("Hybrid retrieval is a later enhancement (EDD §5)")

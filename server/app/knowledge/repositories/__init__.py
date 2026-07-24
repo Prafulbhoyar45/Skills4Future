@@ -7,9 +7,9 @@ from app.knowledge.repositories.metadata import MetadataRepository
 from app.knowledge.repositories.version import DocumentVersionRepository
 
 __all__ = [
+    "ChunkRepository",
     "DocumentRepository",
     "DocumentVersionRepository",
     "KnowledgeRepository",
-    "ChunkRepository",
     "MetadataRepository",
 ]

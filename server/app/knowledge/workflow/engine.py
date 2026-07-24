@@ -13,7 +13,7 @@ by the caller — LLD §4).
 from __future__ import annotations
 
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -49,7 +49,7 @@ class WorkflowEngine:
         version.state = target
         version.updated_by = actor_id
         if action is WorkflowAction.APPROVE:
-            version.approved_at = datetime.now(timezone.utc)
+            version.approved_at = datetime.now(UTC)
 
         # Immutable approval/admin-action record (EDD §10) — self-contained snapshot.
         self._session.add(

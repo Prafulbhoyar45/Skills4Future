@@ -15,12 +15,13 @@ from __future__ import annotations
 import uuid
 from dataclasses import dataclass
 
+from workers.base import Worker, WorkerContext
+
 from app.infrastructure.persistence.engine import get_sessionmaker
 from app.knowledge.documents import DocumentRegistrationService
 from app.knowledge.metadata.schemas import DocumentMetadata
 from app.knowledge.storage.base import UploadContext
 from app.knowledge.versioning import VersionManager
-from workers.base import Worker, WorkerContext
 
 
 @dataclass
@@ -78,7 +79,7 @@ class ParsingWorker(Worker[uuid.UUID]):
 
     name = "knowledge.parsing"
 
-    async def handle(self, payload: uuid.UUID, context: WorkerContext) -> None:  # noqa: ARG002
+    async def handle(self, payload: uuid.UUID, context: WorkerContext) -> None:
         raise NotImplementedError("Parsing worker is implemented in the ingestion phase")
 
 
@@ -87,7 +88,7 @@ class NormalizationWorker(Worker[uuid.UUID]):
 
     name = "knowledge.normalization"
 
-    async def handle(self, payload: uuid.UUID, context: WorkerContext) -> None:  # noqa: ARG002
+    async def handle(self, payload: uuid.UUID, context: WorkerContext) -> None:
         raise NotImplementedError("Normalization worker is implemented in the ingestion phase")
 
 

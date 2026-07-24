@@ -13,10 +13,9 @@ Filters:
 
 from __future__ import annotations
 
-import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
-from sqlalchemy import ColumnElement, and_, func, or_
+from sqlalchemy import ColumnElement, and_, or_
 
 from app.ai.contracts import RetrievalFilter
 from app.infrastructure.persistence.models import Chunk, ChunkMetadata
@@ -33,7 +32,7 @@ def build_conditions(flt: RetrievalFilter) -> list[ColumnElement[bool]]:
         conditions.append(ChunkMetadata.language == flt.language)
 
     # Lifecycle / effective window (EDD §6). Null bounds = unbounded.
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     conditions.append(
         or_(ChunkMetadata.effective_date.is_(None), ChunkMetadata.effective_date <= now)
     )

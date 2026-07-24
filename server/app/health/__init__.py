@@ -17,6 +17,6 @@ __all__ = [
     "ComponentHealth",
     "ComponentStatus",
     "HealthReport",
-    "check_readiness",
     "check_configuration",
+    "check_readiness",
 ]

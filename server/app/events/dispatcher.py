@@ -43,7 +43,7 @@ class EventDispatcher:
         for handler in handlers:
             try:
                 await handler(event)
-            except Exception:  # noqa: BLE001 - one handler failure must not abort others
+            except Exception:
                 _log.error(
                     "event.handler_failed",
                     extra={"event": "event.handler_failed", "event_type": event_type},

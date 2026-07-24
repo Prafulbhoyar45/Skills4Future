@@ -52,4 +52,4 @@ def validate(doc: IngestedDocument, config: ValidationConfig) -> ValidationResul
     return ValidationResult(valid=not errors, errors=errors, warnings=warnings)
 
 
-__all__ = ["validate", "ValidationResult"]
+__all__ = ["ValidationResult", "validate"]
