@@ -16,6 +16,7 @@ from app.ai.guardrails import (
     HallucinationGuard,
     InputValidator,
     PolicyEngine,
+    PromptInjectionDetector,
     ResponseValidator,
 )
 from app.ai.language import LanguageRouter
@@ -35,6 +36,9 @@ class GraphConfig:
     chat_model: str
     prompt_name: str = "system.grounding"
     prompt_version: str = "1.1.0"
+    # RC3: enforce prompt-injection screening BEFORE retrieval. Configurable so an operator can
+    # disable enforcement without a code change (S4F_AI_INJECTION_ENFORCE=false).
+    injection_enforcement_enabled: bool = True
 
 
 @dataclass
@@ -56,3 +60,6 @@ class GraphDependencies:
     tokenizer: Tokenizer
     metrics: AIMetrics
     config: GraphConfig
+    # RC3 runtime security enforcement. Optional so every existing construction site (and test)
+    # keeps working unchanged; when absent the node builds the default detector.
+    injection_detector: PromptInjectionDetector | None = None

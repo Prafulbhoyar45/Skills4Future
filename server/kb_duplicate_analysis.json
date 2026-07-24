@@ -1,0 +1,193 @@
+{
+  "kb_version_number": 1,
+  "analysed": 35,
+  "duplicate_pairs": [
+    {
+      "a": "Shell-Edunet Skills4Future AICTE Internship \u2014 Internship 4 \u2014 Weekly Milestones & Project Details",
+      "b": "Shell-Edunet Skills4Future AICTE Internship \u2014 Internship 5 \u2014 Weekly Milestones & Project Details",
+      "similarity": 0.9725,
+      "kind": "website-website"
+    }
+  ],
+  "keep": [
+    {
+      "id": "97f8a50e-f166-4842-b7c0-0a6d23394398",
+      "title": "About Program | Skills4Future Program",
+      "origin": "website"
+    },
+    {
+      "id": "462c80a9-4bfc-46a1-83cc-e62b944fe63c",
+      "title": "Beneficiary Coverage | Skills4Future Program",
+      "origin": "website"
+    },
+    {
+      "id": "151d51c1-a842-4e33-8588-8c5883064517",
+      "title": "Capstone Project Stories | Skills4Future Program",
+      "origin": "website"
+    },
+    {
+      "id": "87d5aaaa-18d6-4021-b304-72df9df1130e",
+      "title": "Contact Us",
+      "origin": "website"
+    },
+    {
+      "id": "2fc256c9-426c-42b9-93e9-2b43ffe71db1",
+      "title": "FAQs | Skills4Future Program",
+      "origin": "website"
+    },
+    {
+      "id": "36e067eb-04e0-444f-b448-8f951e20c51c",
+      "title": "Faculty Development Program (Part 2)",
+      "origin": "pdf"
+    },
+    {
+      "id": "88954f49-213e-4ae9-9ab7-3d965eca1051",
+      "title": "Faculty Development Program | Skills4Future Program",
+      "origin": "website"
+    },
+    {
+      "id": "80e06083-e8dc-4e43-958c-61d1b5dafa1b",
+      "title": "Gallery | Skills4Future Program",
+      "origin": "website"
+    },
+    {
+      "id": "e1aff2da-8a34-4e25-8c9d-3462c96fd38f",
+      "title": "Impact Stories | Skills4Future Program",
+      "origin": "website"
+    },
+    {
+      "id": "953906d1-865f-4ec6-8595-0744d4872c73",
+      "title": "Internship 1",
+      "origin": "pdf"
+    },
+    {
+      "id": "ddd4a28d-9f5b-4070-a23a-c2cd088c5b50",
+      "title": "Internship 3",
+      "origin": "pdf"
+    },
+    {
+      "id": "04498fbe-7563-47d4-bf3a-563db1d15398",
+      "title": "Program Partners | Skills4Future Program",
+      "origin": "website"
+    },
+    {
+      "id": "0395fbc5-498b-4091-9510-f61ec5c4448e",
+      "title": "Regional Showcase | Skills4Future Program",
+      "origin": "website"
+    },
+    {
+      "id": "8f9e00bd-287f-49bd-ab12-75c001290ef5",
+      "title": "Shell-Edunet Skills4Future AICTE Internship \u2014 Internship 1 \u2014 Projects & Cycle",
+      "origin": "website"
+    },
+    {
+      "id": "595206be-34c1-4439-9b89-3b4753023e76",
+      "title": "Shell-Edunet Skills4Future AICTE Internship \u2014 Internship 1 \u2014 Weekly Milestones & Project Details",
+      "origin": "website"
+    },
+    {
+      "id": "66ceb1b7-82ee-46ac-ad3f-64c2003e3fa5",
+      "title": "Shell-Edunet Skills4Future AICTE Internship \u2014 Internship 2 \u2014 Projects & Cycle",
+      "origin": "website"
+    },
+    {
+      "id": "13511eb8-2bf2-4449-8950-3479e1b5ae6f",
+      "title": "Shell-Edunet Skills4Future AICTE Internship \u2014 Internship 2 \u2014 Weekly Milestones & Project Details",
+      "origin": "website"
+    },
+    {
+      "id": "9544ef7d-dddc-4c08-9e40-3d4577121515",
+      "title": "Shell-Edunet Skills4Future AICTE Internship \u2014 Internship 3 \u2014 Projects & Cycle",
+      "origin": "website"
+    },
+    {
+      "id": "7e6d9ea8-0ae7-4c66-ab69-98be7ffa7786",
+      "title": "Shell-Edunet Skills4Future AICTE Internship \u2014 Internship 3 \u2014 Weekly Milestones & Project Details",
+      "origin": "website"
+    },
+    {
+      "id": "396d2c4d-fc30-47ec-ba41-76a76a06a7d7",
+      "title": "Shell-Edunet Skills4Future AICTE Internship \u2014 Internship 4 \u2014 Projects & Cycle",
+      "origin": "website"
+    },
+    {
+      "id": "708a3081-a41b-44c1-b177-b010d6d39547",
+      "title": "Shell-Edunet Skills4Future AICTE Internship \u2014 Internship 4 \u2014 Weekly Milestones & Project Details",
+      "origin": "website"
+    },
+    {
+      "id": "d06d5c54-3c0c-4e39-b5b7-1578ff1a9f3f",
+      "title": "Shell-Edunet Skills4Future AICTE Internship \u2014 Internship 5 \u2014 Projects & Cycle",
+      "origin": "website"
+    },
+    {
+      "id": "ae89ec97-d1b9-4c0b-ad4a-5a0afc4b57eb",
+      "title": "Shell-Edunet Skills4Future AICTE Internship \u2014 Internship 6 \u2014 Projects & Cycle",
+      "origin": "website"
+    },
+    {
+      "id": "44abafa1-1c82-4063-95a6-7d88e2e64b89",
+      "title": "Shell-Edunet Skills4Future AICTE Internship \u2014 Internship 6 \u2014 Weekly Milestones & Project Details",
+      "origin": "website"
+    },
+    {
+      "id": "f2cf3003-40ef-4fff-9a12-b7f4567c0bed",
+      "title": "Skills4Future Capstone Project Stories",
+      "origin": "pdf"
+    },
+    {
+      "id": "b443db6c-e32f-4623-bb88-97619b0d7d17",
+      "title": "Skills4Future Homepage Overview",
+      "origin": "pdf"
+    },
+    {
+      "id": "6420ea0e-3dc5-493b-927e-23b2d027660b",
+      "title": "Skills4Future Impact Stories",
+      "origin": "pdf"
+    },
+    {
+      "id": "ccb71627-4983-4125-87c3-c4325b39e0b0",
+      "title": "Skills4Future Internship \u2014 Learning Resources",
+      "origin": "website"
+    },
+    {
+      "id": "b8e2b5d1-6309-4b54-bb54-1e65f6814ed7",
+      "title": "Skills4Future Internship \u2014 Overview, Eligibility & Benefits",
+      "origin": "website"
+    },
+    {
+      "id": "e4b18bab-e7de-4294-b2d9-fe88d88a21d6",
+      "title": "Skills4Future Internship \u2014 Submission, GitHub & Google Forms",
+      "origin": "website"
+    },
+    {
+      "id": "2366a705-6ed3-4513-b920-a3d9c5a26fdd",
+      "title": "Skills4Future Program Partners",
+      "origin": "pdf"
+    },
+    {
+      "id": "608d80d0-c9fa-4269-a4d2-0cc882130dc6",
+      "title": "Skills4Future Program | Edunet Foundation",
+      "origin": "website"
+    },
+    {
+      "id": "f14b35d5-e451-4302-bec2-6741820dd7f3",
+      "title": "Student Development Program",
+      "origin": "pdf"
+    }
+  ],
+  "exclude": [
+    {
+      "id": "c97dd864-f40b-4b44-bdfd-0585e27eddbc",
+      "title": "Internship 2",
+      "origin": "pdf",
+      "reason": "quarantined"
+    },
+    {
+      "id": "336d6c3c-b67b-4eb7-b40b-df99a58a6e37",
+      "title": "Shell-Edunet Skills4Future AICTE Internship \u2014 Internship 5 \u2014 Weekly Milestones & Project Details",
+      "origin": "website",
+      "reason": "semantic duplicate"
+    }
+  ]
+}
