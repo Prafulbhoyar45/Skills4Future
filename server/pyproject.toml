@@ -1,0 +1,144 @@
+# ─────────────────────────────────────────────────────────────
+# server/pyproject.toml
+# Backend engineering-platform config (Phase 2.1).
+# Dependency pinning + Ruff + mypy + pytest + coverage in one place (LLD §16, SIDA §7).
+# Business/DB/AI/API libraries are declared as RESERVED groups and are NOT installed
+# or used in Phase 2.1 — they are wired in their respective phases.
+# ─────────────────────────────────────────────────────────────
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skills4future-server"
+version = "0.1.0"
+description = "Skills4Future AI Chat Agent — server (engineering platform, Phase 2.1)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Proprietary" }
+
+# Runtime dependencies. Phase 2.1 (config/logging) + Phase 2.2 (persistence).
+# Pinned to exact versions (SIDA §7). The "database" group below is now ACTIVE —
+# this is its owning phase per docs/dependency-policy.md.
+dependencies = [
+  "pydantic==2.11.7",
+  "pydantic-settings==2.6.1",
+  "python-json-logger==2.0.7",
+  # --- Phase 2.2: persistence (EDD) ---
+  "SQLAlchemy==2.0.36",          # ORM + Core (2.x typed style)
+  "alembic==1.14.0",             # migrations
+  "psycopg[binary]==3.2.3",      # PostgreSQL driver (sync + async, one driver)
+  "pgvector==0.3.6",             # pgvector SQLAlchemy Vector type (EDD §5)
+  "greenlet==3.1.1",             # required by SQLAlchemy async
+  # --- Phase 2.3: backend framework (AICD / LLD §5) ---
+  "fastapi==0.115.6",            # API framework (OpenAPI 3.1)
+  "uvicorn[standard]==0.34.0",   # ASGI server
+  # --- Phase 2.5: AI runtime (LLD §6, AIEO) ---
+  "langgraph==0.2.60",           # orchestration state graph
+  "langchain-core==0.3.28",      # core message/runnable primitives
+  # --- Phase 2.6: API layer (AICD §6/§13) ---
+  "pyjwt==2.10.1",               # JWT validation/signing (HS256 now; RS256/OIDC seam)
+]
+
+[project.optional-dependencies]
+# Provider SDKs are OPT-IN (heavy trees; not needed to import the AI runtime). Adapters
+# guard these imports and a MockProvider drives tests. Installed in envs that call real
+# providers (AIEO §3). Vendor selection is config-driven (NFR-15).
+ai-providers = [
+  "google-generativeai==0.8.3",  # Gemini
+  "openai==1.58.1",              # OpenAI
+  "anthropic==0.42.0",           # Claude
+  "ollama==0.4.4",               # Ollama (self-hosted)
+]
+# Document connectors are OPT-IN (binary parsers). The PdfConnector guards this import and
+# reports a clear error if the extra is missing — the rest of ingestion works without it.
+ingestion-pdf = [
+  "pypdf==6.14.2",               # PDF text extraction (no OCR, read-only)
+]
+# Developer tooling (code quality, testing) — installed in dev/CI.
+dev = [
+  "ruff==0.8.4",
+  "mypy==1.13.0",
+  "pytest==8.3.4",
+  "pytest-cov==6.0.0",
+  "pytest-asyncio==0.24.0",      # async repository/session tests (Phase 2.2)
+  "httpx==0.28.1",               # FastAPI TestClient transport (Phase 2.3)
+  "pre-commit==4.0.1",
+  "pip-audit==2.7.3",
+]
+
+# RESERVED — later phases only (kept for pinning visibility). Do NOT add to `dependencies`
+# until the owning phase.
+#   backend  = ["fastapi==...", "uvicorn==...", "httpx==..."]        # Backend/API phase (AICD)
+#   ai       = ["langgraph==...", "langchain==..."]                  # AI Layer phase (LLD §6, AIEO)
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*", "workers*"]
+
+# ───────────────────────── Ruff (lint + import order + format) ─────────────────────────
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+# Enterprise-grade rule set (LLD §16/§17: SOLID, clean code, security-aware).
+select = [
+  "E", "F", "W",   # pycodestyle / pyflakes
+  "I",             # isort (import ordering)
+  "N",             # pep8-naming (naming conventions)
+  "UP",            # pyupgrade
+  "B",             # flake8-bugbear
+  "S",             # flake8-bandit (security)
+  "C4",            # comprehensions
+  "SIM",           # simplify
+  "TID",           # tidy imports (ban relative cross-layer imports)
+  "RUF",
+]
+ignore = ["S101"]  # allow `assert` in tests (see per-file override)
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]  # asserts + dummy secrets allowed in tests
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+# ───────────────────────── mypy (static typing) ─────────────────────────
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+warn_return_any = true
+show_error_codes = true
+plugins = ["pydantic.mypy"]
+
+# ───────────────────────── pytest + coverage ─────────────────────────
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra --strict-markers --cov=app --cov-report=term-missing --cov-report=xml"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+  "unit: fast, isolated unit tests",
+  "integration: tests crossing module boundaries",
+  "db: tests that require a database (skipped when unavailable)",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["app"]
+omit = ["app/**/__init__.py"]
+
+[tool.coverage.report]
+show_missing = true
+# Foundation phase floor; raised as real modules land in later phases.
+fail_under = 70
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]

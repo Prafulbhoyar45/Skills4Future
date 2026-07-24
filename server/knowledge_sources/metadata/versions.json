@@ -1,0 +1,14 @@
+{
+  "_comment": "PLACEHOLDER — no logic. Human-maintained record mapping Knowledge Base versions to the exact source documents they were built from. Not read by any code.",
+  "_schema": {
+    "versions": [
+      {
+        "kb_version": "<label, e.g. KB-Final>",
+        "published_at": "YYYY-MM-DD",
+        "source_document_ids": ["<id>", "<id>"],
+        "notes": "which sources/versions composed this KB version"
+      }
+    ]
+  },
+  "versions": []
+}

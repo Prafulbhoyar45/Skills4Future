@@ -1,0 +1,12 @@
+{
+  "job_id": "job-f85a7a96c3a0",
+  "connector_id": "pdf:knowledge_sources",
+  "root_url": "pdf://knowledge_sources",
+  "domain": "knowledge_sources",
+  "started_at": "2026-07-24T07:17:26.307899+00:00",
+  "finished_at": "2026-07-24T07:17:27.904252+00:00",
+  "urls_discovered": 10,
+  "urls_visited": 10,
+  "pages_fetched": 9,
+  "pages_skipped": 0
+}

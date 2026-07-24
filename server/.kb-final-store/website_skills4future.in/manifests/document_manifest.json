@@ -1,0 +1,162 @@
+{
+  "connector_id": "website:skills4future.in",
+  "connector_version": "3.1.0",
+  "documents": [
+    {
+      "document_id": "cde662c4b6dc",
+      "canonical_url": "https://skills4future.in/about-program",
+      "path": "page_cde662c4",
+      "normalized_checksum": "cde662c4b6dc16c0c6628d204bd589283eaf455f530eb96d9b669e10e105d80b"
+    },
+    {
+      "document_id": "0378be3f7f3b",
+      "canonical_url": "https://skills4future.in/beneficiary-coverage",
+      "path": "page_0378be3f",
+      "normalized_checksum": "0378be3f7f3b8cde2f188c60fbe7d325699ca5ea01fa86548bc53ab7915f2f66"
+    },
+    {
+      "document_id": "9c808d59fddb",
+      "canonical_url": "https://skills4future.in/capstone-project-stories",
+      "path": "page_9c808d59",
+      "normalized_checksum": "9c808d59fddbeca10b380cd012e7cd0cc2a00845efeb0ddbf75c2ff9e8de7ce0"
+    },
+    {
+      "document_id": "f68887403563",
+      "canonical_url": "https://skills4future.in/contact",
+      "path": "page_f6888740",
+      "normalized_checksum": "f68887403563125f8f40c2efed153a1b38844609bf2096f95d4b8819dad0eb97"
+    },
+    {
+      "document_id": "dd3a2da526e9",
+      "canonical_url": "https://skills4future.in/fdp",
+      "path": "page_dd3a2da5",
+      "normalized_checksum": "dd3a2da526e94231aa914088ccced874a58ef62056330b9500fddfb811e7ff6f"
+    },
+    {
+      "document_id": "cae3dfe4f7e3",
+      "canonical_url": "https://skills4future.in/faqs",
+      "path": "page_cae3dfe4",
+      "normalized_checksum": "cae3dfe4f7e3d2d8d536f80152214f03ba873d7c15639d18f862f12d669e822e"
+    },
+    {
+      "document_id": "7f892fe37827",
+      "canonical_url": "https://skills4future.in/gallery",
+      "path": "page_7f892fe3",
+      "normalized_checksum": "7f892fe37827a31e021cb5398a7f0b0c3c057ed0e9d6480fd927c2d06cb64648"
+    },
+    {
+      "document_id": "9e546909b5d2",
+      "canonical_url": "https://skills4future.in/impact-stories",
+      "path": "page_9e546909",
+      "normalized_checksum": "9e546909b5d298b251278c345ebd7b2dda16dc2c91ebeee610ada058fa3f1a83"
+    },
+    {
+      "document_id": "fc1c0a27156d",
+      "canonical_url": "https://skills4future.in/program-partners",
+      "path": "page_fc1c0a27",
+      "normalized_checksum": "fc1c0a27156dc0939b94e03f94bbb9a0cb5ae843e9625d6505a8389cc6bf134c"
+    },
+    {
+      "document_id": "f066f3740a93",
+      "canonical_url": "https://skills4future.in/regional-showcase",
+      "path": "page_f066f374",
+      "normalized_checksum": "f066f3740a932662dbacfa488e728ce737e13010900b8a1eff621a8501f1c97a"
+    },
+    {
+      "document_id": "d5fecaa70c0c",
+      "canonical_url": "https://skills4future.in/",
+      "path": "page_d5fecaa7",
+      "normalized_checksum": "d5fecaa70c0c4b101a395be674d3d43354b011a68e3291e64a7dd9328f74f9b4"
+    },
+    {
+      "document_id": "internship-1-directory",
+      "canonical_url": "https://skills4future.in/internship",
+      "path": "internship_1/projects_cycle",
+      "normalized_checksum": "04bd9f2505b7f9ecac6e56985b276e5a7b06a6cd51fe65e783abb89682fccc86"
+    },
+    {
+      "document_id": "internship-1-details",
+      "canonical_url": "https://skills4future.in/internship",
+      "path": "internship_1/weekly_projects",
+      "normalized_checksum": "a5631add4ef7de192bec2e9f3d9a4a4d177cbb316dbecff8938e05e1d5a2f26f"
+    },
+    {
+      "document_id": "internship-shared-overview",
+      "canonical_url": "https://skills4future.in/internship",
+      "path": "internship_shared/overview",
+      "normalized_checksum": "b6d9d62b990d82e8a6e7d6f2895c20b2dd5ee898eb8789f271af0018d73025c5"
+    },
+    {
+      "document_id": "internship-shared-submission",
+      "canonical_url": "https://skills4future.in/internship",
+      "path": "internship_shared/submission",
+      "normalized_checksum": "4717ef234d129ec2aa4aa24a3522f976295fa0eb147b8b86acff91a1b76af2a7"
+    },
+    {
+      "document_id": "internship-shared-resources",
+      "canonical_url": "https://skills4future.in/internship",
+      "path": "internship_shared/resources",
+      "normalized_checksum": "abb0fd267da92cf5b54888baa0c24eda0e5a5e6ae8f2fc64f26a3c77a6292b33"
+    },
+    {
+      "document_id": "internship-2-directory",
+      "canonical_url": "https://skills4future.in/internship2",
+      "path": "internship_2/projects_cycle",
+      "normalized_checksum": "78ff336c5113be09b7f71c47bd597f76d2bae58e09255a824011ca9def07ec0b"
+    },
+    {
+      "document_id": "internship-2-details",
+      "canonical_url": "https://skills4future.in/internship2",
+      "path": "internship_2/weekly_projects",
+      "normalized_checksum": "1641c46284ed6de3c894bde5d96d0f20597bde2e21e313e1266788d5d0b424c8"
+    },
+    {
+      "document_id": "internship-3-directory",
+      "canonical_url": "https://skills4future.in/internship3",
+      "path": "internship_3/projects_cycle",
+      "normalized_checksum": "ce8626f680efaa9408e08b5cee3ca7949cd811bc4b5a42615e9720d65f55a3f4"
+    },
+    {
+      "document_id": "internship-3-details",
+      "canonical_url": "https://skills4future.in/internship3",
+      "path": "internship_3/weekly_projects",
+      "normalized_checksum": "24cf8c0f7cfd04b24e3729f3637c98b33ef3e7a01b93111e65b580f0beda0b42"
+    },
+    {
+      "document_id": "internship-4-directory",
+      "canonical_url": "https://skills4future.in/internship4",
+      "path": "internship_4/projects_cycle",
+      "normalized_checksum": "954914d4ecf1a3a2a216c6697763f7e5404236c6eeadb6a4a350ed7e56044fca"
+    },
+    {
+      "document_id": "internship-4-details",
+      "canonical_url": "https://skills4future.in/internship4",
+      "path": "internship_4/weekly_projects",
+      "normalized_checksum": "35139772eb88983156ed720480e61eb3a0697dedb15984b6e3eda8fa810a8286"
+    },
+    {
+      "document_id": "internship-5-directory",
+      "canonical_url": "https://skills4future.in/internship5",
+      "path": "internship_5/projects_cycle",
+      "normalized_checksum": "6f3be5ff657dc8705d6b687cea6a101fa2208b5f5fa7440ba498b69a18880523"
+    },
+    {
+      "document_id": "internship-5-details",
+      "canonical_url": "https://skills4future.in/internship5",
+      "path": "internship_5/weekly_projects",
+      "normalized_checksum": "417c95bb8cd097a9c7166eed572cfd0cdcc6cdf56d7b134ea3fd47d9cb19b6e0"
+    },
+    {
+      "document_id": "internship-6-directory",
+      "canonical_url": "https://skills4future.in/internship6",
+      "path": "internship_6/projects_cycle",
+      "normalized_checksum": "4a07c2d0278bd89c6da54fd3112b3cbe2e6f5dd7fabd0756987889a89807d29f"
+    },
+    {
+      "document_id": "internship-6-details",
+      "canonical_url": "https://skills4future.in/internship6",
+      "path": "internship_6/weekly_projects",
+      "normalized_checksum": "c6284ba12ff80605a8304d5ebf4a2713f3bdf33e05c8913582c8be87ddc5c806"
+    }
+  ]
+}

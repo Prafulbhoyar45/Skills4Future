@@ -1,0 +1,14 @@
+{
+  "domain": "website/home",
+  "language": "en",
+  "priority": "high",
+  "source": "skills4future.in",
+  "version": "1.0",
+  "last_updated": "2026-07-23",
+  "retrieval_tags": [
+    "homepage",
+    "landing",
+    "overview",
+    "statistics"
+  ]
+}

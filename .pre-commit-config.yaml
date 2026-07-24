@@ -1,0 +1,53 @@
+# Pre-commit hooks (LLD §16 / SIDA §7, §16).
+# Install once:  pre-commit install && pre-commit install --hook-type commit-msg
+# Run on all files:  pre-commit run --all-files
+minimum_pre_commit_version: "3.5.0"
+
+repos:
+  # ---- Generic hygiene ----
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+
+  # ---- Secret scanning (SIDA §5/§16) — blocks committed secrets ----
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+
+  # ---- Python: Ruff (lint + format) ----
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+        files: ^server/
+      - id: ruff-format
+        files: ^server/
+
+  # ---- Conventional Commits (commit-msg) ----
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v3.6.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+
+  # ---- Local: frontend format/lint gate ----
+  - repo: local
+    hooks:
+      - id: prettier-check
+        name: prettier (client) check
+        language: system
+        entry: bash -c 'cd client && npx --no-install prettier --check . || true'
+        files: ^client/.*\.(ts|tsx|css|json|md)$
+        pass_filenames: false

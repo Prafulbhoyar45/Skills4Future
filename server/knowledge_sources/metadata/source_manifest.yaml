@@ -1,0 +1,20 @@
+# source_manifest.yaml  —  PLACEHOLDER (no logic; documentation template only)
+#
+# Purpose: human-authored index of every source document in knowledge_sources/.
+# This file is a PLACEHOLDER. It is NOT read by any code and implements no logic.
+# Populate entries manually as documents are added. Do not store generated artifacts here.
+#
+# schema (illustrative):
+#   sources:
+#     - id:            <stable-unique-id>
+#       path:          website/home/skills4future_homepage_v1.pdf
+#       category:      website/home
+#       title:         Skills4Future Homepage
+#       source_url:    https://skills4future.in/
+#       language:      en
+#       version:       v1
+#       date_added:    YYYY-MM-DD
+#       checksum:      <sha256-of-original>       # provenance only
+#       status:        source            # source | ingested | superseded
+
+sources: []   # placeholder — add entries manually

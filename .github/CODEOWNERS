@@ -1,0 +1,27 @@
+# CODEOWNERS — required reviewers per area (SIDA §7 role separation).
+# Placeholder team handles — replace with real teams when the org is provisioned [TBC].
+# Security-sensitive paths require security review.
+
+# Default
+*                       @skills4future/maintainers
+
+# Architecture docs are frozen — changes require architecture governance (ARB §18)
+/docs/architecture/     @skills4future/architecture-board
+/docs/adr/              @skills4future/architecture-board
+
+# Backend / AI
+/server/                @skills4future/backend
+/server/app/ai/         @skills4future/ai
+/server/app/domain/     @skills4future/backend @skills4future/architecture-board
+
+# Frontend
+/client/                @skills4future/frontend
+
+# Security-sensitive: CI, secrets posture, containers
+/.github/               @skills4future/devsecops
+/SECURITY.md            @skills4future/security
+/docs/secrets-management.md  @skills4future/security
+/**/Dockerfile          @skills4future/devsecops
+
+# Contracts (client↔server) — API governance
+/shared-contracts/      @skills4future/api-governance

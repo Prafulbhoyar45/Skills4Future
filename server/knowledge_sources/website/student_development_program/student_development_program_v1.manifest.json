@@ -1,0 +1,18 @@
+{
+  "id": "sdp",
+  "title": "Student Development Program",
+  "version": "1.0",
+  "document_type": "sdp",
+  "language": "en",
+  "priority": "high",
+  "source": "https://skills4future.in",
+  "topics": [
+    "sdp",
+    "student",
+    "development"
+  ],
+  "chunk_strategy": {
+    "size": 1000,
+    "overlap": 150
+  }
+}

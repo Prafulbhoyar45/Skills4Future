@@ -1,0 +1,19 @@
+{
+  "id": "program_partners",
+  "title": "Skills4Future Program Partners",
+  "version": "1.0",
+  "document_type": "partners",
+  "language": "en",
+  "priority": "medium",
+  "source": "https://skills4future.in",
+  "topics": [
+    "partners",
+    "shell",
+    "edunet",
+    "aicte"
+  ],
+  "chunk_strategy": {
+    "size": 1000,
+    "overlap": 150
+  }
+}

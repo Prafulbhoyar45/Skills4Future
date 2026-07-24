@@ -1,0 +1,18 @@
+{
+  "id": "fdp_2",
+  "title": "Faculty Development Program (Part 2)",
+  "version": "1.0",
+  "document_type": "fdp",
+  "language": "en",
+  "priority": "high",
+  "source": "https://skills4future.in",
+  "topics": [
+    "fdp",
+    "faculty",
+    "training"
+  ],
+  "chunk_strategy": {
+    "size": 1000,
+    "overlap": 150
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "creationInfo": {
+    "creators": [
+      "Tool: make_release_manifest.py"
+    ]
+  },
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "urn:s4f:rc1",
+  "name": "skills4future-chat-agent-RC1",
+  "packageCount": 37,
+  "packages": [
+    {
+      "name": "pydantic",
+      "supplier": "PyPI",
+      "type": "python",
+      "versionInfo": "2.11.7"
+    },
+    {
+      "name": "pydantic-settings",
+      "supplier": "PyPI",
+      "type": "python",
+      "versionInfo": "2.6.1"
+    },
+    {
+      "name": "python-json-logger",
+      "supplier": "PyPI",
+      "type": "python",
+      "versionInfo": "2.0.7"
+    },
+    {
+      "name": "SQLAlchemy",
+      "supplier": "PyPI",
+      "type": "python",
+      "versionInfo": "2.0.36"
+    },
+    {
+      "name": "alembic",
+      "supplier": "PyPI",
+      "type": "python",
+      "versionInfo": "1.14.0"
+    },
+    {
+      "name": "psycopg[binary]",
+      "supplier": "PyPI",
+      "type": "python",
+      "versionInfo": "3.2.3"
+    },
+    {
+      "name": "pgvector",
+      "supplier": "PyPI",
+      "type": "python",
+      "versionInfo": "0.3.6"
+    },
+    {
+      "name": "greenlet",
+      "supplier": "PyPI",
+      "type": "python",
+      "versionInfo": "3.1.1"
+    },
+    {
+      "name": "fastapi",
+      "supplier": "PyPI",
+      "type": "python",
+      "versionInfo": "0.115.6"
+    },
+    {
+      "name": "uvicorn[standard]",
+      "supplier": "PyPI",
+      "type": "python",
+      "versionInfo": "0.34.0"
+    },
+    {
+      "name": "langgraph",
+      "supplier": "PyPI",
+      "type": "python",
+      "versionInfo": "0.2.60"
+    },
+    {
+      "name": "langchain-core",
+      "supplier": "PyPI",
+      "type": "python",
+      "versionInfo": "0.3.28"
+    },
+    {
+      "name": "pyjwt",
+      "supplier": "PyPI",
+      "type": "python",
+      "versionInfo": "2.10.1"
+    },
+    {
+      "name": "next",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "15.1.3"
+    },
+    {
+      "name": "react",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "19.0.0"
+    },
+    {
+      "name": "react-dom",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "19.0.0"
+    },
+    {
+      "name": "@tanstack/react-query",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "5.62.11"
+    },
+    {
+      "name": "zustand",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "5.0.2"
+    },
+    {
+      "name": "react-hook-form",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "7.54.2"
+    },
+    {
+      "name": "@hookform/resolvers",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "3.10.0"
+    },
+    {
+      "name": "zod",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "3.24.1"
+    },
+    {
+      "name": "framer-motion",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "11.15.0"
+    },
+    {
+      "name": "class-variance-authority",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "0.7.1"
+    },
+    {
+      "name": "clsx",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "2.1.1"
+    },
+    {
+      "name": "tailwind-merge",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "2.6.0"
+    },
+    {
+      "name": "tailwindcss-animate",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "1.0.7"
+    },
+    {
+      "name": "lucide-react",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "0.469.0"
+    },
+    {
+      "name": "@radix-ui/react-slot",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "1.1.1"
+    },
+    {
+      "name": "@radix-ui/react-dialog",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "1.1.4"
+    },
+    {
+      "name": "@radix-ui/react-dropdown-menu",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "2.1.4"
+    },
+    {
+      "name": "@radix-ui/react-tabs",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "1.1.2"
+    },
+    {
+      "name": "@radix-ui/react-tooltip",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "1.1.6"
+    },
+    {
+      "name": "@radix-ui/react-toast",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "1.2.4"
+    },
+    {
+      "name": "@radix-ui/react-label",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "2.1.1"
+    },
+    {
+      "name": "@radix-ui/react-avatar",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "1.1.2"
+    },
+    {
+      "name": "@radix-ui/react-scroll-area",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "1.2.2"
+    },
+    {
+      "name": "@radix-ui/react-separator",
+      "supplier": "npm",
+      "type": "npm",
+      "versionInfo": "1.1.1"
+    }
+  ],
+  "spdxVersion": "SPDX-2.3"
+}

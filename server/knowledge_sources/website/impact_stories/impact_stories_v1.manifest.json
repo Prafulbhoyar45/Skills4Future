@@ -1,0 +1,18 @@
+{
+  "id": "impact_stories",
+  "title": "Skills4Future Impact Stories",
+  "version": "1.0",
+  "document_type": "impact_story",
+  "language": "en",
+  "priority": "high",
+  "source": "https://skills4future.in",
+  "topics": [
+    "impact",
+    "success-stories",
+    "regional"
+  ],
+  "chunk_strategy": {
+    "size": 1000,
+    "overlap": 150
+  }
+}

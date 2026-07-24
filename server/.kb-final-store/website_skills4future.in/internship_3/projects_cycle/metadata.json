@@ -1,0 +1,22 @@
+{
+  "title": "Shell-Edunet Skills4Future AICTE Internship — Internship 3 — Projects & Cycle",
+  "language": "en",
+  "category": "program",
+  "page_type": "program",
+  "connector_version": "3.1.0",
+  "normalized_checksum": "ce8626f680efaa9408e08b5cee3ca7949cd811bc4b5a42615e9720d65f55a3f4",
+  "document_type": "Internship",
+  "internship_number": 3,
+  "projects": [
+    "Air Quality Index Prediction Model with Python",
+    "Crop and Fertilizer Recommendation System using Machine Learning",
+    "Power BI Driven Exhaustive Analysis of Indian Agriculture Sector",
+    "Predicting Solar Power Output Using Linear Regression",
+    "Sustainable Supply Chain Performance Dashboard in Power BI"
+  ],
+  "tracks": [
+    "Data Analytics (Power BI)",
+    "AI/ML (Python)"
+  ],
+  "source_url": "https://skills4future.in/internship3"
+}

@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: pytest (server)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["server", "-v"],
+      "cwd": "${workspaceFolder}/server",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Python: validate settings (fail-fast check)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "python",
+      "args": ["-c", "from app.config import get_settings; print(get_settings())"],
+      "cwd": "${workspaceFolder}/server",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Next.js: dev (client)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/client"
+    }
+  ]
+}

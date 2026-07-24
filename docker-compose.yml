@@ -1,0 +1,82 @@
+# ─────────────────────────────────────────────────────────────
+# docker-compose.yml — LOCAL development platform (SIDA §3).
+# Phase 2.1 brings up the DATASTORES needed by later phases (Postgres+pgvector,
+# Redis) so developers have a real local platform. The app services (server/client)
+# are under the "app" profile and are placeholders until their phases add a running
+# process. NO schema/migrations are applied here (that is the Database phase).
+#
+# Usage:
+#   docker compose up -d db cache          # datastores only (default dev)
+#   docker compose --profile app up -d     # + app container shells (later phases)
+# ─────────────────────────────────────────────────────────────
+
+name: skills4future
+
+services:
+  db:
+    image: pgvector/pgvector:pg16 # PostgreSQL 16 with pgvector (EDD §5)
+    environment:
+      POSTGRES_USER: s4f
+      POSTGRES_PASSWORD: s4f_local_dev # LOCAL non-secret only (SIDA §5); vault in prod
+      POSTGRES_DB: skills4future
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U s4f -d skills4future"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - s4f_net
+
+  cache:
+    image: redis:7-alpine # Redis (EDD §11 cache tier)
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - s4f_net
+
+  # ---- App service shells (profile: app) — enabled in later phases ----
+  server:
+    profiles: ["app"]
+    build:
+      context: ./server
+      target: development
+    env_file:
+      - ./server/.env.example # local dev only; real secrets via vault (SIDA §5)
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    networks:
+      - s4f_net
+
+  client:
+    profiles: ["app"]
+    build:
+      context: ./client
+      target: development
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./client/.env.example
+    depends_on:
+      - server
+    networks:
+      - s4f_net
+
+volumes:
+  db_data:
+
+networks:
+  s4f_net:
+    driver: bridge

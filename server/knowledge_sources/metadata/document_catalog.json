@@ -1,0 +1,20 @@
+{
+  "_comment": "PLACEHOLDER — no logic. Human-maintained catalog of source documents in knowledge_sources/. Not read by any code. Do not store generated artifacts here.",
+  "_schema": {
+    "documents": [
+      {
+        "id": "<stable-unique-id>",
+        "path": "internships/internship_5/projects.pdf",
+        "category": "internships/internship_5",
+        "title": "Internship 5 — Projects",
+        "source_url": "https://skills4future.in/internship5",
+        "language": "en",
+        "version": "v1",
+        "date_added": "YYYY-MM-DD",
+        "checksum": "<sha256-of-original>",
+        "status": "source"
+      }
+    ]
+  },
+  "documents": []
+}

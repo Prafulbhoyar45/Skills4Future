@@ -1,0 +1,18 @@
+{
+  "id": "home_page_overview",
+  "title": "Skills4Future Homepage Overview",
+  "version": "1.0",
+  "document_type": "homepage",
+  "language": "en",
+  "priority": "high",
+  "source": "https://skills4future.in",
+  "topics": [
+    "overview",
+    "statistics",
+    "landing"
+  ],
+  "chunk_strategy": {
+    "size": 1000,
+    "overlap": 150
+  }
+}
