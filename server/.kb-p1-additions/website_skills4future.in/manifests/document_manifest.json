@@ -1,0 +1,30 @@
+{
+  "connector_id": "website:skills4future.in",
+  "connector_version": "3.1.0",
+  "documents": [
+    {
+      "document_id": "a1-internship5-weekly",
+      "canonical_url": "https://skills4future.in/internship5",
+      "path": "a1-internship5-weekly",
+      "normalized_checksum": "417c95bb8cd097a9c7166eed572cfd0cdcc6cdf56d7b134ea3fd47d9cb19b6e0"
+    },
+    {
+      "document_id": "a2-register",
+      "canonical_url": "https://skills4future.in/register",
+      "path": "a2-register",
+      "normalized_checksum": "85a1a2857605db90d278ea08a9fc6868218d5f36ac04b92e3523bfa2ad1dcf92"
+    },
+    {
+      "document_id": "a3-eligibility-matrix",
+      "canonical_url": "https://skills4future.in/internship",
+      "path": "a3-eligibility-matrix",
+      "normalized_checksum": "2b9db10b8db3ce19dd086779bf5d8cb0fb0485dc2c8ff614ce62a03b8e0d16a9"
+    },
+    {
+      "document_id": "a4-terminology",
+      "canonical_url": "https://skills4future.in/about-program",
+      "path": "a4-terminology",
+      "normalized_checksum": "587ad501839f6edcb304c7194c6e28bab88c8b2f4b281840977fffc39dd64a22"
+    }
+  ]
+}

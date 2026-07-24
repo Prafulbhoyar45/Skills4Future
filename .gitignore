@@ -100,3 +100,6 @@ server/audit.json
 kb_coverage_results.json
 kb_coverage_matrix.json
 kb_benchmark_results.json
+
+server/kb_p1_delta.json
+server/kb_p1_summary.json
