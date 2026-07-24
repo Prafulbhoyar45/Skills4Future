@@ -31,18 +31,20 @@ class AnalyticsRollup(UUIDPrimaryKeyMixin, TimestampMixin, TenantScopedMixin, Ba
     __tablename__ = "analytics_rollups"
     __table_args__ = (
         UniqueConstraint(
-            "metric", "dimensions_hash", "period_start",
+            "metric",
+            "dimensions_hash",
+            "period_start",
             name="uq_analytics_rollups_metric_dims_period",
         ),
         Index("ix_analytics_rollups_period_start", "period_start"),
     )
 
-    metric: Mapped[str] = mapped_column(String(120), nullable=False)   # e.g. "deflection_rate"
+    metric: Mapped[str] = mapped_column(String(120), nullable=False)  # e.g. "deflection_rate"
     dimensions: Mapped[dict | None] = mapped_column(JSONB, nullable=True)  # e.g. {"language":"en"}
     dimensions_hash: Mapped[str] = mapped_column(String(64), nullable=False)
     period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
-    value: Mapped[dict | None] = mapped_column(JSONB, nullable=True)   # measures
+    value: Mapped[dict | None] = mapped_column(JSONB, nullable=True)  # measures
 
 
 class ContentGap(UUIDPrimaryKeyMixin, TimestampMixin, TenantScopedMixin, Base):

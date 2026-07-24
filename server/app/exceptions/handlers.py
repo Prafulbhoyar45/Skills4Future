@@ -53,10 +53,19 @@ def _json(envelope: ErrorEnvelope, status_code: int) -> JSONResponse:
 async def _app_error_handler(_: Request, exc: AppError) -> JSONResponse:
     status = _STATUS_BY_CATEGORY.get(exc.category, 500)
     envelope = ErrorEnvelope.from_exception(exc)
-    channel_log = _sec if exc.category in {ErrorCategory.AUTHENTICATION, ErrorCategory.AUTHORIZATION} else _log
+    channel_log = (
+        _sec
+        if exc.category in {ErrorCategory.AUTHENTICATION, ErrorCategory.AUTHORIZATION}
+        else _log
+    )
     channel_log.warning(
         "error.handled",
-        extra={"event": "error.handled", "code": exc.code, "category": exc.category.value, "status": status},
+        extra={
+            "event": "error.handled",
+            "code": exc.code,
+            "category": exc.category.value,
+            "status": status,
+        },
     )
     return _json(envelope, status)
 

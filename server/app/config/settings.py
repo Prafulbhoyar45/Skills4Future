@@ -26,7 +26,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Local-development JWT secret. Referenced by both the field default and the production
 # fail-fast validator so the two can never drift apart (RC1 finding H-1).
-DEV_JWT_SECRET = "dev-only-insecure-secret-change-me"
+DEV_JWT_SECRET = "dev-only-insecure-secret-change-me"  # noqa: S105 - local default; production start-up is blocked by the validator below
 # Minimum acceptable HS256 secret length in production (>= 256-bit equivalent).
 MIN_PRODUCTION_JWT_SECRET_LENGTH = 32
 
@@ -83,15 +83,15 @@ class DatabaseSettings(BaseSettings):
     port: int = Field(default=5432, ge=1, le=65535)
     name: str = "skills4future"
     user: str = "s4f"
-    password: str = "s4f_local_dev"     # LOCAL default only; vault-injected in prod
+    password: str = "s4f_local_dev"  # noqa: S105 - local compose default; overridden by env in every deployed environment  # LOCAL default only; vault-injected in prod
     # Connection pooling (EDD §11 / §12).
     pool_size: int = Field(default=10, ge=1, le=200)
     max_overflow: int = Field(default=20, ge=0, le=200)
     pool_timeout_seconds: int = Field(default=30, ge=1, le=300)
-    pool_recycle_seconds: int = Field(default=1800, ge=60)      # recycle every 30m
+    pool_recycle_seconds: int = Field(default=1800, ge=60)  # recycle every 30m
     pool_pre_ping: bool = True
-    statement_timeout_ms: int = Field(default=30_000, ge=0)     # server-side guard
-    echo_sql: bool = False                                      # never True in prod
+    statement_timeout_ms: int = Field(default=30_000, ge=0)  # server-side guard
+    echo_sql: bool = False  # never True in prod
     # Optional dedicated read-replica DSN host (EDD §11 read replicas). Empty = primary.
     read_replica_host: str = ""
     # Vector dimension for pgvector embeddings (EDD §5). [TBC — ARB OI-8].
@@ -108,12 +108,12 @@ class ServerSettings(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="S4F_SERVER_", extra="ignore")
 
-    host: str = "0.0.0.0"                                       # noqa: S104 - container bind
+    host: str = "0.0.0.0"  # noqa: S104 - container bind
     port: int = Field(default=8000, ge=1, le=65535)
-    root_path: str = ""                                         # behind a proxy prefix
+    root_path: str = ""  # behind a proxy prefix
     # Max request body size (bytes) — request-size limit (SIDA §6). 10 MiB default.
     max_request_body_bytes: int = Field(default=10 * 1024 * 1024, ge=1024)
-    gzip_min_size_bytes: int = Field(default=1024, ge=0)        # AICD §3 compression
+    gzip_min_size_bytes: int = Field(default=1024, ge=0)  # AICD §3 compression
 
 
 class SecuritySettings(BaseSettings):
@@ -132,7 +132,7 @@ class SecuritySettings(BaseSettings):
     trusted_hosts: list[str] = Field(default_factory=lambda: ["*"])
     # Whether the app sits behind a trusted proxy that terminates TLS (SIDA §4).
     behind_proxy: bool = True
-    enable_hsts: bool = False                                   # enabled at edge in prod
+    enable_hsts: bool = False  # enabled at edge in prod
     # Rate limiting (Phase 2.6 — AICD §3/§13). In-process limiter; Redis-backed seam later.
     rate_limit_enabled: bool = False
     rate_limit_per_minute: int = Field(default=60, ge=1)
@@ -140,8 +140,8 @@ class SecuritySettings(BaseSettings):
     csrf_protection_enabled: bool = False
 
     # --- JWT (Phase 2.6 — AICD §6). Secret is vault-injected in prod (SIDA §5). ---
-    jwt_secret: str = DEV_JWT_SECRET   # LOCAL default; MUST be overridden in production
-    jwt_algorithm: str = "HS256"                              # RS256/OIDC is a [TBC] seam (OI-6)
+    jwt_secret: str = DEV_JWT_SECRET  # LOCAL default; MUST be overridden in production
+    jwt_algorithm: str = "HS256"  # RS256/OIDC is a [TBC] seam (OI-6)
     jwt_issuer: str = "skills4future"
     jwt_audience: str = "skills4future-api"
     access_token_ttl_seconds: int = Field(default=3600, ge=60)
@@ -153,7 +153,7 @@ class ObservabilitySettings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="S4F_OBS_", extra="ignore")
 
     metrics_enabled: bool = True
-    tracing_enabled: bool = False                              # OTel SDK wired in Infra phase
+    tracing_enabled: bool = False  # OTel SDK wired in Infra phase
     service_name: str = "skills4future-server"
 
 
@@ -166,16 +166,16 @@ class KnowledgeSettings(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="S4F_KB_", extra="ignore")
 
-    storage_backend: str = "local"                             # local | object
-    local_storage_path: str = "./.knowledge-store"            # dev only; git-ignored
-    object_storage_bucket: str = ""                            # set when backend=object
-    max_file_size_bytes: int = Field(default=25 * 1024 * 1024, ge=1)   # 25 MiB default
+    storage_backend: str = "local"  # local | object
+    local_storage_path: str = "./.knowledge-store"  # dev only; git-ignored
+    object_storage_bucket: str = ""  # set when backend=object
+    max_file_size_bytes: int = Field(default=25 * 1024 * 1024, ge=1)  # 25 MiB default
     # Supported source formats (EDD §6 / FR-5.1). Must map to DocumentSourceFormat.
     supported_formats: list[str] = Field(
         default_factory=lambda: ["pdf", "docx", "html", "text", "faq"]
     )
     # Chunking framework defaults (structure only — NO embeddings this phase).
-    default_chunk_size: int = Field(default=1000, ge=1)        # characters (fixed strategy)
+    default_chunk_size: int = Field(default=1000, ge=1)  # characters (fixed strategy)
     default_chunk_overlap: int = Field(default=150, ge=0)
 
 
@@ -251,7 +251,7 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(
         env_prefix="S4F_",
-        env_file=".env",          # local dev only; ignored by git
+        env_file=".env",  # local dev only; ignored by git
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",

@@ -72,11 +72,15 @@ class Worker(ABC, Generic[_TPayload]):
             try:
                 await self.handle(payload, context)
                 return True
-            except Exception:  # noqa: BLE001 - retry/DLQ per policy
+            except Exception:
                 if attempt >= self.retry_policy.max_attempts:
                     _log.error(
                         "worker.dead_letter",
-                        extra={"event": "worker.dead_letter", "worker": self.name, "job_id": context.job_id},
+                        extra={
+                            "event": "worker.dead_letter",
+                            "worker": self.name,
+                            "job_id": context.job_id,
+                        },
                     )
                     return False
                 await asyncio.sleep(self.retry_policy.delay_for(attempt))

@@ -12,9 +12,9 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class ConfidenceSignals:
-    grounding_top_score: float          # from grounding gate
-    rerank_top_score: float             # best reranked score
-    faithfulness_support: float         # from hallucination guard
+    grounding_top_score: float  # from grounding gate
+    rerank_top_score: float  # best reranked score
+    faithfulness_support: float  # from hallucination guard
     citation_count: int
 
 

@@ -99,9 +99,27 @@ select = [
   "RUF",
 ]
 ignore = ["S101"]  # allow `assert` in tests (see per-file override)
+# Documentation in this repository uses typographic punctuation (em/en dashes, curly quotes).
+# These are intentional in prose and carry no ambiguity risk in identifiers, so RUF001/RUF002
+# are told to accept them rather than being disabled.
+allowed-confusables = ["—", "–", "‘", "’", "“", "”", "×", "≥"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106"]  # asserts + dummy secrets allowed in tests
+# FastAPI REQUIRES `Depends(...)` in parameter defaults — it is the framework's dependency-injection
+# idiom, not the mutable-default bug B008 targets. Scoped to the dependency module only.
+"app/api/v1/dependencies/authz.py" = ["B008"]
+# "bearer" is the RFC 6750 authentication *scheme name* returned in the token response, not a
+# credential. Scoped to the two auth modules that emit it.
+"app/api/v1/routers/auth.py" = ["S106"]
+"app/api/v1/schemas/auth.py" = ["S105"]
+# Prompt text is versioned, hash-pinned CONTENT. Re-wrapping these string literals would alter the
+# prompt itself (and its version hash), which is prohibited. Line length is therefore not enforced
+# on the prompt registry — the only file where a line break is semantically meaningful.
+"app/ai/prompting/manager.py" = ["E501"]
+# Diagnostic/operational scripts: long f-string report lines are deliberately single-line so their
+# console output is greppable. Not product code.
+"scripts/**" = ["E501"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["app"]

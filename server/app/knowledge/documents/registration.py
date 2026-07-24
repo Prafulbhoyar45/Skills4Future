@@ -35,7 +35,7 @@ from app.knowledge.versioning import VersionManager
 
 @dataclass
 class RegistrationResult:
-    status: str                                   # "registered" | "duplicate" | "rejected"
+    status: str  # "registered" | "duplicate" | "rejected"
     document_id: uuid.UUID | None = None
     document_version_id: uuid.UUID | None = None
     checksum: str | None = None

@@ -23,11 +23,11 @@ from app.infrastructure.persistence.enums import KnowledgeLifecycleState as Stat
 
 
 class WorkflowAction(str, Enum):
-    SUBMIT_FOR_REVIEW = "submit_for_review"   # DRAFT → PENDING_APPROVAL
-    APPROVE = "approve"                        # PENDING_APPROVAL → APPROVED
-    REJECT = "reject"                          # PENDING_APPROVAL → DRAFT
-    SUPERSEDE = "supersede"                    # APPROVED → SUPERSEDED
-    ARCHIVE = "archive"                        # APPROVED|DRAFT → EXPIRED
+    SUBMIT_FOR_REVIEW = "submit_for_review"  # DRAFT → PENDING_APPROVAL
+    APPROVE = "approve"  # PENDING_APPROVAL → APPROVED
+    REJECT = "reject"  # PENDING_APPROVAL → DRAFT
+    SUPERSEDE = "supersede"  # APPROVED → SUPERSEDED
+    ARCHIVE = "archive"  # APPROVED|DRAFT → EXPIRED
 
 
 # Explicit allowed (from_state, action) → to_state.

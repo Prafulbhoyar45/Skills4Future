@@ -28,7 +28,5 @@ class DocumentRepository(BaseRepository[Document]):
         return (await self._session.execute(stmt)).scalars().first()
 
     async def list_by_format(self, fmt: DocumentSourceFormat) -> Sequence[Document]:
-        stmt = select(Document).where(
-            Document.source_format == fmt, Document.deleted_at.is_(None)
-        )
+        stmt = select(Document).where(Document.source_format == fmt, Document.deleted_at.is_(None))
         return list((await self._session.execute(stmt)).scalars().all())

@@ -91,9 +91,7 @@ class EmbeddingService:
                 results[idx] = vector
         return [r for r in results if r is not None]
 
-    async def embed_and_build(
-        self, chunk_id: uuid.UUID, text: str
-    ) -> Embedding:
+    async def embed_and_build(self, chunk_id: uuid.UUID, text: str) -> Embedding:
         """Produce a persistence ``Embedding`` row for a chunk (stored by the caller/UoW).
 
         Storing uses the existing persistence layer (EDD §5); this does NOT commit.

@@ -52,7 +52,7 @@ class ProviderType(str, Enum):
     CLAUDE = "claude"
     OPENAI = "openai"
     OLLAMA = "ollama"
-    GROK = "grok"          # xAI Grok / OpenAI-compatible (also serves Groq Cloud via base_url)
+    GROK = "grok"  # xAI Grok / OpenAI-compatible (also serves Groq Cloud via base_url)
 
 
 class ProviderCapability(str, Enum):
@@ -121,10 +121,10 @@ class EscalationStatus(str, Enum):
 class AuditEventType(str, Enum):
     """Audit event classes (EDD §10 / FR-8)."""
 
-    INTERACTION = "interaction"        # a chat Q&A (question, answer, sources, version)
-    ADMIN_ACTION = "admin_action"      # content approval, role change, etc.
-    SECURITY = "security"              # authn/authz decision, injection block
-    SYSTEM = "system"                  # lifecycle events
+    INTERACTION = "interaction"  # a chat Q&A (question, answer, sources, version)
+    ADMIN_ACTION = "admin_action"  # content approval, role change, etc.
+    SECURITY = "security"  # authn/authz decision, injection block
+    SYSTEM = "system"  # lifecycle events
 
 
 class EvaluationType(str, Enum):

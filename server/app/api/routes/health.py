@@ -27,19 +27,31 @@ def _to_response(report) -> HealthResponse:  # type: ignore[no-untyped-def]
     )
 
 
-@router.get("/health", response_model=HealthResponse, operation_id="getHealth", summary="Overall health")
+@router.get(
+    "/health", response_model=HealthResponse, operation_id="getHealth", summary="Overall health"
+)
 async def health() -> HealthResponse:
     report = await check_readiness(include_database=True)
     return _to_response(report)
 
 
-@router.get("/health/live", response_model=LivenessResponse, operation_id="getLiveness", summary="Liveness probe")
+@router.get(
+    "/health/live",
+    response_model=LivenessResponse,
+    operation_id="getLiveness",
+    summary="Liveness probe",
+)
 async def liveness() -> LivenessResponse:
     # Liveness = the process can serve requests. No dependency checks (AICD §4.9).
     return LivenessResponse(status="alive")
 
 
-@router.get("/health/ready", response_model=HealthResponse, operation_id="getReadiness", summary="Readiness probe")
+@router.get(
+    "/health/ready",
+    response_model=HealthResponse,
+    operation_id="getReadiness",
+    summary="Readiness probe",
+)
 async def readiness(response: Response) -> HealthResponse:
     report = await check_readiness(include_database=True)
     # 503 when not ready so orchestrators/LB gate traffic correctly (SIDA §11).

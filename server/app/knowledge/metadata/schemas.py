@@ -26,8 +26,8 @@ class SourceMetadata(BaseModel):
     """Provenance of a document (EDD §6 source tracking)."""
 
     source_format: DocumentSourceFormat
-    source_authority: str | None = None      # for precedence resolution (FR-2.8 [TBC OI-5])
-    origin_reference: str | None = None       # upstream system/URL/id
+    source_authority: str | None = None  # for precedence resolution (FR-2.8 [TBC OI-5])
+    origin_reference: str | None = None  # upstream system/URL/id
 
 
 class ClassificationMetadata(BaseModel):
@@ -41,8 +41,8 @@ class ClassificationMetadata(BaseModel):
 class LanguageMetadata(BaseModel):
     """Language of the content (EDD §15). [Language set TBC — OI-1]."""
 
-    language: str = "en"                      # ISO code
-    translation_of: str | None = None         # document id of the base-language source
+    language: str = "en"  # ISO code
+    translation_of: str | None = None  # document id of the base-language source
 
 
 class CurriculumMetadata(BaseModel):

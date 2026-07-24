@@ -10,7 +10,8 @@ Reads a document repository (default ``knowledge_sources/``) recursively, associ
 its sibling folder ``metadata.json`` and its per-file ``<stem>.manifest.json``.
 
 Read-only and non-destructive: it NEVER OCRs, repairs, rewrites or edits a document. Unsupported or
-defective files (encrypted / corrupted / empty / image-only / duplicate) are SKIPPED and REPORTED via
+defective files (encrypted / corrupted / empty / image-only / duplicate) are SKIPPED and
+REPORTED via
 :attr:`PdfConnector.issues`.
 
 ``pypdf`` is an opt-in extra (``ingestion-pdf``); the import is guarded so the rest of the ingestion
@@ -55,7 +56,7 @@ class PdfIssue:
     """A skipped or flagged document (reported, never repaired)."""
 
     path: str
-    kind: str            # encrypted | corrupted | empty | image_only | duplicate
+    kind: str  # encrypted | corrupted | empty | image_only | duplicate
     detail: str = ""
 
     def to_dict(self) -> dict:
@@ -97,8 +98,8 @@ class PdfConnector(Connector):
         self.connector_id = f"pdf:{self._root.name}"
         self._issues: list[PdfIssue] = []
         self._docs: list[PdfDocumentInfo] = []
-        self._seen_hashes: dict[str, str] = {}          # file sha256 -> first path seen
-        self._ctx: dict[str, dict] = {}                 # canonical_url -> extraction context
+        self._seen_hashes: dict[str, str] = {}  # file sha256 -> first path seen
+        self._ctx: dict[str, dict] = {}  # canonical_url -> extraction context
 
     # ---- observability (consumed by reports; no pipeline coupling) ----
     @property
@@ -165,18 +166,24 @@ class PdfConnector(Connector):
 
         if not text:
             self._issues.append(
-                PdfIssue(rel, "image_only", f"{pages} pages, 0 extractable characters"))
+                PdfIssue(rel, "image_only", f"{pages} pages, 0 extractable characters")
+            )
             return None
         if len(text) / max(pages, 1) < _SCANNED_CHARS_PER_PAGE:
-            self._issues.append(PdfIssue(
-                rel, "image_only",
-                f"{pages} pages, {len(text)} chars (<{_SCANNED_CHARS_PER_PAGE}/page) — likely scanned"))
+            self._issues.append(
+                PdfIssue(
+                    rel,
+                    "image_only",
+                    f"{pages} pages, {len(text)} chars (<{_SCANNED_CHARS_PER_PAGE}/page) — likely scanned",
+                )
+            )
             return None
 
         file_hash = hashlib.sha256(path.read_bytes()).hexdigest()
         if file_hash in self._seen_hashes:
-            self._issues.append(PdfIssue(
-                rel, "duplicate", f"identical sha256 to {self._seen_hashes[file_hash]}"))
+            self._issues.append(
+                PdfIssue(rel, "duplicate", f"identical sha256 to {self._seen_hashes[file_hash]}")
+            )
             return None
         self._seen_hashes[file_hash] = rel
 
@@ -199,7 +206,7 @@ class PdfConnector(Connector):
         return RawPage(
             url=canonical,
             canonical_url=canonical,
-            html=text,                                   # raw extract (drives raw_checksum)
+            html=text,  # raw extract (drives raw_checksum)
             page_type=self._page_type(info.domain),
             depth=0,
             fetched_at=datetime.now(UTC).isoformat(),
@@ -235,7 +242,8 @@ class PdfConnector(Connector):
         reader = PdfReader(str(path))
         if reader.is_encrypted:
             self._issues.append(
-                PdfIssue(self._rel(path), "encrypted", "password-protected — skipped"))
+                PdfIssue(self._rel(path), "encrypted", "password-protected — skipped")
+            )
             return None
         return reader
 
@@ -282,7 +290,8 @@ class PdfConnector(Connector):
             domain = str(meta.get("domain", ""))
             if domain and not self._rel(path.parent).endswith(domain.split("/")[-1]):
                 problems.append(
-                    f"metadata.domain '{domain}' does not match folder '{self._rel(path.parent)}'")
+                    f"metadata.domain '{domain}' does not match folder '{self._rel(path.parent)}'"
+                )
         return problems
 
 
@@ -312,8 +321,9 @@ def _blocks_from_text(text: str) -> list[ContentBlock]:
             blocks.append(ContentBlock(type=BlockType.TABLE, rows=rows))
             continue
         if all(_is_item(ln) for ln in lines):
-            blocks.append(ContentBlock(
-                type=BlockType.LIST, items=[_strip_bullet(ln) for ln in lines]))
+            blocks.append(
+                ContentBlock(type=BlockType.LIST, items=[_strip_bullet(ln) for ln in lines])
+            )
             continue
         blocks.append(ContentBlock(type=BlockType.PARAGRAPH, text=" ".join(lines).strip()))
     return blocks

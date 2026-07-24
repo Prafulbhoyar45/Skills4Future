@@ -74,12 +74,12 @@ class Citation:
 
 
 class AbstentionReason(str, Enum):
-    NO_CONTEXT = "no_context"                 # grounding gate: nothing relevant retrieved
-    LOW_GROUNDING = "low_grounding"           # below relevance threshold
-    UNFAITHFUL = "unfaithful"                 # hallucination guard blocked
-    LOW_CONFIDENCE = "low_confidence"         # confidence below abstention threshold
-    OUT_OF_SCOPE = "out_of_scope"             # refusal (advice/off-topic)
-    UNSAFE = "unsafe"                         # moderation/injection block
+    NO_CONTEXT = "no_context"  # grounding gate: nothing relevant retrieved
+    LOW_GROUNDING = "low_grounding"  # below relevance threshold
+    UNFAITHFUL = "unfaithful"  # hallucination guard blocked
+    LOW_CONFIDENCE = "low_confidence"  # confidence below abstention threshold
+    OUT_OF_SCOPE = "out_of_scope"  # refusal (advice/off-topic)
+    UNSAFE = "unsafe"  # moderation/injection block
     PROVIDER_UNAVAILABLE = "provider_unavailable"
 
 
@@ -91,7 +91,7 @@ class AnswerRequest:
     role: RoleType
     user_id: uuid.UUID | None = None
     session_id: uuid.UUID | None = None
-    language: str | None = None               # override; else auto-detected
+    language: str | None = None  # override; else auto-detected
 
 
 @dataclass(frozen=True)

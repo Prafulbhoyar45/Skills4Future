@@ -21,16 +21,26 @@ def _build_store(tmp_path: Path) -> tuple[str, str]:
     from app.ingestion.connectors.website import WebsiteConnector
     from app.ingestion.pipeline import IngestionPipeline
 
-    ROOT = "https://skills4future.in"
+    root = "https://skills4future.in"
 
     def pg(t, b, c):
-        return (f'<html lang="en"><head><title>{t}</title><link rel="canonical" href="{c}"/></head>'
-                f'<body><header><nav><a href="/">Home</a></nav></header><main>{b}</main>'
-                f'<footer>© 2026 all rights reserved</footer></body></html>')
+        return (
+            f'<html lang="en"><head><title>{t}</title><link rel="canonical" href="{c}"/></head>'
+            f'<body><header><nav><a href="/">Home</a></nav></header><main>{b}</main>'
+            f"<footer>© 2026 all rights reserved</footer></body></html>"
+        )
 
     pages = {
-        f"{ROOT}/": pg("Home", "<h1>Home</h1><p>The Skills4Future program prepares learners for future ready careers with industry aligned training certification and mentorship support offered.</p><p><a href='/faq'>FAQ</a></p>", f"{ROOT}/"),
-        f"{ROOT}/faq": pg("FAQ", "<h1>FAQ</h1><h2>Cost?</h2><p>The Skills4Future program is fully funded for all eligible students in the region and provides certification and mentorship throughout the training period.</p>", f"{ROOT}/faq"),
+        f"{root}/": pg(
+            "Home",
+            "<h1>Home</h1><p>The Skills4Future program prepares learners for future ready careers with industry aligned training certification and mentorship support offered.</p><p><a href='/faq'>FAQ</a></p>",
+            f"{root}/",
+        ),
+        f"{root}/faq": pg(
+            "FAQ",
+            "<h1>FAQ</h1><h2>Cost?</h2><p>The Skills4Future program is fully funded for all eligible students in the region and provides certification and mentorship throughout the training period.</p>",
+            f"{root}/faq",
+        ),
     }
 
     def fetch(u):
@@ -90,11 +100,20 @@ def test_checkpoint_roundtrip(tmp_path) -> None:  # type: ignore[no-untyped-def]
     from app.ingestion.loader.checkpoint import Checkpoint, CheckpointStore
 
     store = CheckpointStore(tmp_path / "cp.json")
-    cp = Checkpoint(job_id="j1", connector_id="c", kb_version_id="kb1", stage="registered",
-                    embedded_chunk_ids={"a", "b"})
+    cp = Checkpoint(
+        job_id="j1",
+        connector_id="c",
+        kb_version_id="kb1",
+        stage="registered",
+        embedded_chunk_ids={"a", "b"},
+    )
     store.save(cp)
     loaded = store.load()
-    assert loaded is not None and loaded.kb_version_id == "kb1" and loaded.embedded_chunk_ids == {"a", "b"}
+    assert (
+        loaded is not None
+        and loaded.kb_version_id == "kb1"
+        and loaded.embedded_chunk_ids == {"a", "b"}
+    )
 
 
 # ---- DB-guarded full pipeline ----
@@ -156,7 +175,9 @@ async def test_full_load_register_approve_embed_verify_publish(db_session, tmp_p
     # 3) chunk (existing chunking service) + 4) embed (existing EmbeddingService, dim-matched mock)
     chunker = ChunkLoader(db_session)
     for e in entries:
-        doc = await DocumentRepository(db_session).find_by_storage_ref(f"local://{sha256_bytes(e.markdown.encode())}")
+        doc = await DocumentRepository(db_session).find_by_storage_ref(
+            f"local://{sha256_bytes(e.markdown.encode())}"
+        )
         await chunker.chunk_document(document_id=doc.id, kb_version_id=kb.id, entry=e)
     await db_session.flush()
     svc = EmbeddingService(MockEmbeddingProvider(dim=dim), model="mock", expected_dimension=dim)
@@ -174,5 +195,6 @@ async def test_full_load_register_approve_embed_verify_publish(db_session, tmp_p
     )
     await db_session.flush()
     from app.knowledge.repositories import KnowledgeRepository
+
     active = await KnowledgeRepository(db_session).get_active()
     assert active is not None and active.id == kb.id

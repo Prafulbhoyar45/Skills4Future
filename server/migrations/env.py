@@ -21,7 +21,7 @@ from app.config import get_settings
 
 # Import the aggregated metadata (all models) — MUST import the package so every
 # entity is registered on Base.metadata.
-from app.infrastructure.persistence.models import Base  # noqa: E402
+from app.infrastructure.persistence.models import Base
 
 config = context.config
 

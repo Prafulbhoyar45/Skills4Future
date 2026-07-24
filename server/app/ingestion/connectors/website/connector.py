@@ -20,7 +20,9 @@ from app.ingestion.models import CrawlState, RawPage
 class WebsiteConnector(Connector):
     connector_version = "3.1.0"
 
-    def __init__(self, config: IngestionConfig | None = None, *, fetch: FetchFn | None = None) -> None:
+    def __init__(
+        self, config: IngestionConfig | None = None, *, fetch: FetchFn | None = None
+    ) -> None:
         super().__init__(config or IngestionConfig())
         self.connector_id = f"website:{discovery.registrable(self.config.crawl.root_url)}"
         self._crawler = Crawler(self.config.crawl, fetch=fetch)
@@ -31,7 +33,9 @@ class WebsiteConnector(Connector):
         return self._crawler.new_state()
 
     def crawl(self, state: CrawlState) -> Iterator[RawPage]:
-        return self._crawler.crawl(state, on_event=lambda kind, url: self._events.append((kind, url)))
+        return self._crawler.crawl(
+            state, on_event=lambda kind, url: self._events.append((kind, url))
+        )
 
     def download(self, url: str) -> RawPage | None:
         html = self._crawler._fetch_with_retry(discovery.canonicalize(url))
@@ -40,8 +44,14 @@ class WebsiteConnector(Connector):
         body, status, last_modified = html
         page_type = discovery.classify(url, None, self.config.crawl)
         return RawPage(
-            url=discovery.canonicalize(url), canonical_url=discovery.canonicalize(url), html=body,
-            page_type=page_type, depth=0, fetched_at="", last_modified=last_modified, status=status,
+            url=discovery.canonicalize(url),
+            canonical_url=discovery.canonicalize(url),
+            html=body,
+            page_type=page_type,
+            depth=0,
+            fetched_at="",
+            last_modified=last_modified,
+            status=status,
         )
 
     def extract(self, raw: RawPage) -> ExtractResult:

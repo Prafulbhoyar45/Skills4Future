@@ -62,16 +62,17 @@ class RetrievalLog(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     """
 
     __tablename__ = "retrieval_logs"
-    __table_args__ = (
-        Index("ix_retrieval_logs_created_at", "created_at"),
-    )
+    __table_args__ = (Index("ix_retrieval_logs_created_at", "created_at"),)
 
     message_id: Mapped[uuid.UUID] = mapped_column(
-        PGUUID(as_uuid=True), ForeignKey("messages.id", ondelete="CASCADE"), unique=True, nullable=False
+        PGUUID(as_uuid=True),
+        ForeignKey("messages.id", ondelete="CASCADE"),
+        unique=True,
+        nullable=False,
     )
-    filters: Mapped[dict | None] = mapped_column(JSONB, nullable=True)       # role/lang/date filters
-    candidates: Mapped[dict | None] = mapped_column(JSONB, nullable=True)    # ids + scores + rerank
-    grounding_passed: Mapped[bool | None] = mapped_column(nullable=True)     # gate decision
+    filters: Mapped[dict | None] = mapped_column(JSONB, nullable=True)  # role/lang/date filters
+    candidates: Mapped[dict | None] = mapped_column(JSONB, nullable=True)  # ids + scores + rerank
+    grounding_passed: Mapped[bool | None] = mapped_column(nullable=True)  # gate decision
     top_score: Mapped[float | None] = mapped_column(nullable=True)
 
     message: Mapped[Message] = relationship(back_populates="retrieval_log", lazy="joined")
@@ -92,7 +93,9 @@ class Feedback(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     user_id: Mapped[uuid.UUID] = mapped_column(
         PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
     )
-    rating: Mapped[FeedbackRating] = mapped_column(pg_enum(FeedbackRating, "feedback_rating"), nullable=False)
+    rating: Mapped[FeedbackRating] = mapped_column(
+        pg_enum(FeedbackRating, "feedback_rating"), nullable=False
+    )
     comment: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     message: Mapped[Message] = relationship(back_populates="feedback", lazy="joined")
@@ -112,10 +115,16 @@ class Escalation(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
 
     message_id: Mapped[uuid.UUID | None] = mapped_column(
-        PGUUID(as_uuid=True), ForeignKey("messages.id", ondelete="SET NULL"), unique=True, nullable=True
+        PGUUID(as_uuid=True),
+        ForeignKey("messages.id", ondelete="SET NULL"),
+        unique=True,
+        nullable=True,
     )
     chat_session_id: Mapped[uuid.UUID] = mapped_column(
-        PGUUID(as_uuid=True), ForeignKey("chat_sessions.id", ondelete="CASCADE"), nullable=False, index=True
+        PGUUID(as_uuid=True),
+        ForeignKey("chat_sessions.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     user_id: Mapped[uuid.UUID] = mapped_column(
         PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
@@ -124,7 +133,9 @@ class Escalation(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
     status: Mapped[EscalationStatus] = mapped_column(
-        pg_enum(EscalationStatus, "escalation_status"), default=EscalationStatus.OPEN, nullable=False
+        pg_enum(EscalationStatus, "escalation_status"),
+        default=EscalationStatus.OPEN,
+        nullable=False,
     )
     question: Mapped[str] = mapped_column(Text, nullable=False)  # captured question + context
     language: Mapped[str | None] = mapped_column(String(16), nullable=True)

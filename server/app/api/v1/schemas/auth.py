@@ -1,4 +1,5 @@
 """Auth schemas (login). Request/response contracts only — no business logic."""
+
 from __future__ import annotations
 
 import re

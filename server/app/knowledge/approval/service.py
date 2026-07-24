@@ -22,7 +22,9 @@ class ApprovalService:
     async def submit_for_review(
         self, version: DocumentVersion, *, actor_id: uuid.UUID | None = None
     ) -> DocumentVersion:
-        return await self._engine.transition(version, WorkflowAction.SUBMIT_FOR_REVIEW, actor_id=actor_id)
+        return await self._engine.transition(
+            version, WorkflowAction.SUBMIT_FOR_REVIEW, actor_id=actor_id
+        )
 
     async def approve(
         self, version: DocumentVersion, *, actor_id: uuid.UUID | None = None
@@ -30,7 +32,11 @@ class ApprovalService:
         return await self._engine.transition(version, WorkflowAction.APPROVE, actor_id=actor_id)
 
     async def reject(
-        self, version: DocumentVersion, *, actor_id: uuid.UUID | None = None, reason: str | None = None
+        self,
+        version: DocumentVersion,
+        *,
+        actor_id: uuid.UUID | None = None,
+        reason: str | None = None,
     ) -> DocumentVersion:
         return await self._engine.transition(
             version, WorkflowAction.REJECT, actor_id=actor_id, reason=reason

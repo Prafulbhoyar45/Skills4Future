@@ -20,7 +20,9 @@ from app.knowledge.storage.local import LocalStorageProvider
 def _meta() -> DocumentMetadata:
     return DocumentMetadata(
         title="Program Handbook",
-        source=SourceMetadata(source_format=DocumentSourceFormat.TEXT, source_authority="program-office"),
+        source=SourceMetadata(
+            source_format=DocumentSourceFormat.TEXT, source_authority="program-office"
+        ),
     )
 
 
@@ -28,7 +30,9 @@ def _meta() -> DocumentMetadata:
 async def test_register_document(db_session, tmp_path) -> None:  # type: ignore[no-untyped-def]
     storage = LocalStorageProvider(str(tmp_path))
     service = DocumentRegistrationService(db_session, storage=storage)
-    ctx = UploadContext(filename="h.txt", content_type="text/plain", data=b"Welcome to Skills4Future.")
+    ctx = UploadContext(
+        filename="h.txt", content_type="text/plain", data=b"Welcome to Skills4Future."
+    )
 
     result = await service.register(ctx, _meta())
     await db_session.commit()

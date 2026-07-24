@@ -125,7 +125,10 @@ class DocumentVersion(UUIDPrimaryKeyMixin, TimestampMixin, AuditColumnsMixin, Ba
     )
 
     document_id: Mapped[uuid.UUID] = mapped_column(
-        PGUUID(as_uuid=True), ForeignKey("documents.id", ondelete="CASCADE"), nullable=False, index=True
+        PGUUID(as_uuid=True),
+        ForeignKey("documents.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     kb_version_id: Mapped[uuid.UUID] = mapped_column(
         PGUUID(as_uuid=True), ForeignKey("kb_versions.id", ondelete="RESTRICT"), nullable=False
@@ -146,14 +149,19 @@ class Chunk(UUIDPrimaryKeyMixin, TimestampMixin, TenantScopedMixin, Base):
     __tablename__ = "chunks"
     __table_args__ = (
         UniqueConstraint(
-            "document_id", "kb_version_id", "ordinal",
+            "document_id",
+            "kb_version_id",
+            "ordinal",
             name="uq_chunks_document_id_kb_version_id_ordinal",
         ),
         Index("ix_chunks_kb_version_id", "kb_version_id"),
     )
 
     document_id: Mapped[uuid.UUID] = mapped_column(
-        PGUUID(as_uuid=True), ForeignKey("documents.id", ondelete="CASCADE"), nullable=False, index=True
+        PGUUID(as_uuid=True),
+        ForeignKey("documents.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     kb_version_id: Mapped[uuid.UUID] = mapped_column(
         PGUUID(as_uuid=True), ForeignKey("kb_versions.id", ondelete="CASCADE"), nullable=False
@@ -168,9 +176,7 @@ class Chunk(UUIDPrimaryKeyMixin, TimestampMixin, TenantScopedMixin, Base):
         back_populates="chunk", uselist=False, cascade="all, delete-orphan", lazy="joined"
     )
     document: Mapped[Document] = relationship(back_populates="chunks", lazy="noload")
-    citations: Mapped[list[Citation]] = relationship(
-        back_populates="chunk", lazy="noload"
-    )
+    citations: Mapped[list[Citation]] = relationship(back_populates="chunk", lazy="noload")
 
 
 class Embedding(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -179,7 +185,8 @@ class Embedding(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     __tablename__ = "embeddings"
     __table_args__ = (
         UniqueConstraint(
-            "chunk_id", "embed_model_version",
+            "chunk_id",
+            "embed_model_version",
             name="uq_embeddings_chunk_id_embed_model_version",
         ),
         # HNSW ANN index with cosine ops (EDD §5 — primary index; read-heavy chat).
@@ -193,7 +200,10 @@ class Embedding(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
 
     chunk_id: Mapped[uuid.UUID] = mapped_column(
-        PGUUID(as_uuid=True), ForeignKey("chunks.id", ondelete="CASCADE"), nullable=False, index=True
+        PGUUID(as_uuid=True),
+        ForeignKey("chunks.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     # Fixed dimension per embedding model (EDD §5). Mixed dims are not allowed in one index.
     vector: Mapped[list[float]] = mapped_column(Vector(_EMBEDDING_DIM), nullable=False)
@@ -217,7 +227,9 @@ class ChunkMetadata(TimestampMixin, Base):
         # Composite pre-filter (language + effective window) — EDD §5.
         Index(
             "ix_chunk_metadata_language_effective_expiry",
-            "language", "effective_date", "expiry_date",
+            "language",
+            "effective_date",
+            "expiry_date",
         ),
         # GIN for role-scope array membership (:role = ANY(role_scopes)) and tags.
         Index("ix_chunk_metadata_role_scopes", "role_scopes", postgresql_using="gin"),

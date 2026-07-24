@@ -124,7 +124,9 @@ class ChatUseCase:
         )
 
         await self._session.commit()
-        return ChatOutcome(result=result, conversation_id=conversation.id, assistant_message_id=assistant.id)
+        return ChatOutcome(
+            result=result, conversation_id=conversation.id, assistant_message_id=assistant.id
+        )
 
     async def _resolve_conversation(self, principal, conversation_id, language):  # type: ignore[no-untyped-def]
         if conversation_id is not None:

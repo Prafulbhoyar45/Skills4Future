@@ -51,9 +51,7 @@ def test_production_accepts_strong_jwt_secret() -> None:
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize(
-    "env", [Environment.DEVELOPMENT, Environment.QA, Environment.STAGING]
-)
+@pytest.mark.parametrize("env", [Environment.DEVELOPMENT, Environment.QA, Environment.STAGING])
 def test_non_production_still_allows_dev_default(env: Environment) -> None:
     """Backward compatibility: local/dev/CI flows are unaffected by the new guard."""
     settings = Settings(environment=env, security=SecuritySettings(jwt_secret=DEV_JWT_SECRET))

@@ -29,7 +29,9 @@ class MetricsRegistry:
     _histograms: dict[tuple, list[float]] = field(default_factory=lambda: defaultdict(list))
     _lock: threading.Lock = field(default_factory=threading.Lock)
 
-    def increment(self, name: str, value: float = 1.0, labels: dict[str, str] | None = None) -> None:
+    def increment(
+        self, name: str, value: float = 1.0, labels: dict[str, str] | None = None
+    ) -> None:
         with self._lock:
             self._counters[_key(name, labels)] += value
 
@@ -40,10 +42,10 @@ class MetricsRegistry:
     def snapshot(self) -> dict[str, object]:
         """Return a plain snapshot (used by tests and a future /metrics exporter)."""
         with self._lock:
-            counters = {f"{n}{list(l)}": v for (n, l), v in self._counters.items()}
+            counters = {f"{n}{list(label)}": v for (n, label), v in self._counters.items()}
             histos = {
-                f"{n}{list(l)}": {"count": len(vals), "sum": sum(vals)}
-                for (n, l), vals in self._histograms.items()
+                f"{n}{list(label)}": {"count": len(vals), "sum": sum(vals)}
+                for (n, label), vals in self._histograms.items()
             }
         return {"counters": counters, "histograms": histos}
 

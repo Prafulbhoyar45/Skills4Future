@@ -43,15 +43,21 @@ def test_checksum_and_integrity() -> None:
 
 @pytest.mark.unit
 def test_metadata_validator_requires_title() -> None:
-    meta = DocumentMetadata(title="Handbook", source=SourceMetadata(source_format=DocumentSourceFormat.TEXT))
+    meta = DocumentMetadata(
+        title="Handbook", source=SourceMetadata(source_format=DocumentSourceFormat.TEXT)
+    )
     assert MetadataValidator().validate(meta).valid
-    empty = DocumentMetadata(title="  ", source=SourceMetadata(source_format=DocumentSourceFormat.TEXT))
+    empty = DocumentMetadata(
+        title="  ", source=SourceMetadata(source_format=DocumentSourceFormat.TEXT)
+    )
     assert not MetadataValidator().validate(empty).valid
 
 
 @pytest.mark.unit
 def test_schema_validator() -> None:
-    ok = SchemaValidator().validate({"role_scopes": [RoleType.STUDENT.value], "language": "en"}, ChunkMetadataSpec)
+    ok = SchemaValidator().validate(
+        {"role_scopes": [RoleType.STUDENT.value], "language": "en"}, ChunkMetadataSpec
+    )
     assert ok.valid
 
 

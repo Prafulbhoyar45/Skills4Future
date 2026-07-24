@@ -34,9 +34,7 @@ class ChatRepository(BaseRepository[ChatSession]):
             stmt = stmt.where(ChatSession.user_id == user_id)
         return (await self._session.execute(stmt)).scalars().first()
 
-    async def create_conversation(
-        self, *, user_id: uuid.UUID, language: str | None
-    ) -> ChatSession:
+    async def create_conversation(self, *, user_id: uuid.UUID, language: str | None) -> ChatSession:
         conversation = ChatSession(user_id=user_id, language=language)
         self._session.add(conversation)
         await self._session.flush()

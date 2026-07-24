@@ -26,7 +26,7 @@ _PRICES: dict[ProviderType, tuple[float, float]] = {
     ProviderType.GEMINI: (0.0, 0.0),
     ProviderType.OPENAI: (0.0, 0.0),
     ProviderType.CLAUDE: (0.0, 0.0),
-    ProviderType.OLLAMA: (0.0, 0.0),   # self-hosted → no per-token price
+    ProviderType.OLLAMA: (0.0, 0.0),  # self-hosted → no per-token price
 }
 
 

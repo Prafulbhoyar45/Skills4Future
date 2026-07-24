@@ -78,8 +78,12 @@ class Connector(ABC):
     def clean(self, markdown: str) -> str:
         return clean_markdown(markdown)
 
-    def metadata(self, *, markdown: str, title: str, page_type: PageType, language: str | None) -> DocumentMetadata:
-        return infer_metadata(markdown=markdown, title=title, page_type=page_type, language=language)
+    def metadata(
+        self, *, markdown: str, title: str, page_type: PageType, language: str | None
+    ) -> DocumentMetadata:
+        return infer_metadata(
+            markdown=markdown, title=title, page_type=page_type, language=language
+        )
 
     def checksum(self, text: str) -> str:
         return hashlib.sha256(text.encode("utf-8", "replace")).hexdigest()
@@ -87,7 +91,9 @@ class Connector(ABC):
     def validate(self, doc: IngestedDocument) -> ValidationResult:
         return validate_doc(doc, self.config.validation)
 
-    def build_document(self, raw: RawPage, extracted: ExtractResult, markdown: str) -> IngestedDocument:
+    def build_document(
+        self, raw: RawPage, extracted: ExtractResult, markdown: str
+    ) -> IngestedDocument:
         """Assemble the normalized document model from stage outputs (shared)."""
         title = extracted.title or raw.url
         meta = self.metadata(

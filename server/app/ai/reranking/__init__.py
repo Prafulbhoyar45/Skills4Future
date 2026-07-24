@@ -24,7 +24,9 @@ def _tokens(text: str) -> set[str]:
 
 
 class Reranker(Protocol):
-    async def rerank(self, query: str, candidates: list[RetrievedChunk], *, top_k: int) -> list[RetrievedChunk]: ...
+    async def rerank(
+        self, query: str, candidates: list[RetrievedChunk], *, top_k: int
+    ) -> list[RetrievedChunk]: ...
 
 
 @dataclass(frozen=True)
@@ -55,9 +57,7 @@ class HeuristicReranker:
             return []
         try:
             qt = _tokens(query)
-            scored = sorted(
-                candidates, key=lambda c: self._model.score(qt, c), reverse=True
-            )
+            scored = sorted(candidates, key=lambda c: self._model.score(qt, c), reverse=True)
             return [
                 replace(c, rank=i, score=self._model.score(qt, c))
                 for i, c in enumerate(scored[:top_k])

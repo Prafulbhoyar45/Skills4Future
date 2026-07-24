@@ -5,6 +5,7 @@ prints the top retrieved chunks with scores + snippets, so we can see, with real
 whether the current KB already answers them precisely (per-week / per-project granularity).
 Reuses the app's VectorStore + filters. No new abstractions, no writes.
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -19,10 +20,10 @@ from sqlalchemy import select
 from app.ai.contracts import RetrievalFilter
 from app.ai.retrieval.vector_store import VectorStore
 from app.config import get_settings
+from app.infrastructure.persistence.engine import get_sessionmaker
 from app.infrastructure.persistence.enums import RoleType
 from app.infrastructure.persistence.models import Document
 from app.infrastructure.persistence.models.knowledge import KnowledgeBaseVersion
-from app.infrastructure.persistence.engine import get_sessionmaker
 
 QUERIES = [
     ("projects-i5", "What projects are available in Internship 5?"),
@@ -48,8 +49,12 @@ MULTILINGUAL = [
 
 
 def embed(text: str, dim: int) -> list[float]:
-    r = genai.embed_content(model="models/gemini-embedding-001", content=text,
-                            task_type="retrieval_query", output_dimensionality=dim)
+    r = genai.embed_content(
+        model="models/gemini-embedding-001",
+        content=text,
+        task_type="retrieval_query",
+        output_dimensionality=dim,
+    )
     v = r["embedding"]
     n = sum(x * x for x in v) ** 0.5
     return [x / n for x in v] if n else v
@@ -61,9 +66,12 @@ async def main() -> None:
     dim = s.database.embedding_dimension
     sm = get_sessionmaker()
     async with sm() as session:
-        kb_id = (await session.execute(
-            select(KnowledgeBaseVersion.id).where(KnowledgeBaseVersion.is_active.is_(True)))).scalar_one()
-        docmap = {i: t for i, t in (await session.execute(select(Document.id, Document.title))).all()}
+        kb_id = (
+            await session.execute(
+                select(KnowledgeBaseVersion.id).where(KnowledgeBaseVersion.is_active.is_(True))
+            )
+        ).scalar_one()
+        docmap = dict((await session.execute(select(Document.id, Document.title))).all())
         store = VectorStore(session)
 
         async def search(q, top_k=5):
@@ -83,7 +91,11 @@ async def main() -> None:
         for tag, q in MULTILINGUAL:
             hits = await search(q)
             t = (docmap.get(hits[0].document_id) or "?")[:30] if hits else "-"
-            print(f"   [{tag:9}] top={hits[0].score:.4f}  ->  {t!r}" if hits else f"   [{tag}] NO HITS")
+            print(
+                f"   [{tag:9}] top={hits[0].score:.4f}  ->  {t!r}"
+                if hits
+                else f"   [{tag}] NO HITS"
+            )
 
 
 if __name__ == "__main__":

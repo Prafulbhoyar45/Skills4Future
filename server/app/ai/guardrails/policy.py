@@ -38,10 +38,15 @@ def build_abstention(
     message: str | None = None,
 ) -> AnswerResult:
     """Construct the canonical safe abstention result. Never fabricates content."""
-    outcome = AnswerOutcome.REFUSED if reason in (
-        AbstentionReason.OUT_OF_SCOPE,
-        AbstentionReason.UNSAFE,
-    ) else AnswerOutcome.ABSTAINED
+    outcome = (
+        AnswerOutcome.REFUSED
+        if reason
+        in (
+            AbstentionReason.OUT_OF_SCOPE,
+            AbstentionReason.UNSAFE,
+        )
+        else AnswerOutcome.ABSTAINED
+    )
     return AnswerResult(
         outcome=outcome,
         answer=message or _ABSTENTION_MESSAGE,

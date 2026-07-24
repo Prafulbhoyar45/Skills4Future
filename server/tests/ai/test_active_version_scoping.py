@@ -49,10 +49,12 @@ async def test_store_scopes_to_active_version_when_unpinned() -> None:
                     class _S:
                         def first(self):  # type: ignore[no-untyped-def]
                             return active
+
                     return _S()
 
                 def all(self):  # type: ignore[no-untyped-def]
                     return []
+
             return _R()
 
     store = VectorStore(_FakeSession())  # type: ignore[arg-type]
@@ -82,6 +84,7 @@ async def test_explicit_version_is_not_overridden() -> None:
 
                 def all(self):  # type: ignore[no-untyped-def]
                     return []
+
             return _R()
 
     store = VectorStore(_FakeSession())  # type: ignore[arg-type]

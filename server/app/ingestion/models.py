@@ -48,7 +48,7 @@ class PageType(str, Enum):
     ELIGIBILITY = "eligibility"
     PROGRAM = "program"
     STATIC = "static"
-    IGNORED = "ignored"           # login/dashboard/profile/certificates/PII → excluded
+    IGNORED = "ignored"  # login/dashboard/profile/certificates/PII → excluded
 
 
 class Category(str, Enum):
@@ -94,7 +94,7 @@ class IngestedDocument:
     """
 
     document_id: str
-    source: str                     # connector id, e.g. "website:skills4future.in"
+    source: str  # connector id, e.g. "website:skills4future.in"
     url: str
     canonical_url: str
     title: str
@@ -108,7 +108,7 @@ class IngestedDocument:
     normalized_checksum: str
     last_modified: str | None
     discovered_at: str
-    knowledge_version: str | None    # tagged by a later publish step; None at ingest
+    knowledge_version: str | None  # tagged by a later publish step; None at ingest
     approval_state: ApprovalState
     connector_version: str
     metadata: DocumentMetadata = field(default_factory=DocumentMetadata)
@@ -152,7 +152,7 @@ class CrawlState:
     root_url: str
     domain: str
     visited: set[str] = field(default_factory=set)
-    queued: list[tuple[str, int]] = field(default_factory=list)   # (url, depth)
+    queued: list[tuple[str, int]] = field(default_factory=list)  # (url, depth)
     discovered: set[str] = field(default_factory=set)
     seen_content_checksums: set[str] = field(default_factory=set)
     seen_urls: set[str] = field(default_factory=set)

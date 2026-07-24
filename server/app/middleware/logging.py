@@ -40,7 +40,9 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
             duration_ms = (time.perf_counter() - start) * 1000.0
             labels = {"method": method, "status": str(status)}
             self._metrics.increment("http_requests_total", labels=labels)
-            self._metrics.observe("http_request_duration_ms", duration_ms, labels={"method": method})
+            self._metrics.observe(
+                "http_request_duration_ms", duration_ms, labels={"method": method}
+            )
             _log.info(
                 "http.request",
                 extra={
@@ -54,5 +56,9 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
             if duration_ms > 1000:  # slow-request signal (tunable later, SIDA §10)
                 _perf.warning(
                     "http.slow_request",
-                    extra={"event": "http.slow_request", "path": route, "duration_ms": round(duration_ms, 2)},
+                    extra={
+                        "event": "http.slow_request",
+                        "path": route,
+                        "duration_ms": round(duration_ms, 2),
+                    },
                 )

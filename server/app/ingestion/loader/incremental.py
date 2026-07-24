@@ -4,6 +4,7 @@ Compares the manifest to previously-registered content (by canonical_url + norma
 to classify NEW / CHANGED / UNCHANGED / DELETED. Only changed content is re-indexed; unchanged
 vectors are never regenerated.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field

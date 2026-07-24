@@ -45,12 +45,18 @@ PERMISSIONS: dict[str, str] = {
 ROLE_PERMISSIONS: dict[RoleType, list[str]] = {
     RoleType.STUDENT: ["chat.ask", "chat.rate", "escalation.create", "kb.read"],
     RoleType.TRAINER: [
-        "chat.ask", "chat.rate", "escalation.create", "kb.read", "analytics.view_aggregate",
+        "chat.ask",
+        "chat.rate",
+        "escalation.create",
+        "kb.read",
+        "analytics.view_aggregate",
     ],
     RoleType.ADMINISTRATOR: list(PERMISSIONS.keys()),  # all
     RoleType.STAKEHOLDER: ["chat.ask", "chat.rate", "analytics.view_aggregate"],
     RoleType.SUPPORT_AGENT: [  # reserved (ARB OI-7)
-        "chat.ask", "kb.read", "escalation.handle",
+        "chat.ask",
+        "kb.read",
+        "escalation.handle",
     ],
 }
 
@@ -65,14 +71,26 @@ APPROVED_PROVIDERS = [p.value for p in ProviderType]
 # --- Structural config defaults. Numeric AI thresholds are TBC (OI-3). ---
 CONFIG_DEFAULTS: list[tuple[str, ConfigValueType, str, str]] = [
     # (key, type, value, description)
-    ("ai.approved_providers", ConfigValueType.JSON, str(APPROVED_PROVIDERS).replace("'", '"'),
-     "Approved LLM providers (AIEO §10)"),
+    (
+        "ai.approved_providers",
+        ConfigValueType.JSON,
+        str(APPROVED_PROVIDERS).replace("'", '"'),
+        "Approved LLM providers (AIEO §10)",
+    ),
     ("ai.default_language", ConfigValueType.STRING, "en", "Default/fallback language (EDD §15)"),
     # Placeholders — MUST be ratified before the AI phase (ARB OI-3).
-    ("ai.confidence_threshold", ConfigValueType.FLOAT, "0.0",
-     "[TBC OI-3] Abstention confidence threshold — placeholder, not ratified"),
-    ("ai.retrieval_top_k", ConfigValueType.INTEGER, "0",
-     "[TBC OI-3] Retrieval top-k — placeholder, not ratified"),
+    (
+        "ai.confidence_threshold",
+        ConfigValueType.FLOAT,
+        "0.0",
+        "[TBC OI-3] Abstention confidence threshold — placeholder, not ratified",
+    ),
+    (
+        "ai.retrieval_top_k",
+        ConfigValueType.INTEGER,
+        "0",
+        "[TBC OI-3] Retrieval top-k — placeholder, not ratified",
+    ),
 ]
 
 # --- Feature flags (persisted mirror; all OFF — HLD §19) ---
@@ -146,8 +164,12 @@ async def _seed_config_defaults(session: AsyncSession) -> None:
         if key not in existing:
             session.add(
                 SystemConfiguration(
-                    key=key, version=1, value_type=vtype, value=value,
-                    is_active=True, description=desc,
+                    key=key,
+                    version=1,
+                    value_type=vtype,
+                    value=value,
+                    is_active=True,
+                    description=desc,
                 )
             )
     await session.flush()

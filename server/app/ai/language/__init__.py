@@ -24,10 +24,10 @@ _SCRIPT_HINTS = {
     "HIRAGANA": "ja",
     "KATAKANA": "ja",
     "HANGUL": "ko",
-    "DEVANAGARI": "hi",   # Hindi (and other Devanagari languages)
-    "GUJARATI": "gu",     # Gujarati
+    "DEVANAGARI": "hi",  # Hindi (and other Devanagari languages)
+    "GUJARATI": "gu",  # Gujarati
     "BENGALI": "bn",
-    "GURMUKHI": "pa",     # Punjabi
+    "GURMUKHI": "pa",  # Punjabi
     "TAMIL": "ta",
     "TELUGU": "te",
     "KANNADA": "kn",

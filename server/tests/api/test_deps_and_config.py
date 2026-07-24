@@ -20,9 +20,9 @@ def test_settings_provider_returns_settings() -> None:
 def test_settings_groups_present_and_flags_off() -> None:
     s = Settings()
     assert s.server.port == 8000
-    assert s.security.rate_limit_enabled is False       # placeholder, not enforced
+    assert s.security.rate_limit_enabled is False  # placeholder, not enforced
     assert s.observability.metrics_enabled is True
-    assert s.database.embedding_dimension == 1536       # [TBC OI-8]
+    assert s.database.embedding_dimension == 1536  # [TBC OI-8]
     assert s.feature_flags.voice_channel is False
     assert s.is_production is False
 

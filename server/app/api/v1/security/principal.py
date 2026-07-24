@@ -18,11 +18,11 @@ from app.security.rbac import permissions_for
 class Principal:
     """An authenticated identity."""
 
-    subject: str                       # token subject (user id or service id)
+    subject: str  # token subject (user id or service id)
     roles: list[RoleType]
     user_id: uuid.UUID | None = None
     tenant_id: uuid.UUID | None = None
-    auth_method: str = "jwt"           # "jwt" | "api_key"
+    auth_method: str = "jwt"  # "jwt" | "api_key"
     scopes: frozenset[str] = field(default_factory=frozenset)
 
     @property

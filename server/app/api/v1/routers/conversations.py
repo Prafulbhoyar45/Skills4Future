@@ -17,7 +17,12 @@ from app.infrastructure.persistence.repositories.chat import ChatRepository
 router = APIRouter(prefix="/conversations", tags=["chat"])
 
 
-@router.get("", response_model=list[ConversationSchema], operation_id="listConversations", summary="List my conversations")
+@router.get(
+    "",
+    response_model=list[ConversationSchema],
+    operation_id="listConversations",
+    summary="List my conversations",
+)
 async def list_conversations(
     session: SessionDep,
     principal: Annotated[Principal, Depends(require_permissions("chat.ask"))],
@@ -26,8 +31,13 @@ async def list_conversations(
         return []
     convos = await ChatRepository(session).list_conversations(principal.user_id)
     return [
-        ConversationSchema(id=c.id, title=c.title, language=c.language,
-                           status=c.status.value, created_at=c.created_at)
+        ConversationSchema(
+            id=c.id,
+            title=c.title,
+            language=c.language,
+            status=c.status.value,
+            created_at=c.created_at,
+        )
         for c in convos
     ]
 
@@ -50,9 +60,13 @@ async def list_messages(
     messages = await repo.list_messages(conversation_id)
     return [
         MessageSchema(
-            id=m.id, role=m.role.value, content=m.content, sequence=m.sequence,
+            id=m.id,
+            role=m.role.value,
+            content=m.content,
+            sequence=m.sequence,
             outcome=m.outcome.value if m.outcome else None,
-            confidence=m.confidence, created_at=m.created_at,
+            confidence=m.confidence,
+            created_at=m.created_at,
         )
         for m in messages
     ]

@@ -19,8 +19,33 @@ from app.ai.contracts import RetrievedChunk
 
 _WORD = re.compile(r"\w+")
 _STOP = frozenset(
-    {"the", "a", "an", "and", "or", "of", "to", "in", "is", "are", "for", "on", "with",
-     "that", "this", "it", "as", "be", "by", "you", "your", "we", "our", "not", "no"}
+    {
+        "the",
+        "a",
+        "an",
+        "and",
+        "or",
+        "of",
+        "to",
+        "in",
+        "is",
+        "are",
+        "for",
+        "on",
+        "with",
+        "that",
+        "this",
+        "it",
+        "as",
+        "be",
+        "by",
+        "you",
+        "your",
+        "we",
+        "our",
+        "not",
+        "no",
+    }
 )
 
 
@@ -31,7 +56,7 @@ def _content_tokens(text: str) -> set[str]:
 @dataclass(frozen=True)
 class FaithfulnessResult:
     faithful: bool
-    support: float          # fraction of answer content tokens supported by context
+    support: float  # fraction of answer content tokens supported by context
 
 
 class FaithfulnessChecker:
@@ -82,4 +107,6 @@ class HallucinationGuard:
         # answers keep the strict lexical faithfulness check unchanged (grounding not weakened).
         if _is_cross_script_answer(answer):
             return FaithfulnessResult(faithful=True, support=result.support)
-        return FaithfulnessResult(faithful=result.support >= self._threshold, support=result.support)
+        return FaithfulnessResult(
+            faithful=result.support >= self._threshold, support=result.support
+        )

@@ -38,7 +38,7 @@ class UploadContext:
 class StorageMetadata:
     """Result of a successful store operation."""
 
-    storage_ref: str            # opaque reference used to retrieve the object later
+    storage_ref: str  # opaque reference used to retrieve the object later
     size_bytes: int
     checksum: str
     content_type: str

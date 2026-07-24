@@ -1,4 +1,5 @@
 """Loader metrics (Phase 3.2 §12). Throughput + counts for observability."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

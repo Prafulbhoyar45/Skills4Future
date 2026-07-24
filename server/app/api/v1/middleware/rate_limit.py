@@ -59,7 +59,12 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         now = time.monotonic()
         bucket = self._buckets.get(key)
         if bucket is None:
-            bucket = _Bucket(tokens=self._capacity, updated=now, capacity=self._capacity, refill_per_sec=self._refill)
+            bucket = _Bucket(
+                tokens=self._capacity,
+                updated=now,
+                capacity=self._capacity,
+                refill_per_sec=self._refill,
+            )
             self._buckets[key] = bucket
 
         if not bucket.allow(now):

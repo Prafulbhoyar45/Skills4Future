@@ -60,10 +60,13 @@ class KnowledgeBaseDeduplicator:
         threshold: float = DEFAULT_NEAR_DUPLICATE_THRESHOLD,
     ) -> KnowledgeBaseDeduplicator:
         """Materialise the comparison corpus from indexed chunk text (one entry per document)."""
-        rows = (await session.execute(
-            select(Chunk.document_id, Chunk.content, Document.title)
-            .join(Document, Document.id == Chunk.document_id)
-        )).all()
+        rows = (
+            await session.execute(
+                select(Chunk.document_id, Chunk.content, Document.title).join(
+                    Document, Document.id == Chunk.document_id
+                )
+            )
+        ).all()
         grouped: dict[str, list[str]] = {}
         titles: dict[str, str] = {}
         for document_id, content, title in rows:

@@ -36,10 +36,14 @@ class ApiKeyValidator:
             raise AuthenticationError("Invalid API key.", code="auth.invalid_api_key")
 
         role_rows = (
-            await self._session.execute(
-                select(UserRole.role_id).where(UserRole.user_id == api_key.user_id)
+            (
+                await self._session.execute(
+                    select(UserRole.role_id).where(UserRole.user_id == api_key.user_id)
+                )
             )
-        ).scalars().all()
+            .scalars()
+            .all()
+        )
         roles = await self._resolve_roles(role_rows)
         return Principal(
             subject=str(api_key.user_id),
@@ -54,6 +58,8 @@ class ApiKeyValidator:
         if not role_ids:
             return []
         rows = (
-            await self._session.execute(select(Role.key).where(Role.id.in_(role_ids)))
-        ).scalars().all()
+            (await self._session.execute(select(Role.key).where(Role.id.in_(role_ids))))
+            .scalars()
+            .all()
+        )
         return list(rows)

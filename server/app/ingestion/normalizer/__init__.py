@@ -57,7 +57,7 @@ def _title_redundant(title: str, blocks: list[ContentBlock]) -> bool:
     for b in blocks:
         if b.type is BlockType.HEADING:
             h = b.text.strip().lower()
-            return h == t or h in t or t in h   # redundant either direction
+            return h == t or h in t or t in h  # redundant either direction
         break
     return False
 

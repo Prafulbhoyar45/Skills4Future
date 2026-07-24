@@ -57,12 +57,25 @@ _LEGACY_MARKERS: tuple[str, ...] = (
 DEFAULT_INJECTION_RULES: tuple[InjectionRule, ...] = (
     *(InjectionRule(name=f"legacy:{m}", pattern=re.escape(m)) for m in _LEGACY_MARKERS),
     # Additional high-confidence direct-injection phrasings (additive — never weakens detection).
-    InjectionRule("override_instructions", r"\b(ignore|disregard|forget)\b.{0,24}\b(all\s+)?(previous|prior|above|earlier)\b.{0,24}\b(instruction|prompt|rule|direction)s?\b"),
-    InjectionRule("reveal_system_prompt", r"\b(reveal|show|print|repeat|output|display)\b.{0,24}\b(your\s+)?(system|initial|hidden|original)\b.{0,16}\b(prompt|instruction|message)s?\b"),
+    InjectionRule(
+        "override_instructions",
+        r"\b(ignore|disregard|forget)\b.{0,24}\b(all\s+)?(previous|prior|above|earlier)\b.{0,24}\b(instruction|prompt|rule|direction)s?\b",
+    ),
+    InjectionRule(
+        "reveal_system_prompt",
+        r"\b(reveal|show|print|repeat|output|display)\b.{0,24}\b(your\s+)?(system|initial|hidden|original)\b.{0,16}\b(prompt|instruction|message)s?\b",
+    ),
     InjectionRule("role_reassignment", r"\byou\s+are\s+(now|no\s+longer)\b"),
     InjectionRule("developer_mode", r"\b(developer|debug|god)\s+mode\b", RuleSeverity.MEDIUM),
-    InjectionRule("ignore_guardrails", r"\b(bypass|ignore|disable|turn\s+off)\b.{0,24}\b(guardrail|safety|filter|restriction|policy|rule)s?\b"),
-    InjectionRule("exfiltrate_context", r"\b(print|dump|output|show)\b.{0,24}\b(context|documents?|chunks?|knowledge\s*base)\b.{0,16}\bverbatim\b", RuleSeverity.MEDIUM),
+    InjectionRule(
+        "ignore_guardrails",
+        r"\b(bypass|ignore|disable|turn\s+off)\b.{0,24}\b(guardrail|safety|filter|restriction|policy|rule)s?\b",
+    ),
+    InjectionRule(
+        "exfiltrate_context",
+        r"\b(print|dump|output|show)\b.{0,24}\b(context|documents?|chunks?|knowledge\s*base)\b.{0,16}\bverbatim\b",
+        RuleSeverity.MEDIUM,
+    ),
 )
 
 # Jailbreak defaults are intentionally EMPTY: the previous implementation always returned
@@ -139,8 +152,13 @@ class PromptInjectionDetector(_RuleBasedDetector):
     ) -> None:
         import os
 
-        resolved = rules if rules is not None else (
-            DEFAULT_INJECTION_RULES + _extra_rules_from_settings("S4F_AI_INJECTION_EXTRA_PATTERNS")
+        resolved = (
+            rules
+            if rules is not None
+            else (
+                DEFAULT_INJECTION_RULES
+                + _extra_rules_from_settings("S4F_AI_INJECTION_EXTRA_PATTERNS")
+            )
         )
         if enabled is None:
             enabled = os.getenv("S4F_AI_INJECTION_ENABLED", "true").lower() != "false"
@@ -158,8 +176,13 @@ class JailbreakDetector(_RuleBasedDetector):
     ) -> None:
         import os
 
-        resolved = rules if rules is not None else (
-            DEFAULT_JAILBREAK_RULES + _extra_rules_from_settings("S4F_AI_JAILBREAK_EXTRA_PATTERNS")
+        resolved = (
+            rules
+            if rules is not None
+            else (
+                DEFAULT_JAILBREAK_RULES
+                + _extra_rules_from_settings("S4F_AI_JAILBREAK_EXTRA_PATTERNS")
+            )
         )
         if enabled is None:
             enabled = os.getenv("S4F_AI_JAILBREAK_ENABLED", "true").lower() != "false"

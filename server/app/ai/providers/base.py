@@ -20,7 +20,7 @@ class ProviderCapabilities:
 
     provider: ProviderType
     capabilities: frozenset[ProviderCapability]
-    languages: frozenset[str] | None = None      # None = unrestricted
+    languages: frozenset[str] | None = None  # None = unrestricted
     max_context_tokens: int | None = None
 
     def supports(self, capability: ProviderCapability) -> bool:
@@ -41,7 +41,7 @@ class GenerationParams:
     """Provider-independent generation parameters."""
 
     model: str
-    temperature: float = 0.0                     # deterministic default (grounded answers)
+    temperature: float = 0.0  # deterministic default (grounded answers)
     max_output_tokens: int | None = None
     system: str | None = None
 

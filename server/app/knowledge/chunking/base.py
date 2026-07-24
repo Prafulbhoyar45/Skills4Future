@@ -32,7 +32,7 @@ class ChunkDraft:
 class ChunkingConfig:
     """Chunking parameters (structure only). Tuning is finalized in the AI phase."""
 
-    chunk_size: int = 1000       # characters (fixed strategy)
+    chunk_size: int = 1000  # characters (fixed strategy)
     overlap: int = 150
     respect_blocks: bool = True  # avoid splitting mid-heading/code where possible
 

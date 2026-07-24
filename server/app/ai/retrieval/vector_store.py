@@ -23,7 +23,9 @@ from app.infrastructure.persistence.models import Chunk, ChunkMetadata, Embeddin
 class VectorStore:
     """pgvector-backed similarity search with metadata pre-filtering."""
 
-    def __init__(self, session: AsyncSession, *, metric: SimilarityMetric = SimilarityMetric.COSINE) -> None:
+    def __init__(
+        self, session: AsyncSession, *, metric: SimilarityMetric = SimilarityMetric.COSINE
+    ) -> None:
         self._session = session
         self._metric = metric
 
@@ -31,9 +33,15 @@ class VectorStore:
         """Resolve the published KB version (``is_active``)."""
         from app.infrastructure.persistence.models.knowledge import KnowledgeBaseVersion
 
-        return (await self._session.execute(
-            select(KnowledgeBaseVersion.id).where(KnowledgeBaseVersion.is_active.is_(True))
-        )).scalars().first()
+        return (
+            (
+                await self._session.execute(
+                    select(KnowledgeBaseVersion.id).where(KnowledgeBaseVersion.is_active.is_(True))
+                )
+            )
+            .scalars()
+            .first()
+        )
 
     async def similarity_search(
         self,
@@ -56,8 +64,8 @@ class VectorStore:
             select(Chunk, ChunkMetadata, distance)
             .join(Embedding, Embedding.chunk_id == Chunk.id)
             .join(ChunkMetadata, ChunkMetadata.chunk_id == Chunk.id)
-            .where(*build_conditions(flt))       # PRE-FILTER before ANN (EDD §5)
-            .order_by(distance.asc())            # ANN order (HNSW)
+            .where(*build_conditions(flt))  # PRE-FILTER before ANN (EDD §5)
+            .order_by(distance.asc())  # ANN order (HNSW)
             .limit(top_k)
         )
         rows = (await self._session.execute(stmt)).all()

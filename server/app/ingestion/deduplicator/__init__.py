@@ -36,7 +36,7 @@ class Deduplicator:
     def __init__(self, *, near_threshold: float = 0.90) -> None:
         self._seen_urls: set[str] = set()
         self._seen_checksums: set[str] = set()
-        self._contents: list[str] = []          # kept for near-dup comparison
+        self._contents: list[str] = []  # kept for near-dup comparison
         self._near_threshold = near_threshold
 
     def seed(self, urls: set[str], checksums: set[str]) -> None:

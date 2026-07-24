@@ -27,14 +27,17 @@ from app.knowledge.storage.base import UploadContext
 
 # Public program content is visible to all roles (role-scoped retrieval still enforced at query).
 PUBLIC_ROLE_SCOPES = [
-    RoleType.STUDENT, RoleType.TRAINER, RoleType.ADMINISTRATOR, RoleType.STAKEHOLDER,
+    RoleType.STUDENT,
+    RoleType.TRAINER,
+    RoleType.ADMINISTRATOR,
+    RoleType.STAKEHOLDER,
 ]
 
 
 @dataclass
 class RegistrationOutcome:
     entry: ManifestEntry
-    status: str                       # registered | duplicate | rejected
+    status: str  # registered | duplicate | rejected
     document_id: uuid.UUID | None
     document_version_id: uuid.UUID | None
     errors: list[str]
@@ -70,24 +73,30 @@ class RegistrationLoader:
             if near_dupes is not None:
                 match = near_dupes.find_duplicate(entry.markdown)
                 if match is not None:
-                    outcomes.append(RegistrationOutcome(
-                        entry=entry, status="duplicate", document_id=None,
-                        document_version_id=None,
-                        errors=[
-                            f"near-duplicate of '{match.title}' "
-                            f"(similarity {match.similarity:.2f}) — skipped before embedding"
-                        ],
-                    ))
+                    outcomes.append(
+                        RegistrationOutcome(
+                            entry=entry,
+                            status="duplicate",
+                            document_id=None,
+                            document_version_id=None,
+                            errors=[
+                                f"near-duplicate of '{match.title}' "
+                                f"(similarity {match.similarity:.2f}) — skipped before embedding"
+                            ],
+                        )
+                    )
                     continue
             metadata = DocumentMetadata(
                 title=entry.title,
                 source=SourceMetadata(
-                    source_format=DocumentSourceFormat.TEXT,     # normalized Markdown content
+                    source_format=DocumentSourceFormat.TEXT,  # normalized Markdown content
                     source_authority=entry.metadata.get("source"),
                     origin_reference=entry.canonical_url,
                 ),
                 classification=ClassificationMetadata(
-                    role_scopes=roles, topic=entry.category, tags=entry.metadata.get("metadata", {}).get("keywords", []),
+                    role_scopes=roles,
+                    topic=entry.category,
+                    tags=entry.metadata.get("metadata", {}).get("keywords", []),
                 ),
                 language=LanguageMetadata(language=entry.language),
             )
@@ -104,8 +113,10 @@ class RegistrationLoader:
                 near_dupes.add(str(result.document_id), entry.title, entry.markdown)
             outcomes.append(
                 RegistrationOutcome(
-                    entry=entry, status=result.status,
-                    document_id=result.document_id, document_version_id=result.document_version_id,
+                    entry=entry,
+                    status=result.status,
+                    document_id=result.document_id,
+                    document_version_id=result.document_version_id,
                     errors=result.errors,
                 )
             )
