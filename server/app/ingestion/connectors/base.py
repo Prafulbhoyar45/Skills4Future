@@ -30,7 +30,8 @@ from app.ingestion.models import (
     RawPage,
 )
 from app.ingestion.normalizer import to_markdown
-from app.ingestion.validator import ValidationResult, validate as validate_doc
+from app.ingestion.validator import ValidationResult
+from app.ingestion.validator import validate as validate_doc
 
 
 @dataclass

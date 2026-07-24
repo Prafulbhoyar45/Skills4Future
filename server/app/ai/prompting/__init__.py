@@ -13,7 +13,7 @@ __all__ = [
     "PromptManager",
     "PromptRegistry",
     "PromptTemplate",
+    "PromptValidationError",
     "PromptVariables",
     "RenderedPrompt",
-    "PromptValidationError",
 ]

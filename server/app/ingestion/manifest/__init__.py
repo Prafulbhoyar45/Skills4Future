@@ -69,5 +69,9 @@ def warnings_manifest(job: Job, warnings: list[dict]) -> dict:
 
 
 __all__ = [
-    "crawl_manifest", "document_manifest", "statistics", "errors_manifest", "warnings_manifest",
+    "crawl_manifest",
+    "document_manifest",
+    "errors_manifest",
+    "statistics",
+    "warnings_manifest",
 ]

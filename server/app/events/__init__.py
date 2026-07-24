@@ -9,11 +9,11 @@ from app.events.base import DomainEvent, EventMetadata, IntegrationEvent
 from app.events.dispatcher import EventDispatcher, EventHandler, EventPublisher, get_dispatcher
 
 __all__ = [
-    "EventMetadata",
     "DomainEvent",
-    "IntegrationEvent",
     "EventDispatcher",
-    "EventPublisher",
     "EventHandler",
+    "EventMetadata",
+    "EventPublisher",
+    "IntegrationEvent",
     "get_dispatcher",
 ]

@@ -11,7 +11,7 @@ Produces normalized documents + manifests. **No embedding generation, no indexin
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime, timezone
 
 from app.ingestion.config import IngestionConfig
 from app.ingestion.connectors.base import Connector
@@ -50,7 +50,7 @@ class IngestionPipeline:
         self.dedup = Deduplicator(near_threshold=self.config.validation.near_duplicate_threshold)
 
     def _now(self) -> str:
-        return datetime.now(timezone.utc).isoformat()
+        return datetime.now(UTC).isoformat()
 
     def run(self, *, dry_run: bool = False, resume: bool = False) -> PipelineReport:
         job = Job.new(self.connector.connector_id, self._now(), dry_run=dry_run)
@@ -76,7 +76,7 @@ class IngestionPipeline:
                 job.metrics.bump("extracted")
                 markdown = self.connector.clean(self.connector.normalize(extracted))
                 job.metrics.bump("normalized")
-            except Exception as exc:  # noqa: BLE001 - per-page isolation
+            except Exception as exc:
                 job.metrics.bump("errors")
                 report.errors.append({"url": raw.url, "stage": "extract/normalize", "error": str(exc)})
                 continue

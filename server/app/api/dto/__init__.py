@@ -12,8 +12,8 @@ from app.api.dto.common import (
 )
 
 __all__ = [
+    "ComponentHealthSchema",
     "HealthResponse",
     "LivenessResponse",
-    "ComponentHealthSchema",
     "VersionResponse",
 ]

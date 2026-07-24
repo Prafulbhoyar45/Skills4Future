@@ -18,13 +18,13 @@ from app.api.deps.providers import (
 )
 
 __all__ = [
-    "SettingsDep",
-    "SessionDep",
-    "UnitOfWorkDep",
     "LoggerDep",
-    "get_settings_dep",
+    "SessionDep",
+    "SettingsDep",
+    "UnitOfWorkDep",
     "get_db_session",
-    "get_unit_of_work",
     "get_repository_factory",
     "get_request_logger",
+    "get_settings_dep",
+    "get_unit_of_work",
 ]

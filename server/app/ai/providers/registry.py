@@ -1,10 +1,25 @@
 """Provider registry, router, factory (AIEO §3).
 
 * ``ProviderRegistry`` — holds constructed providers keyed by type.
-* ``ProviderRouter`` — selects the active provider by policy and manages the fallback
-  chain + circuit-breaking (LLD §11). Terminal fallback is a safe error the graph turns
-  into abstention — never a fabricated answer.
+* ``ProviderRouter`` — selects the active provider by policy and walks a **static fallback
+  chain**: each provider in ``primary → fallbacks`` order is tried until one succeeds; a failure
+  is logged (``ai.provider.fallback``) and the next is attempted. When the chain is exhausted it
+  raises ``ProviderUnavailableError``, which the graph turns into an abstention — never a
+  fabricated answer.
 * ``ProviderFactory`` — constructs providers from settings (config-driven — NFR-15).
+
+.. note::
+   **No circuit breaker is implemented.** Earlier revisions of this docstring claimed
+   "circuit-breaking (LLD §11)"; that behaviour does not exist in the code and the claim was
+   removed (Phase 5.1 hardening, audit finding R-1/H-2). Retry/backoff for transient upstream
+   errors (HTTP 429/5xx) lives in the provider *adapters*, not here, and per-request timeouts are
+   applied by the adapter's HTTP client.
+
+   Consequence to be aware of operationally: because there is no breaker, a sustained upstream
+   outage makes **every** request traverse the full retry + timeout chain before abstaining
+   (measured: ~4.4 s per request during a provider rate-limit incident, versus ~1.0–2.6 s
+   normally). Adding a breaker is tracked as reliability debt — it is deliberately NOT implemented
+   here so that documentation and implementation match exactly.
 """
 
 from __future__ import annotations
@@ -72,7 +87,7 @@ class ProviderRouter:
                 continue
             try:
                 return await provider.generate(prompt, params)
-            except Exception as exc:  # noqa: BLE001 - try next in chain
+            except Exception as exc:
                 last_error = exc
                 _log.warning(
                     "ai.provider.fallback",
@@ -94,7 +109,7 @@ class ProviderFactory:
 
     @staticmethod
     def build_registry() -> ProviderRegistry:
-        from app.ai.providers.adapters import build_llm_adapter, build_embedding_adapter
+        from app.ai.providers.adapters import build_embedding_adapter, build_llm_adapter
         from app.config import get_settings
 
         ai = get_settings().ai
@@ -106,10 +121,10 @@ class ProviderFactory:
         for name in wanted:
             try:
                 registry.register_llm(build_llm_adapter(ProviderType(name)))
-            except Exception:  # noqa: BLE001 - unknown/unavailable provider skipped
+            except Exception:
                 _log.warning("ai.provider.register_failed", extra={"provider": name})
         try:
             registry.register_embedder(build_embedding_adapter(ProviderType(ai.embedding_provider)))
-        except Exception:  # noqa: BLE001
+        except Exception:
             _log.warning("ai.embedder.register_failed", extra={"provider": ai.embedding_provider})
         return registry

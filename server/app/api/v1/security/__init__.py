@@ -4,4 +4,4 @@ from app.api.v1.security.apikey import ApiKeyValidator
 from app.api.v1.security.jwt import JWTValidator, sign_access_token
 from app.api.v1.security.principal import Principal
 
-__all__ = ["Principal", "JWTValidator", "sign_access_token", "ApiKeyValidator"]
+__all__ = ["ApiKeyValidator", "JWTValidator", "Principal", "sign_access_token"]

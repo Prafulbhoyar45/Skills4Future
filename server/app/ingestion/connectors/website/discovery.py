@@ -49,9 +49,7 @@ def is_ignored(url: str, config: CrawlConfig) -> bool:
     path = parts.path.lower()
     if any(path.startswith(p) or p in path for p in config.ignore_path_patterns):
         return True
-    if any(path.endswith(ext) for ext in config.ignore_extensions):
-        return True
-    return False
+    return bool(any(path.endswith(ext) for ext in config.ignore_extensions))
 
 
 class _LinkParser(HTMLParser):
@@ -112,4 +110,4 @@ def classify(url: str, title: str | None, config: CrawlConfig) -> PageType:
     return PageType.STATIC
 
 
-__all__ = ["canonicalize", "same_domain", "is_ignored", "extract_links", "classify", "registrable"]
+__all__ = ["canonicalize", "classify", "extract_links", "is_ignored", "registrable", "same_domain"]

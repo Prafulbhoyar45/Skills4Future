@@ -27,7 +27,7 @@ class EventMetadata:
     occurred_at: str | None = None  # stamped at publish time by the dispatcher
 
     @staticmethod
-    def for_type(event_type: str, *, schema_version: int = 1) -> "EventMetadata":
+    def for_type(event_type: str, *, schema_version: int = 1) -> EventMetadata:
         return EventMetadata(
             event_type=event_type,
             schema_version=schema_version,

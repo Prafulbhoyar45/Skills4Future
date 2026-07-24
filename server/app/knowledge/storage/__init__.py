@@ -21,11 +21,11 @@ def build_storage_provider() -> StorageProvider:
 
 
 __all__ = [
-    "StorageProvider",
-    "StorageMetadata",
-    "UploadContext",
     "LocalStorageProvider",
     "ObjectStorageProvider",
+    "StorageMetadata",
+    "StorageProvider",
+    "UploadContext",
     "build_storage_provider",
     "sha256_bytes",
     "sha256_stream",

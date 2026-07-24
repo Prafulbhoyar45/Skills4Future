@@ -69,8 +69,8 @@ class EvaluationService:
 
 
 __all__ = [
-    "QualityMetrics",
+    "EvaluationService",
     "GoldenCase",
     "OfflineEvaluator",
-    "EvaluationService",
+    "QualityMetrics",
 ]

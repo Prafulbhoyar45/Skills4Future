@@ -117,7 +117,7 @@ class EmbeddingService:
             attempt += 1
             try:
                 return await self._provider.embed(texts, model=self._model)
-            except Exception:  # noqa: BLE001 - bounded retry with backoff
+            except Exception:
                 if attempt >= self._max_retries:
                     _log.error("ai.embedding.failed", extra={"event": "ai.embedding.failed"})
                     raise

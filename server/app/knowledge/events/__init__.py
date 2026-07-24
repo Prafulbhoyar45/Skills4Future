@@ -10,10 +10,10 @@ from app.knowledge.events.knowledge_events import (
 )
 
 __all__ = [
-    "DocumentRegistered",
-    "DocumentVersionCreated",
     "DocumentApproved",
     "DocumentArchived",
+    "DocumentRegistered",
+    "DocumentVersionCreated",
     "KnowledgeVersionCreated",
     "KnowledgeVersionPublished",
 ]

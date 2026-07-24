@@ -46,6 +46,6 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             from app.infrastructure.persistence.engine import get_engine
 
             await get_engine().dispose()
-        except Exception:  # noqa: BLE001 - shutdown must not raise
+        except Exception:
             pass
         _log.info("app.shutdown", extra={"event": "app.shutdown"})

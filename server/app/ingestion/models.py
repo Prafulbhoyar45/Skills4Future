@@ -169,7 +169,7 @@ class CrawlState:
         }
 
     @classmethod
-    def from_dict(cls, d: dict) -> "CrawlState":
+    def from_dict(cls, d: dict) -> CrawlState:
         return cls(
             root_url=d["root_url"],
             domain=d["domain"],

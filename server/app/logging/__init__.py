@@ -19,10 +19,10 @@ from app.logging.logger import LogChannel, configure_logging, get_logger
 
 __all__ = [
     "LogChannel",
-    "configure_logging",
-    "get_logger",
-    "correlation_id_var",
-    "trace_id_var",
     "bind_context",
+    "configure_logging",
+    "correlation_id_var",
+    "get_logger",
     "new_correlation_id",
+    "trace_id_var",
 ]

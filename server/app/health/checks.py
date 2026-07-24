@@ -42,7 +42,7 @@ def check_configuration() -> ComponentHealth:
         settings = get_settings()
         _ = settings.environment  # touch a field to ensure it materialized
         return ComponentHealth("configuration", ComponentStatus.UP)
-    except Exception as exc:  # noqa: BLE001 - health must not raise
+    except Exception as exc:
         return ComponentHealth("configuration", ComponentStatus.DOWN, str(exc))
 
 
@@ -56,7 +56,7 @@ async def _check_database() -> ComponentHealth:
         if health.connected:
             return ComponentHealth("database", ComponentStatus.DEGRADED, "pgvector missing")
         return ComponentHealth("database", ComponentStatus.DOWN, health.detail)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         return ComponentHealth("database", ComponentStatus.DOWN, str(exc))
 
 

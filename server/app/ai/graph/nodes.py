@@ -122,7 +122,7 @@ class GraphNodes:
             )
         except ProviderUnavailableError:
             return {"candidates": [], "abstention_reason": AbstentionReason.PROVIDER_UNAVAILABLE}
-        except Exception:  # noqa: BLE001 - retrieval failure → safe abstain
+        except Exception:
             _log.error("ai.retrieval.failed", extra={"event": "ai.retrieval.failed"})
             return {"candidates": [], "abstention_reason": AbstentionReason.NO_CONTEXT}
         # Debug instrumentation (retrieval diagnostics — no PII beyond the user's own query).

@@ -20,20 +20,20 @@ from app.api.v1.schemas.knowledge import (
 )
 
 __all__ = [
+    "ApprovalActionRequest",
+    "ChatFeedbackRequest",
     "ChatRequest",
     "ChatResponse",
     "CitationSchema",
-    "ChatFeedbackRequest",
-    "FeedbackResponse",
     "ConversationSchema",
+    "DocumentSchema",
+    "DocumentVersionSchema",
+    "FeedbackResponse",
+    "KBVersionSchema",
     "MessageSchema",
     "PageMeta",
     "PrincipalSchema",
     "RegisterDocumentRequest",
     "RegistrationResultSchema",
     "UploadInitResponse",
-    "DocumentSchema",
-    "DocumentVersionSchema",
-    "KBVersionSchema",
-    "ApprovalActionRequest",
 ]

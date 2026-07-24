@@ -70,13 +70,13 @@ class Specification(ABC):
     def to_expression(self) -> ColumnElement[bool]:
         """Return the SQLAlchemy boolean expression for this specification."""
 
-    def __and__(self, other: "Specification") -> "Specification":
+    def __and__(self, other: Specification) -> Specification:
         return _AndSpecification(self, other)
 
-    def __or__(self, other: "Specification") -> "Specification":
+    def __or__(self, other: Specification) -> Specification:
         return _OrSpecification(self, other)
 
-    def __invert__(self) -> "Specification":
+    def __invert__(self) -> Specification:
         return _NotSpecification(self)
 
 

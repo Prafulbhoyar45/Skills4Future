@@ -188,4 +188,4 @@ def _safe(name: str) -> str:
     return re.sub(r"[^a-zA-Z0-9._-]", "_", name)
 
 
-__all__ = ["KnowledgeLoader", "LoaderReport", "LOADER_VERSION"]
+__all__ = ["LOADER_VERSION", "KnowledgeLoader", "LoaderReport"]

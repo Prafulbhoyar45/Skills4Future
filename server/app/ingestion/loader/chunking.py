@@ -12,12 +12,12 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
-from app.infrastructure.persistence.enums import KnowledgeLifecycleState, RoleType
-from app.infrastructure.persistence.models import Chunk, ChunkMetadata, DocumentVersion
-from app.knowledge.chunking import ChunkingConfig, ChunkValidator, FixedSizeChunkStrategy
-from app.knowledge.metadata import ChunkMetadataSpec
+from app.infrastructure.persistence.enums import RoleType
+from app.infrastructure.persistence.models import Chunk, ChunkMetadata
 from app.ingestion.loader.manifest_reader import ManifestEntry
 from app.ingestion.loader.registration import PUBLIC_ROLE_SCOPES
+from app.knowledge.chunking import ChunkingConfig, ChunkValidator, FixedSizeChunkStrategy
+from app.knowledge.metadata import ChunkMetadataSpec
 
 
 class ChunkLoader:

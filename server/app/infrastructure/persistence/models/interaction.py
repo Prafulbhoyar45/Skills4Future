@@ -24,7 +24,7 @@ from app.infrastructure.persistence.mixins import TimestampMixin, UUIDPrimaryKey
 from app.infrastructure.persistence.types import pg_enum
 
 if TYPE_CHECKING:
-    from app.infrastructure.persistence.models.chat import ChatSession, Message
+    from app.infrastructure.persistence.models.chat import Message
     from app.infrastructure.persistence.models.identity import User
     from app.infrastructure.persistence.models.knowledge import Chunk
 
@@ -49,8 +49,8 @@ class Citation(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
     rank: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
-    message: Mapped["Message"] = relationship(back_populates="citations", lazy="joined")
-    chunk: Mapped["Chunk"] = relationship(back_populates="citations", lazy="noload")
+    message: Mapped[Message] = relationship(back_populates="citations", lazy="joined")
+    chunk: Mapped[Chunk] = relationship(back_populates="citations", lazy="noload")
 
 
 class RetrievalLog(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -74,7 +74,7 @@ class RetrievalLog(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     grounding_passed: Mapped[bool | None] = mapped_column(nullable=True)     # gate decision
     top_score: Mapped[float | None] = mapped_column(nullable=True)
 
-    message: Mapped["Message"] = relationship(back_populates="retrieval_log", lazy="joined")
+    message: Mapped[Message] = relationship(back_populates="retrieval_log", lazy="joined")
 
 
 class Feedback(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -95,8 +95,8 @@ class Feedback(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     rating: Mapped[FeedbackRating] = mapped_column(pg_enum(FeedbackRating, "feedback_rating"), nullable=False)
     comment: Mapped[str | None] = mapped_column(Text, nullable=True)
 
-    message: Mapped["Message"] = relationship(back_populates="feedback", lazy="joined")
-    user: Mapped["User"] = relationship(lazy="noload")
+    message: Mapped[Message] = relationship(back_populates="feedback", lazy="joined")
+    user: Mapped[User] = relationship(lazy="noload")
 
 
 class Escalation(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -130,4 +130,4 @@ class Escalation(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     language: Mapped[str | None] = mapped_column(String(16), nullable=True)
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
-    message: Mapped["Message"] = relationship(back_populates="escalation", lazy="noload")
+    message: Mapped[Message] = relationship(back_populates="escalation", lazy="noload")

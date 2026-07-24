@@ -112,4 +112,4 @@ class RegistrationLoader:
         return outcomes
 
 
-__all__ = ["RegistrationLoader", "RegistrationOutcome", "PUBLIC_ROLE_SCOPES"]
+__all__ = ["PUBLIC_ROLE_SCOPES", "RegistrationLoader", "RegistrationOutcome"]

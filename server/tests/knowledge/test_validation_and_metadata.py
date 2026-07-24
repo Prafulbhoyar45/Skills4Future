@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from app.knowledge.metadata import ChunkMetadataSpec, DocumentMetadata, SourceMetadata
 from app.infrastructure.persistence.enums import DocumentSourceFormat, RoleType
+from app.knowledge.metadata import ChunkMetadataSpec, DocumentMetadata, SourceMetadata
 from app.knowledge.storage.base import UploadContext
 from app.knowledge.validation import (
     ChecksumValidator,

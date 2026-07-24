@@ -5,4 +5,4 @@ from app.ai.graph.deps import GraphConfig, GraphDependencies
 from app.ai.graph.nodes import GraphNodes
 from app.ai.graph.state import GraphState, initial_state
 
-__all__ = ["GraphState", "initial_state", "GraphNodes", "GraphDependencies", "GraphConfig"]
+__all__ = ["GraphConfig", "GraphDependencies", "GraphNodes", "GraphState", "initial_state"]

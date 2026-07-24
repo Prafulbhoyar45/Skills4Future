@@ -11,6 +11,7 @@ No provider-specific business logic — only request/response translation.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 
 from app.ai.contracts import Completion, Usage
 from app.ai.providers.base import (
@@ -31,7 +32,7 @@ def _gemini_configure():  # type: ignore[no-untyped-def]
     """
     try:
         import google.generativeai as genai
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         raise RuntimeError("google-generativeai not installed (ai-providers extra)") from exc
     from app.config import get_settings
 
@@ -85,20 +86,18 @@ class GeminiLLMAdapter(_BaseLLMAdapter):
                 tokens_out=getattr(meta, "candidates_token_count", 0) or 0,
             )
             finish = "stop"
-            try:
+            with contextlib.suppress(Exception):
                 finish = str(resp.candidates[0].finish_reason.name).lower()
-            except Exception:  # noqa: BLE001
-                pass
             # Robust text extraction: `resp.text` raises when no text Part is returned
             # (e.g. MAX_TOKENS/SAFETY); fall back to joining parts, else empty string.
             text = ""
             try:
                 text = resp.text or ""
-            except Exception:  # noqa: BLE001
+            except Exception:
                 try:
                     parts = resp.candidates[0].content.parts
                     text = "".join(getattr(p, "text", "") for p in parts)
-                except Exception:  # noqa: BLE001
+                except Exception:
                     text = ""
             return Completion(
                 text=text,
@@ -115,7 +114,7 @@ class GeminiLLMAdapter(_BaseLLMAdapter):
         try:
             _gemini_configure()
             return ProviderHealth(provider=self.provider_type, healthy=True)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             return ProviderHealth(provider=self.provider_type, healthy=False, detail=str(exc))
 
 
@@ -188,7 +187,7 @@ class GrokLLMAdapter(_BaseLLMAdapter):
             if not get_settings().ai.grok_api_key:
                 return ProviderHealth(provider=self.provider_type, healthy=False, detail="no API key")
             return ProviderHealth(provider=self.provider_type, healthy=True)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             return ProviderHealth(provider=self.provider_type, healthy=False, detail=str(exc))
 
 
@@ -198,7 +197,7 @@ class OpenAILLMAdapter(_BaseLLMAdapter):
     async def generate(self, prompt: str, params: GenerationParams) -> Completion:
         try:
             import openai  # noqa: F401  (guarded)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise RuntimeError("openai not installed (ai-providers extra)") from exc
         raise NotImplementedError("OpenAI call wiring is finalized in the deployment env")
 
@@ -209,7 +208,7 @@ class ClaudeLLMAdapter(_BaseLLMAdapter):
     async def generate(self, prompt: str, params: GenerationParams) -> Completion:
         try:
             import anthropic  # noqa: F401  (guarded)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise RuntimeError("anthropic not installed (ai-providers extra)") from exc
         raise NotImplementedError("Claude call wiring is finalized in the deployment env")
 
@@ -220,7 +219,7 @@ class OllamaLLMAdapter(_BaseLLMAdapter):
     async def generate(self, prompt: str, params: GenerationParams) -> Completion:
         try:
             import ollama  # noqa: F401  (guarded)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise RuntimeError("ollama not installed (ai-providers extra)") from exc
         raise NotImplementedError("Ollama call wiring is finalized in the deployment env")
 
@@ -278,7 +277,7 @@ class GeminiEmbeddingAdapter:
         try:
             _gemini_configure()
             return ProviderHealth(provider=self.provider_type, healthy=True)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             return ProviderHealth(provider=self.provider_type, healthy=False, detail=str(exc))
 
 

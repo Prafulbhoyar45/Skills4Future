@@ -18,7 +18,7 @@ class Job:
     metrics: IngestionMetrics = field(default_factory=IngestionMetrics)
 
     @staticmethod
-    def new(connector_id: str, started_at: str, *, dry_run: bool = False) -> "Job":
+    def new(connector_id: str, started_at: str, *, dry_run: bool = False) -> Job:
         return Job(job_id=f"job-{uuid.uuid4().hex[:12]}", connector_id=connector_id,
                    started_at=started_at, dry_run=dry_run)
 

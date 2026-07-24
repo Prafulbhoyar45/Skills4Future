@@ -6,9 +6,8 @@ User table, password hashing, and JWT service. Never returns or logs the passwor
 """
 from __future__ import annotations
 
-from sqlalchemy import select
-
 from fastapi import APIRouter
+from sqlalchemy import select
 
 from app.api.deps import SessionDep
 from app.api.v1.schemas.auth import LoginRequest, LoginResponse, LoginUser

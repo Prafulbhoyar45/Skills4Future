@@ -12,12 +12,12 @@ from app.knowledge.workers.knowledge_workers import (
 )
 
 __all__ = [
+    "NormalizationWorker",
+    "ParsingWorker",
+    "RegistrationJob",
     "RegistrationWorker",
     "ValidationWorker",
-    "VersionWorker",
-    "ParsingWorker",
-    "NormalizationWorker",
-    "RegistrationJob",
     "VersionJob",
+    "VersionWorker",
     "register_knowledge_workers",
 ]

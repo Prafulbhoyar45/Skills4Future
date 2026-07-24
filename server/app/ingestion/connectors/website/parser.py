@@ -13,8 +13,8 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from html.parser import HTMLParser
 from html import unescape
+from html.parser import HTMLParser
 
 from app.ingestion.models import BlockType, ContentBlock
 
@@ -152,9 +152,7 @@ class _ContentParser(HTMLParser):
             return
         if tag == "title":
             self._in_title = False
-        elif tag in _HEADINGS or tag in ("p", "blockquote"):
-            self._flush()
-        elif tag in ("pre", "code") and self._mode == "code":
+        elif tag in _HEADINGS or tag in ("p", "blockquote") or (tag in ("pre", "code") and self._mode == "code"):
             self._flush()
         elif tag == "li" and self._list_items is not None:
             item = _collapse(" ".join(self._buf)).strip()
@@ -185,9 +183,7 @@ class _ContentParser(HTMLParser):
             return
         if self._cell is not None:
             self._cell.append(data)
-        elif self._list_items is not None:
-            self._buf.append(data)
-        elif self._mode:
+        elif self._list_items is not None or self._mode:
             self._buf.append(data)
 
 

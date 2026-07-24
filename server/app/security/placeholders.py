@@ -22,7 +22,7 @@ class RateLimiter(Protocol):
 class NoOpRateLimiter:
     """Placeholder limiter that allows everything (Phase 2.3)."""
 
-    async def check(self, key: str) -> bool:  # noqa: ARG002 - placeholder
+    async def check(self, key: str) -> bool:
         return True
 
 

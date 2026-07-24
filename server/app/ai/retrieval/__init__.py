@@ -11,12 +11,12 @@ from app.ai.retrieval.similarity import SimilarityMetric, distance_to_score
 from app.ai.retrieval.vector_store import VectorStore
 
 __all__ = [
-    "VectorStore",
-    "IndexManager",
-    "SimilarityMetric",
-    "distance_to_score",
-    "Retriever",
-    "VectorRetriever",
-    "KeywordRetriever",
     "HybridRetriever",
+    "IndexManager",
+    "KeywordRetriever",
+    "Retriever",
+    "SimilarityMetric",
+    "VectorRetriever",
+    "VectorStore",
+    "distance_to_score",
 ]

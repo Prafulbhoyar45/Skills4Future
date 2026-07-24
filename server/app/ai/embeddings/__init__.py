@@ -8,8 +8,8 @@ from app.ai.embeddings.service import (
 )
 
 __all__ = [
-    "EmbeddingService",
-    "EmbeddingCache",
-    "EmbeddingVersion",
     "DimensionMismatchError",
+    "EmbeddingCache",
+    "EmbeddingService",
+    "EmbeddingVersion",
 ]

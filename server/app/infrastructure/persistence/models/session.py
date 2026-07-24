@@ -11,7 +11,7 @@ import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, String
+from sqlalchemy import DateTime, ForeignKey, Index, String
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -41,8 +41,8 @@ class Session(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     ip_address: Mapped[str | None] = mapped_column(String(64), nullable=True)
     user_agent: Mapped[str | None] = mapped_column(String(400), nullable=True)
 
-    user: Mapped["User"] = relationship(back_populates="sessions", lazy="joined")
-    refresh_tokens: Mapped[list["RefreshToken"]] = relationship(
+    user: Mapped[User] = relationship(back_populates="sessions", lazy="joined")
+    refresh_tokens: Mapped[list[RefreshToken]] = relationship(
         back_populates="session", cascade="all, delete-orphan", lazy="noload"
     )
 
@@ -63,8 +63,8 @@ class RefreshToken(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
-    user: Mapped["User"] = relationship(back_populates="refresh_tokens", lazy="joined")
-    session: Mapped["Session"] = relationship(back_populates="refresh_tokens", lazy="joined")
+    user: Mapped[User] = relationship(back_populates="refresh_tokens", lazy="joined")
+    session: Mapped[Session] = relationship(back_populates="refresh_tokens", lazy="joined")
 
 
 class ApiKey(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -85,4 +85,4 @@ class ApiKey(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
     last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
-    user: Mapped["User"] = relationship(back_populates="api_keys", lazy="joined")
+    user: Mapped[User] = relationship(back_populates="api_keys", lazy="joined")

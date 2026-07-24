@@ -14,14 +14,14 @@ from app.knowledge.metadata.schemas import (
 )
 
 __all__ = [
-    "DocumentMetadata",
-    "ChunkMetadataSpec",
-    "SourceMetadata",
-    "ClassificationMetadata",
-    "LanguageMetadata",
-    "CurriculumMetadata",
-    "RetentionMetadata",
-    "VersionMetadata",
     "ApprovalMetadata",
+    "ChunkMetadataSpec",
+    "ClassificationMetadata",
+    "CurriculumMetadata",
+    "DocumentMetadata",
+    "LanguageMetadata",
     "LifecycleMetadata",
+    "RetentionMetadata",
+    "SourceMetadata",
+    "VersionMetadata",
 ]

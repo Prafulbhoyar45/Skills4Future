@@ -71,7 +71,7 @@ class MultilingualNormalizer:
 class TranslationPlaceholder:
     """PLACEHOLDER — translation via a model (not this phase, EDD §15)."""
 
-    def translate(self, text: str, *, target: str) -> str:  # noqa: ARG002
+    def translate(self, text: str, *, target: str) -> str:
         raise NotImplementedError("Translation model is a later enhancement")
 
 
@@ -90,8 +90,8 @@ class LanguageRouter:
 __all__ = [
     "LanguageDetector",
     "LanguageResult",
+    "LanguageRouter",
     "LocaleResolver",
     "MultilingualNormalizer",
     "TranslationPlaceholder",
-    "LanguageRouter",
 ]

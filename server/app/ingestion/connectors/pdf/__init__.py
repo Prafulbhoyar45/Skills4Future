@@ -145,7 +145,7 @@ class PdfConnector(Connector):
             reader = self._reader(path)
         except ImportError:
             raise
-        except Exception as exc:  # noqa: BLE001 — any parse failure = corrupted; report + skip
+        except Exception as exc:
             self._issues.append(PdfIssue(rel, "corrupted", f"{type(exc).__name__}: {exc}"))
             return None
 
@@ -159,7 +159,7 @@ class PdfConnector(Connector):
 
         try:
             text = "\n".join((page.extract_text() or "") for page in reader.pages).strip()
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             self._issues.append(PdfIssue(rel, "corrupted", f"text extraction failed: {exc}"))
             return None
 
@@ -290,7 +290,7 @@ def _read_json(path: Path) -> dict:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         return data if isinstance(data, dict) else {}
-    except Exception:  # noqa: BLE001 — an absent/invalid sidecar is surfaced by _consistency
+    except Exception:
         return {}
 
 
@@ -331,4 +331,4 @@ def _strip_bullet(line: str) -> str:
     return re.sub(r"^\s*([-*•●▪]|\d{1,2}[.)])\s+", "", line).strip()
 
 
-__all__ = ["PdfConnector", "PdfIssue", "PdfDocumentInfo"]
+__all__ = ["PdfConnector", "PdfDocumentInfo", "PdfIssue"]

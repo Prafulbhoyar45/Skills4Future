@@ -14,7 +14,7 @@ from app.ingestion.config import IngestionConfig
 from app.ingestion.connectors.base import Connector, ExtractResult
 from app.ingestion.connectors.website.crawler import Crawler, FetchFn
 from app.ingestion.connectors.website.extractor import extract as extract_content
-from app.ingestion.models import CrawlState, PageType, RawPage
+from app.ingestion.models import CrawlState, RawPage
 
 
 class WebsiteConnector(Connector):
@@ -34,7 +34,7 @@ class WebsiteConnector(Connector):
         return self._crawler.crawl(state, on_event=lambda kind, url: self._events.append((kind, url)))
 
     def download(self, url: str) -> RawPage | None:
-        html = self._crawler._fetch_with_retry(discovery.canonicalize(url))  # noqa: SLF001
+        html = self._crawler._fetch_with_retry(discovery.canonicalize(url))
         if html is None:
             return None
         body, status, last_modified = html

@@ -17,7 +17,6 @@ Design notes (frozen EDD):
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
 from typing import TYPE_CHECKING
 
 from sqlalchemy import ForeignKey, Index, Integer, String, Text
@@ -74,19 +73,19 @@ class ChatSession(
         nullable=False,
     )
 
-    messages: Mapped[list["Message"]] = relationship(
+    messages: Mapped[list[Message]] = relationship(
         back_populates="chat_session",
         cascade="all, delete-orphan",
         order_by="Message.sequence",
         lazy="noload",
     )
-    memory: Mapped["ConversationMemory | None"] = relationship(
+    memory: Mapped[ConversationMemory | None] = relationship(
         back_populates="chat_session",
         uselist=False,
         cascade="all, delete-orphan",
         lazy="noload",
     )
-    user: Mapped["User"] = relationship(lazy="noload")
+    user: Mapped[User] = relationship(lazy="noload")
 
 
 class Message(UUIDPrimaryKeyMixin, TimestampMixin, SoftDeleteMixin, Base):
@@ -126,17 +125,17 @@ class Message(UUIDPrimaryKeyMixin, TimestampMixin, SoftDeleteMixin, Base):
         nullable=True,
     )
 
-    chat_session: Mapped["ChatSession"] = relationship(back_populates="messages", lazy="joined")
-    citations: Mapped[list["Citation"]] = relationship(
+    chat_session: Mapped[ChatSession] = relationship(back_populates="messages", lazy="joined")
+    citations: Mapped[list[Citation]] = relationship(
         back_populates="message", cascade="all, delete-orphan", lazy="noload"
     )
-    retrieval_log: Mapped["RetrievalLog | None"] = relationship(
+    retrieval_log: Mapped[RetrievalLog | None] = relationship(
         back_populates="message", uselist=False, cascade="all, delete-orphan", lazy="noload"
     )
-    feedback: Mapped["Feedback | None"] = relationship(
+    feedback: Mapped[Feedback | None] = relationship(
         back_populates="message", uselist=False, cascade="all, delete-orphan", lazy="noload"
     )
-    escalation: Mapped["Escalation | None"] = relationship(
+    escalation: Mapped[Escalation | None] = relationship(
         back_populates="message", uselist=False, lazy="noload"
     )
 
@@ -161,4 +160,4 @@ class ConversationMemory(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     state: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     token_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
 
-    chat_session: Mapped["ChatSession"] = relationship(back_populates="memory", lazy="joined")
+    chat_session: Mapped[ChatSession] = relationship(back_populates="memory", lazy="joined")

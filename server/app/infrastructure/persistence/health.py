@@ -34,5 +34,5 @@ async def check_database_health() -> DatabaseHealth:
             )
             has_vector = bool(result.scalar())
         return DatabaseHealth(connected=True, pgvector_available=has_vector)
-    except Exception as exc:  # noqa: BLE001 - health probe must not raise
+    except Exception as exc:
         return DatabaseHealth(connected=False, pgvector_available=False, detail=str(exc))

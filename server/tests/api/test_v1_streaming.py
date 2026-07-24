@@ -13,8 +13,8 @@ import uuid
 import pytest
 
 from app.ai.contracts import AnswerResult, Citation
-from app.business.use_cases import ChatOutcome
 from app.api.v1.streaming import stream_chat
+from app.business.use_cases import ChatOutcome
 from app.infrastructure.persistence.enums import AnswerOutcome
 
 

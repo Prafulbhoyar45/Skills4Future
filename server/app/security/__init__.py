@@ -14,8 +14,8 @@ from app.security.placeholders import (
 )
 
 __all__ = [
-    "RateLimiter",
     "NoOpRateLimiter",
-    "rate_limit_placeholder",
+    "RateLimiter",
     "csrf_protect_placeholder",
+    "rate_limit_placeholder",
 ]

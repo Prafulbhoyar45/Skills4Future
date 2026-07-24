@@ -62,9 +62,9 @@ class HeuristicReranker:
                 replace(c, rank=i, score=self._model.score(qt, c))
                 for i, c in enumerate(scored[:top_k])
             ]
-        except Exception:  # noqa: BLE001 - fallback preserves grounding
+        except Exception:
             _log.warning("ai.rerank.fallback", extra={"event": "ai.rerank.fallback"})
             return candidates[:top_k]
 
 
-__all__ = ["Reranker", "ScoreModel", "HeuristicReranker"]
+__all__ = ["HeuristicReranker", "Reranker", "ScoreModel"]
