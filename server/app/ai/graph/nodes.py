@@ -195,7 +195,10 @@ class GraphNodes:
         draft = state.get("draft_answer", "")
         chunks = state.get("reranked", [])
         if not draft.strip():
-            return {"_validation_pass": False, "abstention_reason": AbstentionReason.PROVIDER_UNAVAILABLE}
+            return {
+                "_validation_pass": False,
+                "abstention_reason": AbstentionReason.PROVIDER_UNAVAILABLE,
+            }
         # The model was instructed to reply with the canonical "no information" phrase when the
         # answer isn't in the context. Recognize its OWN grounded refusal and surface it as a
         # proper abstention (outcome=abstained), not a low-value "answer". Not a hardcoded answer.
@@ -210,7 +213,10 @@ class GraphNodes:
         if faith.faithful and support == 0.0:
             support = float(state.get("grounding_top_score", 0.0) or 0.0)
         verdict = self.d.response_validator.validate(draft, faithful=faith.faithful)
-        update: GraphState = {"faithfulness_support": support, "_validation_pass": verdict.verdict is ValidationVerdict.PASS}  # type: ignore[typeddict-unknown-key]
+        update: GraphState = {
+            "faithfulness_support": support,
+            "_validation_pass": verdict.verdict is ValidationVerdict.PASS,
+        }  # type: ignore[typeddict-unknown-key]
         if verdict.verdict is not ValidationVerdict.PASS:
             update["abstention_reason"] = AbstentionReason.UNFAITHFUL
         return update
@@ -234,7 +240,7 @@ class GraphNodes:
         confidence = self.d.confidence.score(signals)
         answerable = (
             not self.d.threshold.should_abstain(confidence)
-            and len(state.get("citations", [])) > 0   # citation-required invariant
+            and len(state.get("citations", [])) > 0  # citation-required invariant
         )
         update: GraphState = {"confidence": confidence, "_answerable": answerable}  # type: ignore[typeddict-unknown-key]
         if not answerable:
@@ -253,7 +259,8 @@ class GraphNodes:
             model=state.get("model"),
             provider=state.get("provider"),
             trace_id=state.get("trace_id"),
-            usage=state.get("usage") or AnswerResult(  # type: ignore[arg-type]
+            usage=state.get("usage")
+            or AnswerResult(  # type: ignore[arg-type]
                 outcome=AnswerOutcome.ANSWERED, answer="", language="en", confidence=0.0
             ).usage,
         )

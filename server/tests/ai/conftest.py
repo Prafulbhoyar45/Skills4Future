@@ -83,8 +83,13 @@ async def run_pipeline(deps: GraphDependencies, query: str, *, role: RoleType = 
     """Walk nodes in builder order, honoring routing. Returns the AnswerResult."""
     n = GraphNodes(deps)
     state = initial_state(
-        query=query, role=role, user_id=None, session_id=None,
-        language_override=None, correlation_id=None, trace_id=None,
+        query=query,
+        role=role,
+        user_id=None,
+        session_id=None,
+        language_override=None,
+        correlation_id=None,
+        trace_id=None,
     )
 
     async def _abstain():  # type: ignore[no-untyped-def]
@@ -121,7 +126,9 @@ async def run_pipeline(deps: GraphDependencies, query: str, *, role: RoleType = 
 
 @pytest.fixture
 def grounded_chunks() -> list[RetrievedChunk]:
-    return [make_chunk(
-        "The Skills4Future program orientation provides a grounded answer based on the "
-        "provided context and program enrollment details."
-    )]
+    return [
+        make_chunk(
+            "The Skills4Future program orientation provides a grounded answer based on the "
+            "provided context and program enrollment details."
+        )
+    ]

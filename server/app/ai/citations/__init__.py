@@ -41,8 +41,12 @@ class CitationGenerator:
         # actually provided (they passed the grounding gate) — still verifiable, never fabricated.
         if not answer_tokens or _is_cross_script(answer):
             return [
-                Citation(chunk_id=c.chunk_id, document_id=c.document_id,
-                         kb_version_id=c.kb_version_id, rank=rank)
+                Citation(
+                    chunk_id=c.chunk_id,
+                    document_id=c.document_id,
+                    kb_version_id=c.kb_version_id,
+                    rank=rank,
+                )
                 for rank, c in enumerate(context_chunks)
             ]
         scored: list[tuple[float, RetrievedChunk]] = []

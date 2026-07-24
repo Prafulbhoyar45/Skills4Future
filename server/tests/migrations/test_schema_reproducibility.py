@@ -46,7 +46,10 @@ def test_core_rag_tables_are_migrated() -> None:
     """Core RAG entities must be present in the migration chain."""
     joined = "\n".join(_migration_sources())
     for table in ("documents", "document_versions", "chunks", "embeddings", "kb_versions"):
-        assert f"'{table}'" in joined, f"table '{table}' is not created by any migration"
+        # quote-style agnostic: `ruff format` may normalise '' -> "" in migration sources
+        assert (f"'{table}'" in joined) or (
+            f'"{table}"' in joined
+        ), f"table '{table}' is not created by any migration"
 
 
 @pytest.mark.unit
@@ -75,29 +78,32 @@ def test_clean_database_upgrade_materialises_schema() -> None:
     admin_url = settings.database.dsn(driver="psycopg").rsplit("/", 1)[0] + "/postgres"
     engine = sa.create_engine(admin_url, isolation_level="AUTOCOMMIT")
     with engine.connect() as conn:
-        conn.execute(sa.text(f'DROP DATABASE IF EXISTS {scratch}'))
-        conn.execute(sa.text(f'CREATE DATABASE {scratch}'))
+        conn.execute(sa.text(f"DROP DATABASE IF EXISTS {scratch}"))
+        conn.execute(sa.text(f"CREATE DATABASE {scratch}"))
 
     env = {**os.environ, "S4F_DB_NAME": scratch}
-    result = subprocess.run(
+    result = subprocess.run(  # noqa: S603 - fixed argv (sys.executable + alembic), no user input
         [sys.executable, "-m", "alembic", "upgrade", "head"],
-        cwd=str(Path(__file__).resolve().parents[2]), env=env,
-        capture_output=True, text=True, check=False,
+        cwd=str(Path(__file__).resolve().parents[2]),
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
     )
     assert result.returncode == 0, f"alembic upgrade failed: {result.stderr[-800:]}"
 
     scratch_url = settings.database.dsn(driver="psycopg").rsplit("/", 1)[0] + f"/{scratch}"
     scratch_engine = sa.create_engine(scratch_url)
     with scratch_engine.connect() as conn:
-        tables = conn.execute(sa.text(
-            "SELECT count(*) FROM information_schema.tables WHERE table_schema='public'"
-        )).scalar_one()
-        hnsw = conn.execute(sa.text(
-            "SELECT indexdef FROM pg_indexes WHERE indexname='ix_embeddings_vector_hnsw'"
-        )).scalar_one_or_none()
+        tables = conn.execute(
+            sa.text("SELECT count(*) FROM information_schema.tables WHERE table_schema='public'")
+        ).scalar_one()
+        hnsw = conn.execute(
+            sa.text("SELECT indexdef FROM pg_indexes WHERE indexname='ix_embeddings_vector_hnsw'")
+        ).scalar_one_or_none()
     scratch_engine.dispose()
     with engine.connect() as conn:
-        conn.execute(sa.text(f'DROP DATABASE IF EXISTS {scratch}'))
+        conn.execute(sa.text(f"DROP DATABASE IF EXISTS {scratch}"))
     engine.dispose()
 
     assert tables >= 30, f"clean upgrade produced only {tables} tables"

@@ -6,7 +6,7 @@ from enum import Enum
 
 
 class SimilarityMetric(str, Enum):
-    COSINE = "cosine"          # matches the HNSW vector_cosine_ops index (EDD §5)
+    COSINE = "cosine"  # matches the HNSW vector_cosine_ops index (EDD §5)
     L2 = "l2"
     INNER_PRODUCT = "inner_product"
 

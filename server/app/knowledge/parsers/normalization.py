@@ -67,7 +67,9 @@ class NormalizationPipeline:
 
                 md = _HEADING_MD.match(line)
                 if md:
-                    blocks.append(ContentBlock(BlockType.HEADING, md.group(2).strip(), level=len(md.group(1))))
+                    blocks.append(
+                        ContentBlock(BlockType.HEADING, md.group(2).strip(), level=len(md.group(1)))
+                    )
                 elif "|" in line and line.count("|") >= 2:
                     blocks.append(ContentBlock(BlockType.TABLE, line.strip()))  # table placeholder
                 elif _looks_like_heading(line):

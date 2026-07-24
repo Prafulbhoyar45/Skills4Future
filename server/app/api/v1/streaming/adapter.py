@@ -37,7 +37,9 @@ def _segment(text: str, *, size: int = 24) -> list[str]:
     return chunks or [text]
 
 
-async def stream_chat(outcome: ChatOutcome, *, correlation_id: str | None, trace_id: str | None) -> AsyncIterator[str]:
+async def stream_chat(
+    outcome: ChatOutcome, *, correlation_id: str | None, trace_id: str | None
+) -> AsyncIterator[str]:
     result: AnswerResult = outcome.result
 
     yield format_event(
@@ -63,24 +65,39 @@ async def stream_chat(outcome: ChatOutcome, *, correlation_id: str | None, trace
     )
     yield format_event(
         SSEEvent.CITATIONS,
-        {"citations": [
-            {"chunk_id": str(c.chunk_id), "document_id": str(c.document_id),
-             "kb_version_id": str(c.kb_version_id), "rank": c.rank}
-            for c in result.citations
-        ]},
+        {
+            "citations": [
+                {
+                    "chunk_id": str(c.chunk_id),
+                    "document_id": str(c.document_id),
+                    "kb_version_id": str(c.kb_version_id),
+                    "rank": c.rank,
+                }
+                for c in result.citations
+            ]
+        },
     )
     yield format_event(
         SSEEvent.CONFIDENCE,
-        {"confidence": result.confidence, "abstained": not result.is_answered,
-         "reason": result.abstention_reason.value if result.abstention_reason else None},
+        {
+            "confidence": result.confidence,
+            "abstained": not result.is_answered,
+            "reason": result.abstention_reason.value if result.abstention_reason else None,
+        },
     )
     yield format_event(
         SSEEvent.COST,
-        {"tokens_in": result.usage.tokens_in, "tokens_out": result.usage.tokens_out,
-         "provider": result.provider},
+        {
+            "tokens_in": result.usage.tokens_in,
+            "tokens_out": result.usage.tokens_out,
+            "provider": result.provider,
+        },
     )
     yield format_event(
         SSEEvent.DONE,
-        {"finish_reason": "stop", "outcome": result.outcome.value,
-         "message_id": str(outcome.assistant_message_id)},
+        {
+            "finish_reason": "stop",
+            "outcome": result.outcome.value,
+            "message_id": str(outcome.assistant_message_id),
+        },
     )

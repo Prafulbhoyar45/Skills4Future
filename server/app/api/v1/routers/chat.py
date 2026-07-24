@@ -37,8 +37,12 @@ def _to_response(outcome: ChatOutcome) -> ChatResponse:
         language=r.language,
         confidence=r.confidence,
         citations=[
-            CitationSchema(chunk_id=c.chunk_id, document_id=c.document_id,
-                           kb_version_id=c.kb_version_id, rank=c.rank)
+            CitationSchema(
+                chunk_id=c.chunk_id,
+                document_id=c.document_id,
+                kb_version_id=c.kb_version_id,
+                rank=c.rank,
+            )
             for c in r.citations
         ],
         kb_version_id=r.kb_version_id,
@@ -53,7 +57,9 @@ def _to_response(outcome: ChatOutcome) -> ChatResponse:
     )
 
 
-@router.post("", response_model=ChatResponse, operation_id="chatSendMessage", summary="Ask a question")
+@router.post(
+    "", response_model=ChatResponse, operation_id="chatSendMessage", summary="Ask a question"
+)
 async def send_message(
     body: ChatRequest,
     use_case: ChatUseCaseDep,
@@ -91,7 +97,12 @@ async def stream_message(
     )
 
 
-@router.post("/feedback", response_model=FeedbackResponse, operation_id="chatSendFeedback", summary="Rate an answer")
+@router.post(
+    "/feedback",
+    response_model=FeedbackResponse,
+    operation_id="chatSendFeedback",
+    summary="Rate an answer",
+)
 async def send_feedback(
     body: ChatFeedbackRequest,
     use_case: FeedbackUseCaseDep,

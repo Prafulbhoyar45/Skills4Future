@@ -78,7 +78,9 @@ class IngestionPipeline:
                 job.metrics.bump("normalized")
             except Exception as exc:
                 job.metrics.bump("errors")
-                report.errors.append({"url": raw.url, "stage": "extract/normalize", "error": str(exc)})
+                report.errors.append(
+                    {"url": raw.url, "stage": "extract/normalize", "error": str(exc)}
+                )
                 continue
 
             doc = self.connector.build_document(raw, extracted, markdown)
@@ -88,7 +90,9 @@ class IngestionPipeline:
             is_dup, reason = self.dedup.is_duplicate_content(doc.markdown)
             if is_dup:
                 job.metrics.bump("duplicates")
-                report.warnings.append({"url": doc.canonical_url, "warning": f"duplicate ({reason})"})
+                report.warnings.append(
+                    {"url": doc.canonical_url, "warning": f"duplicate ({reason})"}
+                )
                 continue
 
             # validate
@@ -98,7 +102,13 @@ class IngestionPipeline:
                 job.metrics.bump("warnings")
             if not result.valid:
                 job.metrics.bump("invalid")
-                report.errors.append({"url": doc.canonical_url, "stage": "validate", "error": "; ".join(result.errors)})
+                report.errors.append(
+                    {
+                        "url": doc.canonical_url,
+                        "stage": "validate",
+                        "error": "; ".join(result.errors),
+                    }
+                )
                 continue
             job.metrics.bump("validated")
 
@@ -111,7 +121,9 @@ class IngestionPipeline:
                 job.metrics.bump("saved")
             report.documents.append(doc)
 
-        job.metrics.pages_skipped = sum(1 for kind, _ in getattr(self.connector, "events", []) if kind.startswith("skip"))
+        job.metrics.pages_skipped = sum(
+            1 for kind, _ in getattr(self.connector, "events", []) if kind.startswith("skip")
+        )
         job.metrics.retries = 0
         job.finished_at = self._now()
 
@@ -121,9 +133,13 @@ class IngestionPipeline:
 
         _log.info(
             "ingestion.complete",
-            extra={"event": "ingestion.complete", "job_id": job.job_id,
-                   "documents": len(report.documents), "errors": len(report.errors),
-                   "dry_run": dry_run},
+            extra={
+                "event": "ingestion.complete",
+                "job_id": job.job_id,
+                "documents": len(report.documents),
+                "errors": len(report.errors),
+                "dry_run": dry_run,
+            },
         )
         return report
 

@@ -14,7 +14,7 @@ from enum import Enum
 
 class SSEEvent(str, Enum):
     OPEN = "open"
-    TOKEN = "token"
+    TOKEN = "token"  # noqa: S105 - SSE event name, not a credential
     METADATA = "metadata"
     CITATIONS = "citations"
     CONFIDENCE = "confidence"

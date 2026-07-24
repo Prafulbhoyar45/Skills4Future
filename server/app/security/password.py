@@ -6,6 +6,7 @@ Verification is constant-time (``hmac.compare_digest``). No plaintext is ever st
 
 Stored format: ``pbkdf2_sha256$<iterations>$<salt_hex>$<hash_hex>``.
 """
+
 from __future__ import annotations
 
 import hashlib

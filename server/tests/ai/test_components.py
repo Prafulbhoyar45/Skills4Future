@@ -43,7 +43,9 @@ def test_grounding_gate_abstains_below_threshold() -> None:
 @pytest.mark.unit
 def test_hallucination_guard_blocks_unsupported() -> None:
     guard = HallucinationGuard(threshold=0.5)
-    faithful = guard.is_faithful("apples oranges bananas", [_chunk("completely different words here")])
+    faithful = guard.is_faithful(
+        "apples oranges bananas", [_chunk("completely different words here")]
+    )
     assert not faithful.faithful
 
 
@@ -94,7 +96,8 @@ def test_prompt_render_and_version() -> None:
 
     version = GraphConfig.prompt_version
     rendered = PromptManager().build(
-        "system.grounding", version,
+        "system.grounding",
+        version,
         PromptVariables(query="q", context="ctx", language="en"),
     )
     assert rendered.prompt_version == f"system.grounding@{version}"
@@ -106,7 +109,9 @@ def test_prompt_versions_are_immutable() -> None:
     reg = PromptRegistry()
     reg.register(PromptTemplate("p", "1.0.0", "sys", "$query"))
     with pytest.raises(PromptValidationError):
-        reg.register(PromptTemplate("p", "1.0.0", "sys-changed", "$query"))  # same version, diff hash
+        reg.register(
+            PromptTemplate("p", "1.0.0", "sys-changed", "$query")
+        )  # same version, diff hash
 
 
 @pytest.mark.unit
@@ -115,7 +120,8 @@ def test_prompt_missing_variable_raises() -> None:
 
     with pytest.raises(PromptValidationError):
         PromptManager().build(
-            "system.grounding", GraphConfig.prompt_version,
+            "system.grounding",
+            GraphConfig.prompt_version,
             PromptVariables(query="", context="c", language="en"),
         )
 

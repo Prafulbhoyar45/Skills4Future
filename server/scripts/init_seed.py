@@ -8,6 +8,7 @@ Password hashing uses stdlib PBKDF2-HMAC-SHA256 (no new dependency); the format 
 ``pbkdf2_sha256$<iters>$<salt_hex>$<hash_hex>`` so a future login endpoint can verify it.
 Default users are LOCAL/dev accounts — rotate before any shared environment.
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -49,9 +50,7 @@ async def seed_default_users(session) -> dict:  # type: ignore[no-untyped-def]
     not already verify the specified password.
     """
     roles = {r.key: r for r in (await session.execute(select(Role))).scalars().all()}
-    users_by_email = {
-        u.email: u for u in (await session.execute(select(User))).scalars().all()
-    }
+    users_by_email = {u.email: u for u in (await session.execute(select(User))).scalars().all()}
     created, existed, creds_aligned = [], [], []
     for email, display, role_key, password in DEFAULT_USERS:
         user = users_by_email.get(email)

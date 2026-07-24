@@ -1,4 +1,5 @@
 """Resumable checkpoint (Phase 3.2). JSON state so any stage can resume idempotently."""
+
 from __future__ import annotations
 
 import json
@@ -17,8 +18,10 @@ class Checkpoint:
 
     def to_dict(self) -> dict:
         return {
-            "job_id": self.job_id, "connector_id": self.connector_id,
-            "kb_version_id": self.kb_version_id, "stage": self.stage,
+            "job_id": self.job_id,
+            "connector_id": self.connector_id,
+            "kb_version_id": self.kb_version_id,
+            "stage": self.stage,
             "processed_document_ids": sorted(self.processed_document_ids),
             "embedded_chunk_ids": sorted(self.embedded_chunk_ids),
         }
@@ -26,7 +29,9 @@ class Checkpoint:
     @classmethod
     def from_dict(cls, d: dict) -> Checkpoint:
         return cls(
-            job_id=d["job_id"], connector_id=d["connector_id"], kb_version_id=d.get("kb_version_id"),
+            job_id=d["job_id"],
+            connector_id=d["connector_id"],
+            kb_version_id=d.get("kb_version_id"),
             stage=d.get("stage", "manifest"),
             processed_document_ids=set(d.get("processed_document_ids", [])),
             embedded_chunk_ids=set(d.get("embedded_chunk_ids", [])),

@@ -137,14 +137,20 @@ class GrokLLMAdapter(_BaseLLMAdapter):
         ai = get_settings().ai
         key = ai.grok_api_key
         if not key:
-            raise RuntimeError("Grok/xAI API key not configured — set XAI_API_KEY (or S4F_AI_GROK_API_KEY).")
+            raise RuntimeError(
+                "Grok/xAI API key not configured — set XAI_API_KEY (or S4F_AI_GROK_API_KEY)."
+            )
         base = ai.grok_base_url.rstrip("/")
 
         messages: list[dict[str, str]] = []
         if params.system:
             messages.append({"role": "system", "content": params.system})
         messages.append({"role": "user", "content": prompt})
-        body: dict = {"model": params.model, "messages": messages, "temperature": params.temperature}
+        body: dict = {
+            "model": params.model,
+            "messages": messages,
+            "temperature": params.temperature,
+        }
         if params.max_output_tokens:
             body["max_tokens"] = params.max_output_tokens
         headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
@@ -172,12 +178,12 @@ class GrokLLMAdapter(_BaseLLMAdapter):
                 # Retryable: rate limit / transient upstream. Others → structured, non-retryable.
                 if resp.status_code in (429, 500, 502, 503, 504):
                     last = f"HTTP {resp.status_code}: {resp.text[:180]}"
-                    await asyncio.sleep(min(0.5 * 2 ** attempt, 8.0))
+                    await asyncio.sleep(min(0.5 * 2**attempt, 8.0))
                     continue
                 raise RuntimeError(f"Grok API error HTTP {resp.status_code}: {resp.text[:200]}")
             except (httpx.HTTPError, httpx.TimeoutException) as exc:
                 last = f"{type(exc).__name__}: {exc}"
-                await asyncio.sleep(min(0.5 * 2 ** attempt, 8.0))
+                await asyncio.sleep(min(0.5 * 2**attempt, 8.0))
         raise RuntimeError(f"Grok API unavailable after {attempts} attempts ({last})")
 
     async def health(self) -> ProviderHealth:
@@ -185,7 +191,9 @@ class GrokLLMAdapter(_BaseLLMAdapter):
             from app.config import get_settings
 
             if not get_settings().ai.grok_api_key:
-                return ProviderHealth(provider=self.provider_type, healthy=False, detail="no API key")
+                return ProviderHealth(
+                    provider=self.provider_type, healthy=False, detail="no API key"
+                )
             return ProviderHealth(provider=self.provider_type, healthy=True)
         except Exception as exc:
             return ProviderHealth(provider=self.provider_type, healthy=False, detail=str(exc))
@@ -262,8 +270,10 @@ class GeminiEmbeddingAdapter:
             out: list[list[float]] = []
             for t in texts:  # per-item keeps task_type + dim explicit and robust
                 r = genai.embed_content(
-                    model=mp, content=t,
-                    task_type="retrieval_document", output_dimensionality=dim,
+                    model=mp,
+                    content=t,
+                    task_type="retrieval_document",
+                    output_dimensionality=dim,
                 )
                 out.append(_l2_normalize(list(r["embedding"])))
             return out

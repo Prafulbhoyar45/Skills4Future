@@ -54,7 +54,9 @@ class Crawler:
             url, depth = state.queued.pop(0)
             if url in state.visited or depth > self._config.max_depth:
                 continue
-            if discovery.is_ignored(url, self._config) or not discovery.same_domain(url, self._config.allowed_domains):
+            if discovery.is_ignored(url, self._config) or not discovery.same_domain(
+                url, self._config.allowed_domains
+            ):
                 state.visited.add(url)
                 if on_event:
                     on_event("skip", url)
@@ -92,8 +94,14 @@ class Crawler:
             if on_event:
                 on_event("fetched", url)
             yield RawPage(
-                url=url, canonical_url=url, html=body, page_type=page_type,
-                depth=depth, fetched_at=self._now(), last_modified=last_modified, status=status,
+                url=url,
+                canonical_url=url,
+                html=body,
+                page_type=page_type,
+                depth=depth,
+                fetched_at=self._now(),
+                last_modified=last_modified,
+                status=status,
             )
 
     def _fetch_with_retry(self, url: str):  # type: ignore[no-untyped-def]
@@ -103,5 +111,5 @@ class Crawler:
             except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError):
                 if attempt >= self._config.max_retries:
                     return None
-                time.sleep(min(2 ** attempt * 0.2, 5.0))
+                time.sleep(min(2**attempt * 0.2, 5.0))
         return None

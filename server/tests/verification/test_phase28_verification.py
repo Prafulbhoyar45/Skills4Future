@@ -19,9 +19,10 @@ REPO = Path(__file__).resolve().parents[3]
 @pytest.mark.unit
 def test_architecture_fitness_passes() -> None:
     """arch_check must pass (no cycles, thin API, layering, import resolution, invariants)."""
-    result = subprocess.run(
+    result = subprocess.run(  # noqa: S603 - fixed argv, no user input
         [sys.executable, str(REPO / "scripts" / "arch_check.py")],
-        capture_output=True, text=True,
+        capture_output=True,
+        text=True,
     )
     assert result.returncode == 0, result.stdout + result.stderr
 
@@ -44,7 +45,8 @@ def test_injection_cases_in_golden_dataset() -> None:
     cases = [
         json.loads(line)
         for line in (REPO / "evaluation" / "datasets" / "golden" / "v1" / "cases.jsonl")
-        .read_text(encoding="utf-8").splitlines()
+        .read_text(encoding="utf-8")
+        .splitlines()
         if line.strip()
     ]
     injection = [c for c in cases if c["category"] == "injection"]
@@ -59,8 +61,15 @@ def test_nine_log_channels_intact() -> None:
     from app.logging import LogChannel
 
     assert {c.value for c in LogChannel} == {
-        "application", "ai", "audit", "security", "performance",
-        "prompt", "retrieval", "evaluation", "cost",
+        "application",
+        "ai",
+        "audit",
+        "security",
+        "performance",
+        "prompt",
+        "retrieval",
+        "evaluation",
+        "cost",
     }
 
 

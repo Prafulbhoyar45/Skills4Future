@@ -141,7 +141,10 @@ class AuthCredential(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     __tablename__ = "auth_credentials"
 
     user_id: Mapped[uuid.UUID] = mapped_column(
-        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), unique=True, nullable=False
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        unique=True,
+        nullable=False,
     )
     # Password hash (nullable when auth is fully delegated to an external IdP).
     password_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)

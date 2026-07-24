@@ -10,7 +10,9 @@ from app.api.dto.common import VersionResponse
 router = APIRouter(tags=["meta"])
 
 
-@router.get("/version", response_model=VersionResponse, operation_id="getVersion", summary="Service version")
+@router.get(
+    "/version", response_model=VersionResponse, operation_id="getVersion", summary="Service version"
+)
 async def version(settings: SettingsDep) -> VersionResponse:
     return VersionResponse(
         name=settings.app_name,

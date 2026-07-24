@@ -4,6 +4,7 @@ Pairwise semantic comparison of every document indexed in the ACTIVE knowledge b
 platform's existing ``jaccard`` shingle similarity (no new algorithm). Classifies each duplicate
 pair by origin (website vs pdf, pdf vs pdf) and by domain, and emits the clean publication set.
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -23,9 +24,14 @@ from app.ingestion.loader.near_duplicates import DEFAULT_NEAR_DUPLICATE_THRESHOL
 
 # Documents produced by the PDF connector (titles come from each PDF's manifest).
 PDF_TITLES = {
-    "Skills4Future Capstone Project Stories", "Faculty Development Program (Part 2)",
-    "Skills4Future Homepage Overview", "Skills4Future Impact Stories", "Internship 1",
-    "Internship 2", "Internship 3", "Skills4Future Program Partners",
+    "Skills4Future Capstone Project Stories",
+    "Faculty Development Program (Part 2)",
+    "Skills4Future Homepage Overview",
+    "Skills4Future Impact Stories",
+    "Internship 1",
+    "Internship 2",
+    "Internship 3",
+    "Skills4Future Program Partners",
     "Student Development Program",
 }
 # Quarantined at source (RC2 H-4): must never appear in a published set.
@@ -39,16 +45,21 @@ def origin(title: str) -> str:
 async def main() -> None:
     sm = get_sessionmaker()
     async with sm() as session:
-        kb = (await session.execute(
-            select(KnowledgeBaseVersion.id, KnowledgeBaseVersion.version_number)
-            .where(KnowledgeBaseVersion.is_active.is_(True))
-        )).one()
+        kb = (
+            await session.execute(
+                select(KnowledgeBaseVersion.id, KnowledgeBaseVersion.version_number).where(
+                    KnowledgeBaseVersion.is_active.is_(True)
+                )
+            )
+        ).one()
         kb_id, kb_no = kb
-        rows = (await session.execute(
-            select(Chunk.document_id, Chunk.content, Document.title)
-            .join(Document, Document.id == Chunk.document_id)
-            .where(Chunk.kb_version_id == kb_id)
-        )).all()
+        rows = (
+            await session.execute(
+                select(Chunk.document_id, Chunk.content, Document.title)
+                .join(Document, Document.id == Chunk.document_id)
+                .where(Chunk.kb_version_id == kb_id)
+            )
+        ).all()
 
     texts: dict[str, list[str]] = {}
     titles: dict[str, str] = {}
@@ -64,7 +75,7 @@ async def main() -> None:
     ids = sorted(docs, key=lambda k: titles[k])
     pairs = []
     for i, a in enumerate(ids):
-        for b in ids[i + 1:]:
+        for b in ids[i + 1 :]:
             score = jaccard(docs[a], docs[b])
             if score >= DEFAULT_NEAR_DUPLICATE_THRESHOLD:
                 pairs.append((a, b, score))
@@ -97,16 +108,27 @@ async def main() -> None:
         print(f"  KEEP     [{origin(titles[k]):7}] {titles[k][:60]}")
 
     out = {
-        "kb_version_number": kb_no, "analysed": len(docs),
+        "kb_version_number": kb_no,
+        "analysed": len(docs),
         "duplicate_pairs": [
-            {"a": titles[a], "b": titles[b], "similarity": round(s, 4),
-             "kind": "-".join(sorted((origin(titles[a]), origin(titles[b]))))}
+            {
+                "a": titles[a],
+                "b": titles[b],
+                "similarity": round(s, 4),
+                "kind": "-".join(sorted((origin(titles[a]), origin(titles[b])))),
+            }
             for a, b, s in sorted(pairs, key=lambda p: -p[2])
         ],
         "keep": [{"id": k, "title": titles[k], "origin": origin(titles[k])} for k in keep],
         "exclude": [
-            {"id": k, "title": titles[k], "origin": origin(titles[k]),
-             "reason": "quarantined" if titles[k] in QUARANTINED_TITLES else "semantic duplicate"}
+            {
+                "id": k,
+                "title": titles[k],
+                "origin": origin(titles[k]),
+                "reason": "quarantined"
+                if titles[k] in QUARANTINED_TITLES
+                else "semantic duplicate",
+            }
             for k in sorted(drop, key=lambda x: titles[x])
         ],
     }

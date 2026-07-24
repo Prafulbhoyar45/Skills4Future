@@ -19,21 +19,70 @@ from html.parser import HTMLParser
 from app.ingestion.models import BlockType, ContentBlock
 
 # Tags whose entire subtree is boilerplate.
-_SKIP_TAGS = {"script", "style", "nav", "header", "footer", "aside", "form", "noscript",
-              "svg", "iframe", "button", "select", "input"}
+_SKIP_TAGS = {
+    "script",
+    "style",
+    "nav",
+    "header",
+    "footer",
+    "aside",
+    "form",
+    "noscript",
+    "svg",
+    "iframe",
+    "button",
+    "select",
+    "input",
+}
 # HTML void elements have no end tag; they must NOT nest the skip-depth counter, or a
 # boilerplate subtree containing images/inputs/brs leaks skip state onto the rest of the page.
-_VOID_TAGS = {"img", "br", "hr", "input", "meta", "link", "source", "area", "base",
-              "col", "embed", "param", "track", "wbr"}
+_VOID_TAGS = {
+    "img",
+    "br",
+    "hr",
+    "input",
+    "meta",
+    "link",
+    "source",
+    "area",
+    "base",
+    "col",
+    "embed",
+    "param",
+    "track",
+    "wbr",
+}
 # Boilerplate signal in role/class/id. Matched against WHOLE class/id tokens (split on
 # whitespace / - / _ and camelCase), NOT raw substrings — so real-world utility classes
 # like "animate__animated", "fadeInUp", "heading", "shadow", "gradient" are not misread as
 # ad/header boilerplate (the Phase 3.1 substring regex skipped their entire subtrees).
-_BOILERPLATE_TOKENS = frozenset({
-    "nav", "menu", "footer", "header", "sidebar", "cookie", "consent", "banner",
-    "advert", "ad", "ads", "promo", "breadcrumb", "pagination", "social", "share",
-    "subscribe", "newsletter", "search", "widget", "modal", "popup", "skip",
-})
+_BOILERPLATE_TOKENS = frozenset(
+    {
+        "nav",
+        "menu",
+        "footer",
+        "header",
+        "sidebar",
+        "cookie",
+        "consent",
+        "banner",
+        "advert",
+        "ad",
+        "ads",
+        "promo",
+        "breadcrumb",
+        "pagination",
+        "social",
+        "share",
+        "subscribe",
+        "newsletter",
+        "search",
+        "widget",
+        "modal",
+        "popup",
+        "skip",
+    }
+)
 _TOKEN_SPLIT = re.compile(r"[\s_\-]+")
 _CAMEL = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|\d+")
 
@@ -48,6 +97,8 @@ def _attr_tokens(value: str) -> set[str]:
         for sub in _CAMEL.findall(part):
             out.add(sub.lower())
     return out
+
+
 _HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 
 
@@ -63,7 +114,7 @@ class _ContentParser(HTMLParser):
         self._skip_depth = 0
         self._in_title = False
         self._buf: list[str] = []
-        self._mode: str | None = None      # heading/paragraph/quote/code
+        self._mode: str | None = None  # heading/paragraph/quote/code
         self._level = 0
         self._list_items: list[str] | None = None
         self._table: list[list[str]] | None = None
@@ -90,10 +141,14 @@ class _ContentParser(HTMLParser):
         text = _collapse(" ".join(self._buf)).strip()
         self._buf = []
         if self._mode in ("paragraph", "quote", "heading") and text:
-            btype = {"paragraph": BlockType.PARAGRAPH, "quote": BlockType.QUOTE,
-                     "heading": BlockType.HEADING}[self._mode]
-            self.blocks.append(ContentBlock(type=btype, text=text, level=self._level,
-                                            href=self._current_href))
+            btype = {
+                "paragraph": BlockType.PARAGRAPH,
+                "quote": BlockType.QUOTE,
+                "heading": BlockType.HEADING,
+            }[self._mode]
+            self.blocks.append(
+                ContentBlock(type=btype, text=text, level=self._level, href=self._current_href)
+            )
         elif self._mode == "code" and text:
             self.blocks.append(ContentBlock(type=BlockType.CODE, text=text))
         self._mode = None
@@ -103,11 +158,11 @@ class _ContentParser(HTMLParser):
     # --- HTMLParser callbacks ---
     def handle_starttag(self, tag, attrs):  # type: ignore[no-untyped-def]
         if self._skip_depth:
-            if tag not in _VOID_TAGS:      # void tags have no matching endtag → don't nest
+            if tag not in _VOID_TAGS:  # void tags have no matching endtag → don't nest
                 self._skip_depth += 1
             return
         if tag in _SKIP_TAGS or self._is_boilerplate(attrs):
-            if tag not in _VOID_TAGS:      # a void boilerplate element has no subtree to skip
+            if tag not in _VOID_TAGS:  # a void boilerplate element has no subtree to skip
                 self._skip_depth = 1
             return
         if tag == "title":
@@ -121,19 +176,26 @@ class _ContentParser(HTMLParser):
             if prop in ("article:modified_time", "last-modified", "og:updated_time"):
                 self.last_modified = self._attr(attrs, "content")
         elif tag in _HEADINGS:
-            self._flush(); self._mode = "heading"; self._level = int(tag[1])
+            self._flush()
+            self._mode = "heading"
+            self._level = int(tag[1])
         elif tag == "p":
-            self._flush(); self._mode = "paragraph"
+            self._flush()
+            self._mode = "paragraph"
         elif tag == "blockquote":
-            self._flush(); self._mode = "quote"
+            self._flush()
+            self._mode = "quote"
         elif tag in ("pre", "code") and self._mode != "code":
-            self._flush(); self._mode = "code"
+            self._flush()
+            self._mode = "code"
         elif tag in ("ul", "ol"):
-            self._flush(); self._list_items = []
+            self._flush()
+            self._list_items = []
         elif tag == "li" and self._list_items is not None:
             self._buf = []
         elif tag == "table":
-            self._flush(); self._table = []
+            self._flush()
+            self._table = []
         elif tag == "tr" and self._table is not None:
             self._row = []
         elif tag in ("td", "th") and self._row is not None:
@@ -144,7 +206,9 @@ class _ContentParser(HTMLParser):
             alt = self._attr(attrs, "alt")
             src = self._attr(attrs, "src")
             if alt:
-                self.blocks.append(ContentBlock(type=BlockType.PARAGRAPH, text=f"![{alt}]({src or ''})"))
+                self.blocks.append(
+                    ContentBlock(type=BlockType.PARAGRAPH, text=f"![{alt}]({src or ''})")
+                )
 
     def handle_endtag(self, tag):  # type: ignore[no-untyped-def]
         if self._skip_depth:
@@ -152,7 +216,11 @@ class _ContentParser(HTMLParser):
             return
         if tag == "title":
             self._in_title = False
-        elif tag in _HEADINGS or tag in ("p", "blockquote") or (tag in ("pre", "code") and self._mode == "code"):
+        elif (
+            tag in _HEADINGS
+            or tag in ("p", "blockquote")
+            or (tag in ("pre", "code") and self._mode == "code")
+        ):
             self._flush()
         elif tag == "li" and self._list_items is not None:
             item = _collapse(" ".join(self._buf)).strip()

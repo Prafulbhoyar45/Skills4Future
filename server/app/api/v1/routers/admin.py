@@ -28,7 +28,12 @@ router = APIRouter(prefix="/admin", tags=["admin"])
 _ADMIN = require_roles(RoleType.ADMINISTRATOR)
 
 
-@router.get("/config", response_model=ConfigMetadataSchema, operation_id="getConfigMetadata", summary="Configuration metadata")
+@router.get(
+    "/config",
+    response_model=ConfigMetadataSchema,
+    operation_id="getConfigMetadata",
+    summary="Configuration metadata",
+)
 async def config_metadata(principal: Annotated[Principal, Depends(_ADMIN)]) -> ConfigMetadataSchema:
     s = get_settings()
     return ConfigMetadataSchema(
@@ -40,8 +45,15 @@ async def config_metadata(principal: Annotated[Principal, Depends(_ADMIN)]) -> C
     )
 
 
-@router.get("/providers", response_model=ProviderStatusListSchema, operation_id="getProviderStatus", summary="LLM provider status")
-async def provider_status(principal: Annotated[Principal, Depends(_ADMIN)]) -> ProviderStatusListSchema:
+@router.get(
+    "/providers",
+    response_model=ProviderStatusListSchema,
+    operation_id="getProviderStatus",
+    summary="LLM provider status",
+)
+async def provider_status(
+    principal: Annotated[Principal, Depends(_ADMIN)],
+) -> ProviderStatusListSchema:
     ai = get_settings().ai
     return ProviderStatusListSchema(
         active_provider=ai.llm_provider,
@@ -53,25 +65,51 @@ async def provider_status(principal: Annotated[Principal, Depends(_ADMIN)]) -> P
     )
 
 
-@router.get("/evaluation", response_model=EvaluationStatusSchema, operation_id="getEvaluationStatus", summary="AI evaluation status")
-async def evaluation_status(principal: Annotated[Principal, Depends(_ADMIN)]) -> EvaluationStatusSchema:
+@router.get(
+    "/evaluation",
+    response_model=EvaluationStatusSchema,
+    operation_id="getEvaluationStatus",
+    summary="AI evaluation status",
+)
+async def evaluation_status(
+    principal: Annotated[Principal, Depends(_ADMIN)],
+) -> EvaluationStatusSchema:
     # Runtime evaluation hooks exist; benchmark execution lives in the eval harness (AIEO §6).
     return EvaluationStatusSchema(
-        golden_cases=0, regression_cases=0,
+        golden_cases=0,
+        regression_cases=0,
         note="Evaluation runs in the offline harness (release gate); thresholds TBC (OI-3).",
     )
 
 
-@router.get("/metrics", response_model=MetricsSummarySchema, operation_id="getMetricsSummary", summary="Metrics summary")
+@router.get(
+    "/metrics",
+    response_model=MetricsSummarySchema,
+    operation_id="getMetricsSummary",
+    summary="Metrics summary",
+)
 async def metrics_summary(principal: Annotated[Principal, Depends(_ADMIN)]) -> MetricsSummarySchema:
     snap = get_metrics().snapshot()
     return MetricsSummarySchema(counters=snap["counters"], histograms=snap["histograms"])  # type: ignore[arg-type]
 
 
-@router.get("/feature-flags", response_model=list[FeatureFlagSchema], operation_id="listFeatureFlags", summary="Feature flags")
-async def feature_flags(principal: Annotated[Principal, Depends(_ADMIN)]) -> list[FeatureFlagSchema]:
+@router.get(
+    "/feature-flags",
+    response_model=list[FeatureFlagSchema],
+    operation_id="listFeatureFlags",
+    summary="Feature flags",
+)
+async def feature_flags(
+    principal: Annotated[Principal, Depends(_ADMIN)],
+) -> list[FeatureFlagSchema]:
     flags = get_settings().feature_flags
     return [
         FeatureFlagSchema(flag=name, enabled=bool(getattr(flags, name)))
-        for name in ("voice_channel", "whatsapp_channel", "email_channel", "live_agent_takeover", "notifications")
+        for name in (
+            "voice_channel",
+            "whatsapp_channel",
+            "email_channel",
+            "live_agent_takeover",
+            "notifications",
+        )
     ]

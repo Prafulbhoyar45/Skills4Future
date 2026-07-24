@@ -30,7 +30,9 @@ class ProviderUsage(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     message_id: Mapped[uuid.UUID | None] = mapped_column(
         PGUUID(as_uuid=True), ForeignKey("messages.id", ondelete="SET NULL"), nullable=True
     )
-    provider: Mapped[ProviderType] = mapped_column(pg_enum(ProviderType, "provider_type"), nullable=False)
+    provider: Mapped[ProviderType] = mapped_column(
+        pg_enum(ProviderType, "provider_type"), nullable=False
+    )
     capability: Mapped[ProviderCapability] = mapped_column(
         pg_enum(ProviderCapability, "provider_capability"), nullable=False
     )

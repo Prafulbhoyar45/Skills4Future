@@ -22,9 +22,7 @@ class Notification(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     """A user-facing notification (EDD E28)."""
 
     __tablename__ = "notifications"
-    __table_args__ = (
-        Index("ix_notifications_user_id_status", "user_id", "status"),
-    )
+    __table_args__ = (Index("ix_notifications_user_id_status", "user_id", "status"),)
 
     user_id: Mapped[uuid.UUID] = mapped_column(
         PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False

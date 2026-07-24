@@ -42,31 +42,36 @@ def build_graph(deps: GraphDependencies):  # type: ignore[no-untyped-def]
     # Edges.
     g.add_edge(START, "input")
     g.add_conditional_edges(
-        "input", n.route_after_input,
+        "input",
+        n.route_after_input,
         {"language_detection": "language_detection", "abstain": "abstain"},
     )
     g.add_edge("language_detection", "query_processing")
     # RC3 runtime security enforcement: pre-retrieval injection screening can divert to abstain,
     # so a blocked request never reaches the vector store.
     g.add_conditional_edges(
-        "query_processing", n.route_after_query_processing,
+        "query_processing",
+        n.route_after_query_processing,
         {"retrieval": "retrieval", "abstain": "abstain"},
     )
     g.add_edge("retrieval", "reranking")
     g.add_edge("reranking", "grounding_validation")
     g.add_conditional_edges(
-        "grounding_validation", n.route_after_grounding,
+        "grounding_validation",
+        n.route_after_grounding,
         {"prompt_building": "prompt_building", "abstain": "abstain"},
     )
     g.add_edge("prompt_building", "llm_generation")
     g.add_edge("llm_generation", "response_validation")
     g.add_conditional_edges(
-        "response_validation", n.route_after_validation,
+        "response_validation",
+        n.route_after_validation,
         {"citation_generation": "citation_generation", "abstain": "abstain"},
     )
     g.add_edge("citation_generation", "confidence_calculation")
     g.add_conditional_edges(
-        "confidence_calculation", n.route_after_confidence,
+        "confidence_calculation",
+        n.route_after_confidence,
         {"output_answer": "output_answer", "abstain": "abstain"},
     )
     g.add_edge("output_answer", "memory_update")

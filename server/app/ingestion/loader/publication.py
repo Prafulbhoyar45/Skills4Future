@@ -49,7 +49,7 @@ class PublicationLoader:
         archived = 0
         for v in versions:
             was_active = v.is_active
-            v.is_active = v.id == kb_version_id       # activate target, archive all others
+            v.is_active = v.id == kb_version_id  # activate target, archive all others
             if was_active and v.id != kb_version_id:
                 archived += 1
 

@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 
 @dataclass(frozen=True)
 class Turn:
-    role: str          # "user" | "assistant"
+    role: str  # "user" | "assistant"
     content: str
 
 

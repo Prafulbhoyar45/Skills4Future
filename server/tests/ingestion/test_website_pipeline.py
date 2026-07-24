@@ -27,7 +27,10 @@ def _config(tmp_path) -> IngestionConfig:  # type: ignore[no-untyped-def]
 # ---- discovery unit tests (no fetch) ----
 @pytest.mark.unit
 def test_canonicalize_strips_fragment_and_tracking() -> None:
-    assert discovery.canonicalize("https://skills4future.in/foundation/#x?utm_source=g") == "https://skills4future.in/foundation"
+    assert (
+        discovery.canonicalize("https://skills4future.in/foundation/#x?utm_source=g")
+        == "https://skills4future.in/foundation"
+    )
     assert discovery.canonicalize("https://Skills4Future.in/") == "https://skills4future.in/"
 
 
@@ -45,7 +48,10 @@ def test_page_type_classification() -> None:
     c = DEFAULT_CONFIG.crawl
     assert discovery.classify("https://skills4future.in/", None, c) is PageType.HOMEPAGE
     assert discovery.classify("https://skills4future.in/faq", None, c) is PageType.FAQ
-    assert discovery.classify("https://skills4future.in/foundation", None, c) is PageType.FOUNDATION_COURSE
+    assert (
+        discovery.classify("https://skills4future.in/foundation", None, c)
+        is PageType.FOUNDATION_COURSE
+    )
     assert discovery.classify("https://skills4future.in/login", None, c) is PageType.IGNORED
 
 
@@ -75,7 +81,13 @@ def test_pipeline_produces_documents_and_manifests(tmp_path, fake_fetch) -> None
 
     # Manifests written.
     names = {Path(p).name for p in report.manifests_written}
-    assert names == {"crawl_manifest.json", "document_manifest.json", "statistics.json", "errors.json", "warnings.json"}
+    assert names == {
+        "crawl_manifest.json",
+        "document_manifest.json",
+        "statistics.json",
+        "errors.json",
+        "warnings.json",
+    }
 
     # Stored bundle is re-indexable.
     doc_dir = Path(config.storage.output_dir)
@@ -108,7 +120,9 @@ def test_dry_run_writes_nothing(tmp_path, fake_fetch) -> None:  # type: ignore[n
     config = _config(tmp_path)
     report = IngestionPipeline(WebsiteConnector(config, fetch=fake_fetch), config).run(dry_run=True)
     assert len(report.documents) >= 4
-    assert not Path(config.storage.output_dir).exists() or not list(Path(config.storage.output_dir).rglob("content.md"))
+    assert not Path(config.storage.output_dir).exists() or not list(
+        Path(config.storage.output_dir).rglob("content.md")
+    )
     assert report.job.metrics.saved == 0
 
 

@@ -4,6 +4,7 @@ THIN: find user by email → verify password (existing hasher) → mint the exis
 (``sign_access_token``) → return. No new auth abstraction, JWT, or RBAC. Reuses the existing
 User table, password hashing, and JWT service. Never returns or logs the password hash.
 """
+
 from __future__ import annotations
 
 from fastapi import APIRouter

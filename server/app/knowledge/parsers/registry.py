@@ -48,8 +48,8 @@ def build_default_registry() -> ParserRegistry:
     )
 
     registry = ParserRegistry()
-    registry.register(PlainTextParser())   # TEXT (incl. markdown-as-text)
-    registry.register(HtmlParser())        # HTML (stdlib tag stripping)
-    registry.register(PdfParser())         # PDF  (placeholder)
-    registry.register(DocxParser())        # DOCX (placeholder)
+    registry.register(PlainTextParser())  # TEXT (incl. markdown-as-text)
+    registry.register(HtmlParser())  # HTML (stdlib tag stripping)
+    registry.register(PdfParser())  # PDF  (placeholder)
+    registry.register(DocxParser())  # DOCX (placeholder)
     return registry

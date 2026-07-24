@@ -13,9 +13,41 @@ from app.ingestion.models import Category, DocumentMetadata, PageType
 
 _WORDS_PER_MINUTE = 200
 _STOPWORDS = {
-    "the", "and", "for", "with", "you", "your", "our", "are", "this", "that", "from",
-    "will", "can", "all", "not", "have", "has", "was", "who", "what", "how", "why",
-    "a", "an", "of", "to", "in", "on", "is", "it", "as", "at", "by", "or", "be",
+    "the",
+    "and",
+    "for",
+    "with",
+    "you",
+    "your",
+    "our",
+    "are",
+    "this",
+    "that",
+    "from",
+    "will",
+    "can",
+    "all",
+    "not",
+    "have",
+    "has",
+    "was",
+    "who",
+    "what",
+    "how",
+    "why",
+    "a",
+    "an",
+    "of",
+    "to",
+    "in",
+    "on",
+    "is",
+    "it",
+    "as",
+    "at",
+    "by",
+    "or",
+    "be",
 }
 
 _CATEGORY_BY_PAGE = {
@@ -38,7 +70,9 @@ def _keywords(text: str, k: int = 12) -> list[str]:
     return [w for w, _ in freq.most_common(k)]
 
 
-def infer(*, markdown: str, title: str, page_type: PageType, language: str | None) -> DocumentMetadata:
+def infer(
+    *, markdown: str, title: str, page_type: PageType, language: str | None
+) -> DocumentMetadata:
     words = len(re.findall(r"\S+", markdown))
     category = _CATEGORY_BY_PAGE.get(page_type, Category.GENERAL)
     program = (
@@ -46,7 +80,11 @@ def infer(*, markdown: str, title: str, page_type: PageType, language: str | Non
         if category in (Category.PROGRAM, Category.FOUNDATION, Category.ADVANCED, Category.COURSE)
         else None
     )
-    course = title if page_type in (PageType.FOUNDATION_COURSE, PageType.ADVANCED_COURSE, PageType.COURSE) else None
+    course = (
+        title
+        if page_type in (PageType.FOUNDATION_COURSE, PageType.ADVANCED_COURSE, PageType.COURSE)
+        else None
+    )
     return DocumentMetadata(
         category=category,
         language=(language or "en"),

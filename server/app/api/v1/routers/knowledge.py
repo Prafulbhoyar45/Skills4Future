@@ -48,7 +48,12 @@ router = APIRouter(tags=["knowledge"])
 _KB_MANAGE = require_permissions("kb.manage")
 
 
-@router.post("/documents/init", response_model=UploadInitResponse, operation_id="initDocumentUpload", summary="Initialize a document upload")
+@router.post(
+    "/documents/init",
+    response_model=UploadInitResponse,
+    operation_id="initDocumentUpload",
+    summary="Initialize a document upload",
+)
 async def init_upload(
     principal: Annotated[Principal, Depends(_KB_MANAGE)],
 ) -> UploadInitResponse:
@@ -61,7 +66,12 @@ async def init_upload(
     )
 
 
-@router.post("/documents", response_model=RegistrationResultSchema, operation_id="registerDocument", summary="Register a document")
+@router.post(
+    "/documents",
+    response_model=RegistrationResultSchema,
+    operation_id="registerDocument",
+    summary="Register a document",
+)
 async def register_document(
     body: RegisterDocumentRequest,
     session: SessionDep,
@@ -79,19 +89,28 @@ async def register_document(
         language=LanguageMetadata(language=body.language),
     )
     context = UploadContext(
-        filename=body.title, content_type=body.content_type, data=body.decoded(),
+        filename=body.title,
+        content_type=body.content_type,
+        data=body.decoded(),
         owner_id=str(principal.user_id) if principal.user_id else None,
     )
     result = await DocumentRegistrationService(session).register(
         context, metadata, actor_id=principal.user_id
     )
     return RegistrationResultSchema(
-        status=result.status, document_id=result.document_id,
-        document_version_id=result.document_version_id, errors=result.errors,
+        status=result.status,
+        document_id=result.document_id,
+        document_version_id=result.document_version_id,
+        errors=result.errors,
     )
 
 
-@router.get("/documents/{document_id}", response_model=DocumentSchema, operation_id="getDocument", summary="Document status/metadata")
+@router.get(
+    "/documents/{document_id}",
+    response_model=DocumentSchema,
+    operation_id="getDocument",
+    summary="Document status/metadata",
+)
 async def get_document(
     document_id: uuid.UUID,
     session: SessionDep,
@@ -101,12 +120,20 @@ async def get_document(
     if doc is None:
         raise BusinessError("Document not found.", code="business.not_found")
     return DocumentSchema(
-        id=doc.id, title=doc.title, source_format=doc.source_format.value,
-        storage_ref=doc.storage_ref, created_at=doc.created_at,
+        id=doc.id,
+        title=doc.title,
+        source_format=doc.source_format.value,
+        storage_ref=doc.storage_ref,
+        created_at=doc.created_at,
     )
 
 
-@router.get("/documents/{document_id}/versions", response_model=list[DocumentVersionSchema], operation_id="listDocumentVersions", summary="Document history")
+@router.get(
+    "/documents/{document_id}/versions",
+    response_model=list[DocumentVersionSchema],
+    operation_id="listDocumentVersions",
+    summary="Document history",
+)
 async def list_versions(
     document_id: uuid.UUID,
     session: SessionDep,
@@ -114,12 +141,19 @@ async def list_versions(
 ) -> list[DocumentVersionSchema]:
     versions = await DocumentVersionRepository(session).list_by_document(document_id)
     return [
-        DocumentVersionSchema(id=v.id, kb_version_id=v.kb_version_id, state=v.state.value, approved_at=v.approved_at)
+        DocumentVersionSchema(
+            id=v.id, kb_version_id=v.kb_version_id, state=v.state.value, approved_at=v.approved_at
+        )
         for v in versions
     ]
 
 
-@router.post("/document-versions/{version_id}/transition", response_model=DocumentVersionSchema, operation_id="transitionDocumentVersion", summary="Approval workflow transition")
+@router.post(
+    "/document-versions/{version_id}/transition",
+    response_model=DocumentVersionSchema,
+    operation_id="transitionDocumentVersion",
+    summary="Approval workflow transition",
+)
 async def transition_version(
     version_id: uuid.UUID,
     body: ApprovalActionRequest,
@@ -146,25 +180,48 @@ async def transition_version(
             await action(version, actor_id=principal.user_id)  # type: ignore[misc]
     except WorkflowTransitionError as exc:
         raise BusinessError(str(exc), code="business.invalid_transition") from exc
-    return DocumentVersionSchema(id=version.id, kb_version_id=version.kb_version_id, state=version.state.value, approved_at=version.approved_at)
+    return DocumentVersionSchema(
+        id=version.id,
+        kb_version_id=version.kb_version_id,
+        state=version.state.value,
+        approved_at=version.approved_at,
+    )
 
 
-@router.get("/kb-versions", response_model=list[KBVersionSchema], operation_id="listKbVersions", summary="List KB versions")
+@router.get(
+    "/kb-versions",
+    response_model=list[KBVersionSchema],
+    operation_id="listKbVersions",
+    summary="List KB versions",
+)
 async def list_kb_versions(
     session: SessionDep,
     principal: Annotated[Principal, Depends(_KB_MANAGE)],
 ) -> list[KBVersionSchema]:
     versions = await KnowledgeRepository(session).list_versions()
     return [
-        KBVersionSchema(id=v.id, version_number=v.version_number, is_active=v.is_active, created_at=v.created_at)
+        KBVersionSchema(
+            id=v.id, version_number=v.version_number, is_active=v.is_active, created_at=v.created_at
+        )
         for v in versions
     ]
 
 
-@router.post("/kb-versions", response_model=KBVersionSchema, status_code=201, operation_id="createKbVersion", summary="Create a KB version")
+@router.post(
+    "/kb-versions",
+    response_model=KBVersionSchema,
+    status_code=201,
+    operation_id="createKbVersion",
+    summary="Create a KB version",
+)
 async def create_kb_version(
     session: SessionDep,
     principal: Annotated[Principal, Depends(_KB_MANAGE)],
 ) -> KBVersionSchema:
     version = await VersionManager(session).create_kb_version(notes="created via API")
-    return KBVersionSchema(id=version.id, version_number=version.version_number, is_active=version.is_active, created_at=version.created_at)
+    return KBVersionSchema(
+        id=version.id,
+        version_number=version.version_number,
+        is_active=version.is_active,
+        created_at=version.created_at,
+    )

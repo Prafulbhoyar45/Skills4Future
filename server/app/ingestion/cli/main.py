@@ -65,15 +65,24 @@ def _pipeline(config: IngestionConfig, connector=None) -> IngestionPipeline:  # 
 
 def _print_summary(report) -> None:  # type: ignore[no-untyped-def]
     m = report.job.metrics
-    print(json.dumps({
-        "job_id": report.job.job_id,
-        "documents": len(report.documents),
-        "fetched": m.pages_fetched, "skipped": m.pages_skipped,
-        "duplicates": m.duplicates, "invalid": m.invalid,
-        "errors": len(report.errors), "warnings": len(report.warnings),
-        "by_page_type": m.by_page_type, "by_category": m.by_category,
-        "manifests": [Path(p).name for p in report.manifests_written],
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "job_id": report.job.job_id,
+                "documents": len(report.documents),
+                "fetched": m.pages_fetched,
+                "skipped": m.pages_skipped,
+                "duplicates": m.duplicates,
+                "invalid": m.invalid,
+                "errors": len(report.errors),
+                "warnings": len(report.warnings),
+                "by_page_type": m.by_page_type,
+                "by_category": m.by_category,
+                "manifests": [Path(p).name for p in report.manifests_written],
+            },
+            indent=2,
+        )
+    )
 
 
 def cmd_crawl(args, *, dry_run: bool = False, resume: bool = False) -> int:  # type: ignore[no-untyped-def]
@@ -86,10 +95,17 @@ def cmd_crawl(args, *, dry_run: bool = False, resume: bool = False) -> int:  # t
         # PDF connector additionally reports skipped/defective documents (never repaired).
         issues = getattr(connector, "issues", None)
         if issues is not None:
-            print(json.dumps({
-                "skipped": [i.to_dict() for i in issues],
-                "validated_documents": [d.to_dict() for d in getattr(connector, "documents", [])],
-            }, indent=2))
+            print(
+                json.dumps(
+                    {
+                        "skipped": [i.to_dict() for i in issues],
+                        "validated_documents": [
+                            d.to_dict() for d in getattr(connector, "documents", [])
+                        ],
+                    },
+                    indent=2,
+                )
+            )
     return 0
 
 
@@ -106,12 +122,16 @@ def cmd_validate(args) -> int:  # type: ignore[no-untyped-def]
     for d in docs:
         md_path = base / d["path"] / "content.md"
         if not md_path.exists():
-            print(f"  MISSING content.md for {d['document_id']}"); problems += 1; continue
+            print(f"  MISSING content.md for {d['document_id']}")
+            problems += 1
+            continue
         text = md_path.read_text(encoding="utf-8")
         if len(text.strip()) < config.validation.min_content_chars:
-            print(f"  SHORT {d['document_id']}"); problems += 1
+            print(f"  SHORT {d['document_id']}")
+            problems += 1
         if text.count("```") % 2 != 0:
-            print(f"  MALFORMED code fences {d['document_id']}"); problems += 1
+            print(f"  MALFORMED code fences {d['document_id']}")
+            problems += 1
     print(f"Validated {len(docs)} documents · {problems} problem(s).")
     return 0 if problems == 0 else 1
 
@@ -125,17 +145,26 @@ def _load_manifest(config: IngestionConfig, name: str, connector_id: str | None 
 
 def cmd_stats(args) -> int:  # type: ignore[no-untyped-def]
     config = _config(args)
-    stats = _load_manifest(config, "statistics.json",
-                           _connector_id(config, _selected_sources(args)[0], args))
+    stats = _load_manifest(
+        config, "statistics.json", _connector_id(config, _selected_sources(args)[0], args)
+    )
     if stats is None:
-        print("No statistics.json. Run 'crawl' first.", file=sys.stderr); return 1
-    print(json.dumps(stats, indent=2)); return 0
+        print("No statistics.json. Run 'crawl' first.", file=sys.stderr)
+        return 1
+    print(json.dumps(stats, indent=2))
+    return 0
 
 
 def cmd_manifest(args) -> int:  # type: ignore[no-untyped-def]
     config = _config(args)
     connector_id = _connector_id(config, _selected_sources(args)[0], args)
-    for name in ("crawl_manifest.json", "document_manifest.json", "statistics.json", "errors.json", "warnings.json"):
+    for name in (
+        "crawl_manifest.json",
+        "document_manifest.json",
+        "statistics.json",
+        "errors.json",
+        "warnings.json",
+    ):
         obj = _load_manifest(config, name, connector_id)
         print(f"== {name} ==")
         print(json.dumps(obj, indent=2) if obj is not None else "  (missing)")
@@ -145,11 +174,14 @@ def cmd_manifest(args) -> int:  # type: ignore[no-untyped-def]
 def cmd_clean(args) -> int:  # type: ignore[no-untyped-def]
     out = Path(_config(args).storage.output_dir)
     if not out.exists():
-        print("Nothing to clean."); return 0
+        print("Nothing to clean.")
+        return 0
     if not args.yes:
-        print(f"Refusing to delete {out} without --yes.", file=sys.stderr); return 1
+        print(f"Refusing to delete {out} without --yes.", file=sys.stderr)
+        return 1
     shutil.rmtree(out)
-    print(f"Removed {out}."); return 0
+    print(f"Removed {out}.")
+    return 0
 
 
 # --- Phase 3.2 loader commands (additive; Phase 3.1 handlers above are untouched) ---
@@ -164,21 +196,35 @@ def _run_loader(args, method: str) -> int:  # type: ignore[no-untyped-def]
         connector_id = _connector_id(config, source, args)
         loader = KnowledgeLoader(config.storage.output_dir, connector_id)
         report = asyncio.run(getattr(loader, method)())
-        print(_json.dumps({
-            "source": source, "connector_id": connector_id,
-            "stage": report.stage, "kb_version_id": report.kb_version_id,
-            "metrics": report.metrics.to_dict(), "details": report.details,
-        }, indent=2))
+        print(
+            _json.dumps(
+                {
+                    "source": source,
+                    "connector_id": connector_id,
+                    "stage": report.stage,
+                    "kb_version_id": report.kb_version_id,
+                    "metrics": report.metrics.to_dict(),
+                    "details": report.details,
+                },
+                indent=2,
+            )
+        )
     return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="app.ingestion.cli", description="Skills4Future knowledge ingestion (no embeddings)")
+    p = argparse.ArgumentParser(
+        prog="app.ingestion.cli", description="Skills4Future knowledge ingestion (no embeddings)"
+    )
     sub = p.add_subparsers(dest="command", required=True)
 
     def common(sp):  # type: ignore[no-untyped-def]
-        sp.add_argument("--source", choices=[*SOURCES, "all"], default="website",
-                        help="Knowledge source to ingest (default: website)")
+        sp.add_argument(
+            "--source",
+            choices=[*SOURCES, "all"],
+            default="website",
+            help="Knowledge source to ingest (default: website)",
+        )
         sp.add_argument("--input", help=f"PDF repository root (default: {DEFAULT_PDF_ROOT})")
         sp.add_argument("--root", help="Root URL (default: skills4future.in)")
         sp.add_argument("--max-depth", type=int)

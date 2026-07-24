@@ -36,9 +36,7 @@ def build_conditions(flt: RetrievalFilter) -> list[ColumnElement[bool]]:
     conditions.append(
         or_(ChunkMetadata.effective_date.is_(None), ChunkMetadata.effective_date <= now)
     )
-    conditions.append(
-        or_(ChunkMetadata.expiry_date.is_(None), ChunkMetadata.expiry_date >= now)
-    )
+    conditions.append(or_(ChunkMetadata.expiry_date.is_(None), ChunkMetadata.expiry_date >= now))
 
     # Knowledge version restriction (EDD §6) — cite the exact version in effect.
     if flt.kb_version_id is not None:

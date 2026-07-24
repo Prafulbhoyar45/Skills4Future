@@ -12,14 +12,14 @@ from __future__ import annotations
 
 import pytest
 
-from app.ai.providers import registry as registry_module
-from app.ai.providers.base import GenerationParams
 from app.ai.providers import (
     MockLLMProvider,
     ProviderRegistry,
     ProviderRouter,
     ProviderUnavailableError,
 )
+from app.ai.providers import registry as registry_module
+from app.ai.providers.base import GenerationParams
 from app.infrastructure.persistence.enums import ProviderType
 
 
@@ -40,9 +40,9 @@ def test_docstring_does_not_claim_circuit_breaking() -> None:
     """Documentation must not advertise behaviour the code does not implement."""
     doc = registry_module.__doc__ or ""
     lowered = doc.lower()
-    assert "no circuit breaker is implemented" in lowered, (
-        "the module must state explicitly that no breaker exists"
-    )
+    assert (
+        "no circuit breaker is implemented" in lowered
+    ), "the module must state explicitly that no breaker exists"
     # the historical false claim must not reappear as an assertion of capability
     assert "manages the fallback chain + circuit-breaking" not in lowered
 

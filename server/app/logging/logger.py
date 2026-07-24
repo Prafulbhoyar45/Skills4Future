@@ -87,9 +87,7 @@ class _ContextJsonFormatter(jsonlogger.JsonFormatter):
 class _ChannelAdapter(logging.LoggerAdapter):  # type: ignore[type-arg]
     """Binds a channel to every record emitted through this logger."""
 
-    def process(
-        self, msg: str, kwargs: dict[str, Any]
-    ) -> tuple[str, dict[str, Any]]:
+    def process(self, msg: str, kwargs: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         extra = kwargs.setdefault("extra", {})
         extra.setdefault("channel", self.extra["channel"])
         return msg, kwargs
@@ -108,13 +106,9 @@ def configure_logging(level: str = "INFO", *, json_output: bool = True) -> None:
 
     handler = logging.StreamHandler(stream=sys.stdout)
     if json_output:
-        handler.setFormatter(
-            _ContextJsonFormatter("%(timestamp)s %(level)s %(name)s %(message)s")
-        )
+        handler.setFormatter(_ContextJsonFormatter("%(timestamp)s %(level)s %(name)s %(message)s"))
     else:  # pragma: no cover - dev convenience only
-        handler.setFormatter(
-            logging.Formatter("%(asctime)s %(levelname)s %(name)s :: %(message)s")
-        )
+        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s :: %(message)s"))
     root.addHandler(handler)
 
 

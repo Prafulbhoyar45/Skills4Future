@@ -29,9 +29,13 @@ class EvaluationResult(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
 
     run_id: Mapped[str] = mapped_column(String(120), nullable=False, index=True)
-    eval_type: Mapped[EvaluationType] = mapped_column(pg_enum(EvaluationType, "evaluation_type"), nullable=False)
+    eval_type: Mapped[EvaluationType] = mapped_column(
+        pg_enum(EvaluationType, "evaluation_type"), nullable=False
+    )
     status: Mapped[EvaluationStatus] = mapped_column(
-        pg_enum(EvaluationStatus, "evaluation_status"), default=EvaluationStatus.PENDING, nullable=False
+        pg_enum(EvaluationStatus, "evaluation_status"),
+        default=EvaluationStatus.PENDING,
+        nullable=False,
     )
     dataset_version: Mapped[str | None] = mapped_column(String(120), nullable=True)
     language: Mapped[str | None] = mapped_column(String(16), nullable=True)

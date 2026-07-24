@@ -69,7 +69,9 @@ def read_manifest(store_dir: str | Path, connector_id: str) -> ManifestReadResul
 
         # path checks
         if not content_path.exists() or not metadata_path.exists():
-            result.rejected.append({"document_id": did, "error": "missing content.md or metadata.json"})
+            result.rejected.append(
+                {"document_id": did, "error": "missing content.md or metadata.json"}
+            )
             continue
 
         markdown = content_path.read_text(encoding="utf-8")
@@ -83,7 +85,9 @@ def read_manifest(store_dir: str | Path, connector_id: str) -> ManifestReadResul
             continue
 
         # required metadata
-        missing = [k for k in ("title", "language", "category", "connector_version") if not meta.get(k)]
+        missing = [
+            k for k in ("title", "language", "category", "connector_version") if not meta.get(k)
+        ]
         if missing:
             result.rejected.append({"document_id": did, "error": f"missing metadata: {missing}"})
             continue

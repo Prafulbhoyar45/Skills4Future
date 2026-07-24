@@ -45,12 +45,16 @@ class LoaderReport:
 class KnowledgeLoader:
     """Orchestrates register → approve → embed → verify → publish over existing services."""
 
-    def __init__(self, store_dir: str, connector_id: str, *, owner_id: uuid.UUID | None = None) -> None:
+    def __init__(
+        self, store_dir: str, connector_id: str, *, owner_id: uuid.UUID | None = None
+    ) -> None:
         self._store = store_dir
         self._connector_id = connector_id
         self._owner_id = owner_id
         self._sessionmaker = None  # lazy (avoids DB engine import until run)
-        self._checkpoints = CheckpointStore(Path(store_dir) / "_loader" / f"{_safe(connector_id)}.json")
+        self._checkpoints = CheckpointStore(
+            Path(store_dir) / "_loader" / f"{_safe(connector_id)}.json"
+        )
 
     # ---- helpers ----
     def _sm(self):  # type: ignore[no-untyped-def]
@@ -64,7 +68,8 @@ class KnowledgeLoader:
         s = get_settings()
         provider = build_embedding_adapter(ProviderType(s.ai.embedding_provider))
         return EmbeddingService(
-            provider, model=s.ai.embedding_model,
+            provider,
+            model=s.ai.embedding_model,
             expected_dimension=s.database.embedding_dimension,
             max_retries=s.ai.max_retries,
         )
@@ -84,7 +89,9 @@ class KnowledgeLoader:
     async def register(self) -> LoaderReport:
         report = LoaderReport(stage="register")
         async with self._sm()() as session:
-            kb = await VersionManager(session).create_kb_version(notes=f"ingestion:{self._connector_id}")
+            kb = await VersionManager(session).create_kb_version(
+                notes=f"ingestion:{self._connector_id}"
+            )
             await session.flush()
             entries = self._load_entries()
             outcomes = await RegistrationLoader(session).register(entries, owner_id=self._owner_id)
@@ -98,13 +105,23 @@ class KnowledgeLoader:
             else:
                 report.metrics.documents_rejected += 1
         report.kb_version_id = str(kb.id)
-        self._checkpoints.save(Checkpoint(
-            job_id=f"load-{uuid.uuid4().hex[:8]}", connector_id=self._connector_id,
-            kb_version_id=str(kb.id), stage="registered",
-            processed_document_ids={o.entry.document_id for o in outcomes},
-        ))
-        _log.info("loader.register", extra={"event": "loader.register", "kb_version": str(kb.id),
-                                            "registered": report.metrics.documents_registered})
+        self._checkpoints.save(
+            Checkpoint(
+                job_id=f"load-{uuid.uuid4().hex[:8]}",
+                connector_id=self._connector_id,
+                kb_version_id=str(kb.id),
+                stage="registered",
+                processed_document_ids={o.entry.document_id for o in outcomes},
+            )
+        )
+        _log.info(
+            "loader.register",
+            extra={
+                "event": "loader.register",
+                "kb_version": str(kb.id),
+                "registered": report.metrics.documents_registered,
+            },
+        )
         return report
 
     def _require_version(self) -> uuid.UUID:
@@ -149,9 +166,15 @@ class KnowledgeLoader:
             cp.stage = "embedded"
             self._checkpoints.save(cp)
         report.metrics.duration_seconds = time.perf_counter() - start
-        _log.info("loader.embed", extra={"event": "loader.embed", "kb_version": str(kb_id),
-                                         "chunks": report.metrics.chunks_created,
-                                         "embeddings": report.metrics.embeddings_created})
+        _log.info(
+            "loader.embed",
+            extra={
+                "event": "loader.embed",
+                "kb_version": str(kb_id),
+                "chunks": report.metrics.chunks_created,
+                "embeddings": report.metrics.embeddings_created,
+            },
+        )
         return report
 
     async def verify(self) -> LoaderReport:
@@ -159,9 +182,14 @@ class KnowledgeLoader:
         report = LoaderReport(stage="verify", kb_version_id=str(kb_id))
         async with self._sm()() as session:
             v = await VerificationLoader(session).verify(kb_id)
-        report.details = {"ok": v.ok, "chunks": v.chunks, "embeddings": v.embeddings,
-                          "orphan_chunks": v.orphan_chunks, "dimension_ok": v.dimension_ok,
-                          "issues": v.issues}
+        report.details = {
+            "ok": v.ok,
+            "chunks": v.chunks,
+            "embeddings": v.embeddings,
+            "orphan_chunks": v.orphan_chunks,
+            "dimension_ok": v.dimension_ok,
+            "issues": v.issues,
+        }
         return report
 
     async def publish(self) -> LoaderReport:
@@ -173,11 +201,18 @@ class KnowledgeLoader:
             approved = await approval.count_approved(kb_id)
             entries = self._load_entries()
             await PublicationLoader(session).publish(
-                kb_id, verification=verification, approved_documents=approved, total_documents=len(entries),
+                kb_id,
+                verification=verification,
+                approved_documents=approved,
+                total_documents=len(entries),
             )
             await session.commit()
-        report.details = {"published": True, "approved": approved, "chunks": verification.chunks,
-                          "embeddings": verification.embeddings}
+        report.details = {
+            "published": True,
+            "approved": approved,
+            "chunks": verification.chunks,
+            "embeddings": verification.embeddings,
+        }
         _log.info("loader.publish", extra={"event": "loader.publish", "kb_version": str(kb_id)})
         return report
 

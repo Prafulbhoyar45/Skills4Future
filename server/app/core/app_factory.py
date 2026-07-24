@@ -32,8 +32,14 @@ from app.middleware import (
 OPENAPI_TAGS = [
     {"name": "health", "description": "Liveness/readiness probes (AICD §4.9)."},
     {"name": "meta", "description": "Service version and metadata."},
-    {"name": "chat", "description": "Grounded-or-abstain chat + streaming + feedback (AICD §4.3, §5)."},
-    {"name": "knowledge", "description": "Knowledge registration, versions, approval (AICD §4.4/§4.5)."},
+    {
+        "name": "chat",
+        "description": "Grounded-or-abstain chat + streaming + feedback (AICD §4.3, §5).",
+    },
+    {
+        "name": "knowledge",
+        "description": "Knowledge registration, versions, approval (AICD §4.4/§4.5).",
+    },
     {"name": "admin", "description": "Administration status/metadata (AICD §4.6–§4.10)."},
 ]
 
@@ -64,7 +70,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     register_exception_handlers(app)
 
     # Root liveness alias for orchestrator probes (distinct operation_id).
-    @app.get("/health/live", tags=["health"], operation_id="getRootLiveness", include_in_schema=False)
+    @app.get(
+        "/health/live", tags=["health"], operation_id="getRootLiveness", include_in_schema=False
+    )
     async def _root_liveness() -> LivenessResponse:
         return LivenessResponse(status="alive")
 

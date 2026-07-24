@@ -4,6 +4,7 @@ Embeds chunks that do not yet have an embedding (incremental/idempotent), with b
 (inherited from the service), checkpointing/resume, and metrics. Stores vectors via the existing
 persistence layer (Embedding rows). Never regenerates an existing vector.
 """
+
 from __future__ import annotations
 
 import uuid
@@ -33,7 +34,11 @@ class EmbeddingLoader:
         return list((await self._session.execute(stmt)).scalars().all())
 
     async def embed_version(
-        self, kb_version_id: uuid.UUID, *, metrics: LoaderMetrics, checkpoint: Checkpoint | None = None,
+        self,
+        kb_version_id: uuid.UUID,
+        *,
+        metrics: LoaderMetrics,
+        checkpoint: Checkpoint | None = None,
     ) -> int:
         pending = await self._pending_chunks(kb_version_id)
         embedded = 0

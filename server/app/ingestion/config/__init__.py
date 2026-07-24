@@ -23,22 +23,50 @@ class CrawlConfig:
     respect_robots: bool = True
     # URL path prefixes that are ALWAYS ignored (authenticated / PII / non-knowledge).
     ignore_path_patterns: tuple[str, ...] = (
-        "/login", "/signin", "/signup", "/register", "/dashboard", "/profile",
-        "/account", "/progress", "/certificate", "/student", "/admin", "/logout",
-        "/cart", "/checkout", "/payment", "/wp-admin", "/wp-login",
+        "/login",
+        "/signin",
+        "/signup",
+        "/register",
+        "/dashboard",
+        "/profile",
+        "/account",
+        "/progress",
+        "/certificate",
+        "/student",
+        "/admin",
+        "/logout",
+        "/cart",
+        "/checkout",
+        "/payment",
+        "/wp-admin",
+        "/wp-login",
     )
     # File extensions to skip (binaries handled by dedicated connectors later).
     ignore_extensions: tuple[str, ...] = (
-        ".pdf", ".docx", ".pptx", ".zip", ".png", ".jpg", ".jpeg", ".gif",
-        ".svg", ".mp4", ".mp3", ".css", ".js", ".ico", ".woff", ".woff2",
+        ".pdf",
+        ".docx",
+        ".pptx",
+        ".zip",
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".gif",
+        ".svg",
+        ".mp4",
+        ".mp3",
+        ".css",
+        ".js",
+        ".ico",
+        ".woff",
+        ".woff2",
     )
 
 
 @dataclass(frozen=True)
 class ValidationConfig:
     min_content_chars: int = 120
-    max_content_bytes: int = 2_000_000       # 2 MB normalized cap
-    near_duplicate_threshold: float = 0.90   # Jaccard similarity
+    max_content_bytes: int = 2_000_000  # 2 MB normalized cap
+    near_duplicate_threshold: float = 0.90  # Jaccard similarity
 
 
 @dataclass(frozen=True)

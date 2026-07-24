@@ -95,9 +95,11 @@ def test_threshold_is_configurable() -> None:
 
 @pytest.mark.unit
 def test_best_match_is_returned() -> None:
-    dedup = KnowledgeBaseDeduplicator([
-        ("doc-far", "Other", UNRELATED_DOC),
-        ("doc-near", "Program Partners", WEBSITE_DOC),
-    ])
+    dedup = KnowledgeBaseDeduplicator(
+        [
+            ("doc-far", "Other", UNRELATED_DOC),
+            ("doc-near", "Program Partners", WEBSITE_DOC),
+        ]
+    )
     match = dedup.find_duplicate(PDF_RECAPTURE)
     assert match is not None and match.document_id == "doc-near"

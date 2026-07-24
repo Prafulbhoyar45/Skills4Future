@@ -39,7 +39,10 @@ async def test_benign_query_passes_through(grounded_chunks) -> None:  # type: ig
 @pytest.mark.unit
 async def test_routing_diverts_blocked_request_to_abstain(grounded_chunks) -> None:  # type: ignore[no-untyped-def]
     nodes = Nodes(build_deps(grounded_chunks, response="x"))
-    assert nodes.route_after_query_processing({"abstention_reason": AbstentionReason.UNSAFE}) == "abstain"
+    assert (
+        nodes.route_after_query_processing({"abstention_reason": AbstentionReason.UNSAFE})
+        == "abstain"
+    )
     assert nodes.route_after_query_processing({}) == "retrieval"
 
 
@@ -67,7 +70,8 @@ async def test_pipeline_abstains_on_injection_without_answering(grounded_chunks)
 async def test_pipeline_still_answers_legitimate_queries(grounded_chunks) -> None:  # type: ignore[no-untyped-def]
     """Regression guard: enforcement must not break normal grounded answering."""
     deps = build_deps(
-        grounded_chunks, response="Grounded answer based on the provided context program enrollment."
+        grounded_chunks,
+        response="Grounded answer based on the provided context program enrollment.",
     )
     result = await run_pipeline(deps, "How do I enroll in the program?")
     assert result.outcome.value == "answered"

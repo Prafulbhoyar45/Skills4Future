@@ -60,7 +60,11 @@ class _LinkParser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):  # type: ignore[no-untyped-def]
         d = dict(attrs)
-        if tag == "meta" and (d.get("name", "").lower() == "robots") and "noindex" in (d.get("content") or "").lower():
+        if (
+            tag == "meta"
+            and (d.get("name", "").lower() == "robots")
+            and "noindex" in (d.get("content") or "").lower()
+        ):
             self._noindex = True
         if tag == "a" and d.get("href"):
             rel = (d.get("rel") or "").lower()

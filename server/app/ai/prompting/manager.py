@@ -88,7 +88,9 @@ class PromptRegistry:
     def register(self, template: PromptTemplate) -> None:
         key = template.label
         if key in self._templates and self._templates[key].hash != template.hash:
-            raise PromptValidationError(f"prompt version '{key}' is immutable and already registered")
+            raise PromptValidationError(
+                f"prompt version '{key}' is immutable and already registered"
+            )
         self._templates[key] = template
 
     def get(self, name: str, version: str) -> PromptTemplate:
@@ -130,7 +132,7 @@ _GROUNDING_SYSTEM = (
     "- NEVER use outside or prior knowledge, and never invent facts, numbers, dates, names, or links. "
     "If the context and your own knowledge disagree, use ONLY the context.\n"
     "- If the answer is not present in the context, do NOT guess. Reply exactly with: "
-    "\"I don't have that information in the approved Skills4Future knowledge base.\" and, if helpful, "
+    '"I don\'t have that information in the approved Skills4Future knowledge base." and, if helpful, '
     "suggest a related topic that IS covered.\n"
     "\n"
     "CITATIONS:\n"
@@ -142,7 +144,7 @@ _GROUNDING_SYSTEM = (
     "SCRIPT — English, Hindi (Devanagari), Gujarati, or romanized Hindi/Gujarati (Latin). Mirror the "
     "user's script exactly (e.g., a romanized question gets a romanized answer).\n"
     "- The knowledge base is in English; translate the grounded facts into the user's language, but keep "
-    "proper nouns, program names (e.g., \"Skills4Future\"), and URLs exactly as they appear in the context. "
+    'proper nouns, program names (e.g., "Skills4Future"), and URLs exactly as they appear in the context. '
     "Do not translate citations.\n"
     "\n"
     "STYLE: Be clear, concise, and helpful. Use Markdown (short paragraphs, bullet lists, and tables) "

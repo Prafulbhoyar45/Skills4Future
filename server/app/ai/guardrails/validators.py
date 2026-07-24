@@ -14,7 +14,7 @@ from enum import Enum
 
 
 class ValidationVerdict(str, Enum):
-    PASS = "pass"
+    PASS = "pass"  # noqa: S105 - verdict enum value, not a credential
     REPAIR = "repair"
     ABSTAIN = "abstain"
     REFUSE = "refuse"

@@ -49,7 +49,9 @@ async def test_chat_repository_persists_conversation_and_messages(db_session) ->
     convo = await repo.create_conversation(user_id=user_id, language="en")
 
     seq = await repo.next_sequence(convo.id)
-    repo.add_message(Message(chat_session_id=convo.id, sequence=seq, role=MessageRole.USER, content="hi"))
+    repo.add_message(
+        Message(chat_session_id=convo.id, sequence=seq, role=MessageRole.USER, content="hi")
+    )
     await db_session.flush()
 
     messages = await repo.list_messages(convo.id)

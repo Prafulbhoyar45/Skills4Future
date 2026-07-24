@@ -18,9 +18,7 @@ class PromptVersion(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     """An immutable, versioned prompt template set (EDD E23)."""
 
     __tablename__ = "prompt_versions"
-    __table_args__ = (
-        UniqueConstraint("name", "version", name="uq_prompt_versions_name_version"),
-    )
+    __table_args__ = (UniqueConstraint("name", "version", name="uq_prompt_versions_name_version"),)
 
     name: Mapped[str] = mapped_column(String(120), nullable=False)  # e.g. "system.grounding"
     version: Mapped[str] = mapped_column(String(40), nullable=False)  # semver

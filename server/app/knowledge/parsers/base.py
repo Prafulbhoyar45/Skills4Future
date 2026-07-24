@@ -26,7 +26,7 @@ class ContentBlock:
 
     type: BlockType
     text: str
-    level: int | None = None       # heading level
+    level: int | None = None  # heading level
 
 
 @dataclass

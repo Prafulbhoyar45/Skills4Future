@@ -3,6 +3,7 @@
 Proves, with real scores, whether a query retrieves the expected documents and validates the
 multilingual + task_type hypotheses. Reuses the app's VectorStore + filters (no new abstractions).
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -36,8 +37,10 @@ QUERIES = [
 
 def embed(text: str, task_type: str, dim: int) -> list[float]:
     r = genai.embed_content(
-        model="models/gemini-embedding-001", content=text,
-        task_type=task_type, output_dimensionality=dim,
+        model="models/gemini-embedding-001",
+        content=text,
+        task_type=task_type,
+        output_dimensionality=dim,
     )
     v = r["embedding"]
     n = sum(x * x for x in v) ** 0.5
@@ -56,10 +59,7 @@ async def main() -> None:
                 select(KnowledgeBaseVersion.id).where(KnowledgeBaseVersion.is_active.is_(True))
             )
         ).scalar_one()
-        docmap = {
-            d_id: url
-            for d_id, url in (await session.execute(select(Document.id, Document.title))).all()
-        }
+        docmap = dict((await session.execute(select(Document.id, Document.title))).all())
         store = VectorStore(session)
 
         async def search(vec, *, language, top_k=6):
@@ -86,14 +86,18 @@ async def main() -> None:
         vec = embed("स्किल्स4फ्यूचर क्या है?", "retrieval_query", dim)
         for lang in ("hi", "en", None):
             hits = await search(vec, language=lang)
-            print(f"   language={str(lang):5} -> hits={len(hits)}  top={hits[0].score if hits else 0:.4f}")
+            print(
+                f"   language={lang!s:5} -> hits={len(hits)}  top={hits[0].score if hits else 0:.4f}"
+            )
 
         # A/B: task_type retrieval_query vs retrieval_document for the query embedding.
         print("\nA/B query task_type (English query, language=None):")
         for tt in ("retrieval_query", "retrieval_document"):
             hits = await search(embed("What is Skills4Future?", tt, dim), language=None)
-            print(f"   {tt:20} -> top={hits[0].score if hits else 0:.4f}  homepage_in_top="
-                  f"{any(("Edunet Foundation" in (docmap.get(h.document_id) or "")) for h in hits)}")
+            print(
+                f"   {tt:20} -> top={hits[0].score if hits else 0:.4f}  homepage_in_top="
+                f"{any(("Edunet Foundation" in (docmap.get(h.document_id) or "")) for h in hits)}"
+            )
 
 
 if __name__ == "__main__":
