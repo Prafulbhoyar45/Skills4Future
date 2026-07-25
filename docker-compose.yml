@@ -99,6 +99,13 @@ services:
     environment:
       S4F_DB_HOST: db
       S4F_DB_PORT: "5432"
+      # Same local-vs-Neon override as `server` (see note there) so migrations run
+      # against the local Postgres without the SSL requirement leaking from .env.
+      S4F_DB_USER: ${POSTGRES_USER:-s4f}
+      S4F_DB_PASSWORD: ${POSTGRES_PASSWORD:-s4f_local_dev}
+      S4F_DB_NAME: ${POSTGRES_DB:-skills4future}
+      PGSSLMODE: disable
+      PGCHANNELBINDING: prefer
     command: ["alembic", "upgrade", "head"]
     depends_on:
       db:
@@ -155,10 +162,24 @@ services:
     environment:
       S4F_DB_HOST: db
       S4F_DB_PORT: "5432"
-      S4F_AI_EMBEDDING_PROVIDER: ollama
-      S4F_AI_EMBEDDING_MODEL: ${S4F_AI_EMBEDDING_MODEL:-bge-m3}
-      S4F_AI_OLLAMA_BASE_URL: http://ollama:11434
-      S4F_DB_EMBEDDING_DIMENSION: "${S4F_DB_EMBEDDING_DIMENSION:-1024}"
+      # Local dev targets the bundled `db` container. server/.env now carries the
+      # Neon (production/Render) DB user, password and SSL flags; without these local
+      # overrides those leak in and the backend tries the LOCAL Postgres with SSL
+      # required — which it does not support — so every DB call (incl. login) 503s.
+      # Pin the local credentials + no SSL so local sign-in works regardless of the
+      # production values in .env.
+      S4F_DB_USER: ${POSTGRES_USER:-s4f}
+      S4F_DB_PASSWORD: ${POSTGRES_PASSWORD:-s4f_local_dev}
+      S4F_DB_NAME: ${POSTGRES_DB:-skills4future}
+      PGSSLMODE: disable
+      PGCHANNELBINDING: prefer
+      # Embeddings: Gemini (gemini-embedding-001 @ 1536) — this MUST match the active
+      # KB embedding space recorded in the database after the Ollama→Gemini migration.
+      # The previous ollama:bge-m3@1024 pins here were stale and made the server abort
+      # boot with an "embedding space mismatch". GOOGLE_API_KEY comes from server/.env.
+      S4F_AI_EMBEDDING_PROVIDER: gemini
+      S4F_AI_EMBEDDING_MODEL: gemini-embedding-001
+      S4F_DB_EMBEDDING_DIMENSION: "1536"
       S4F_DB_DISTANCE_METRIC: cosine
     env_file:
       - ./server/.env # D-3: operator-supplied credentials; never committed
