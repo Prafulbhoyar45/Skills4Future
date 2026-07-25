@@ -16,6 +16,7 @@ from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.types import Receive, Scope, Send
 
 from app.api import build_api_router
 from app.api.dto.common import LivenessResponse
@@ -95,6 +96,26 @@ def _lifespan():  # type: ignore[no-untyped-def]
     return lifespan
 
 
+# Platform liveness/readiness probes (Render, Kubernetes, load balancers) arrive with a Host
+# header that differs from the public host, so TrustedHostMiddleware would reject them with
+# HTTP 400 "Invalid host header" before the route runs. These endpoints are public and expose
+# no authenticated data, so they are exempt from host validation. Every other route keeps full
+# TrustedHost protection.
+_HEALTH_PROBE_PATHS = frozenset(
+    {"/health/live", "/health/ready", "/api/v1/health/live", "/api/v1/health/ready"}
+)
+
+
+class HealthProbeTrustedHostMiddleware(TrustedHostMiddleware):
+    """TrustedHostMiddleware that skips Host validation for platform health probes only."""
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and scope.get("path", "").rstrip("/") in _HEALTH_PROBE_PATHS:
+            await self.app(scope, receive, send)  # bypass host check for probes
+            return
+        await super().__call__(scope, receive, send)
+
+
 def _configure_middleware(app: FastAPI, settings: Settings) -> None:
     from app.api.v1.middleware import RateLimitMiddleware
 
@@ -120,7 +141,7 @@ def _configure_middleware(app: FastAPI, settings: Settings) -> None:
         allow_headers=["*"],
         expose_headers=["X-Correlation-Id", "X-Request-Id"],
     )
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=sec.trusted_hosts)
+    app.add_middleware(HealthProbeTrustedHostMiddleware, allowed_hosts=sec.trusted_hosts)
 
 
 def _declare_security_scheme_placeholders(app: FastAPI) -> None:
