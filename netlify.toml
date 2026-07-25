@@ -1,0 +1,39 @@
+# ─────────────────────────────────────────────────────────────
+# Netlify configuration — Skills4Future frontend (Next.js 15, client/).
+# The FastAPI backend is on Render; the browser calls it via NEXT_PUBLIC_API_BASE_URL.
+# Set env vars in Netlify UI → Site settings → Environment (NEXT_PUBLIC_* are build-time):
+#   NEXT_PUBLIC_API_BASE_URL = https://skills4future-api.onrender.com/api/v1
+#   NEXT_PUBLIC_ENVIRONMENT  = production
+# ─────────────────────────────────────────────────────────────
+
+[build]
+  base = "client"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Official Next.js runtime — handles routing, SSR/ISR, image optimization, and asset
+# caching. Do NOT add SPA catch-all redirects; the plugin owns routing.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# ---- Security headers (defense-in-depth; applied to every response) ----
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(self), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+# ---- Immutable caching for fingerprinted Next.js static assets ----
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# ---- Image optimization: handled natively by @netlify/plugin-nextjs (next/image).
+#      No remote domains are used by this app, so no remotePatterns config is required.

@@ -43,10 +43,10 @@ def test_openai_selectable_by_configuration_alone(monkeypatch):
     assert adapter.dimension("text-embedding-3-small") == 1536
 
 
-def test_runtime_embedding_provider_is_deployed_ollama():
-    """Deployed runtime embedding provider is self-hosted Ollama (bge-m3); the Gemini adapter is
-    still constructible for rollback but is no longer the runtime default (post-migration)."""
-    assert get_settings().ai.embedding_provider == "ollama"
+def test_runtime_embedding_provider_is_deployed_gemini():
+    """Deployed runtime embedding provider is hosted Gemini (gemini-embedding-001) after the
+    Ollama→Gemini migration; the Gemini adapter is the default embedder (no self-hosted server)."""
+    assert get_settings().ai.embedding_provider == "gemini"
     assert isinstance(build_embedding_adapter(ProviderType.GEMINI), GeminiEmbeddingAdapter)
 
 
@@ -113,5 +113,5 @@ def test_openai_produces_a_distinct_embedding_space(monkeypatch):
 
     assert gemini_space.space_id != openai_space.space_id
     assert not gemini_space.is_compatible_with(openai_space)
-    # Distinct spaces, same runtime dimension (deployed bge-m3 = 1024) — enables coexistence/rollback.
-    assert gemini_space.dimension == openai_space.dimension == 1024
+    # Distinct spaces, same runtime dimension (deployed Gemini = 1536) — enables coexistence/rollback.
+    assert gemini_space.dimension == openai_space.dimension == 1536
