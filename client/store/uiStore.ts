@@ -22,7 +22,7 @@ const THEME_KEY = "s4f.theme";
 const LANG_KEY = "s4f.language";
 
 export const useUiStore = create<UiState>((set) => ({
-  theme: "system",
+  theme: "light", // premium light theme is the default; users can switch to dark/system
   sidebarOpen: true,
   language: "en",
   voiceRequestId: 0,

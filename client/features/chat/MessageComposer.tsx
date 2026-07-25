@@ -53,7 +53,7 @@ export function MessageComposer({
       >
         <div
           className={cn(
-            "s4f-glass s4f-focus-glow flex items-end gap-2 rounded-2xl p-2 pl-4 shadow-sm transition-all",
+            "s4f-glass s4f-focus-glow flex items-end gap-2 rounded-[28px] p-2 pl-4 shadow-sm transition-all",
           )}
         >
           <label htmlFor="composer" className="sr-only">

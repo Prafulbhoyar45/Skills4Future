@@ -12,11 +12,15 @@ import { useUiStore } from "@/store";
 
 function StatusPill({ icon: Icon, label, value }: { icon: typeof Database; label: string; value: string }) {
   return (
-    <div className="hidden items-center gap-1.5 rounded-full border bg-card px-2.5 py-1 text-xs lg:inline-flex">
+    <div className="hidden items-center gap-1.5 rounded-full border bg-card/70 px-3 py-1.5 text-xs backdrop-blur transition-colors hover:border-border/80 lg:inline-flex">
       <Icon className="size-3.5 text-muted-foreground" aria-hidden />
       <span className="text-muted-foreground">{label}</span>
-      <span className="flex items-center gap-1 font-medium">
-        <span className="flex size-1.5 rounded-full bg-success" /> {value}
+      <span className="flex items-center gap-1.5 font-medium">
+        <span className="relative flex size-1.5">
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-success/50" />
+          <span className="relative inline-flex size-1.5 rounded-full bg-success" />
+        </span>
+        {value}
       </span>
     </div>
   );
@@ -31,7 +35,7 @@ export function Header() {
   const initials = email.slice(0, 2).toUpperCase();
 
   return (
-    <header className="flex h-14 items-center justify-between gap-2 border-b bg-card/60 px-3 pt-safe backdrop-blur">
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b bg-card/70 px-3 pt-safe backdrop-blur-xl">
       <div className="flex items-center gap-2">
         <Button variant="ghost" size="icon" onClick={toggleSidebar} aria-label="Toggle sidebar">
           <Menu className="size-4" />

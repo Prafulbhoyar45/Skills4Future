@@ -110,34 +110,34 @@ export function Sidebar() {
         initial={{ opacity: 0, x: -8 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.2 }}
-        className="fixed inset-y-0 left-0 z-50 flex w-[86vw] max-w-xs shrink-0 flex-col border-r bg-card pb-safe pl-safe pt-safe shadow-2xl md:static md:z-auto md:w-72 md:max-w-none md:bg-card/40 md:pb-0 md:pl-0 md:pt-0 md:shadow-none"
+        className="fixed inset-y-0 left-0 z-50 flex w-[86vw] max-w-xs shrink-0 flex-col border-r bg-card pb-safe pl-safe pt-safe shadow-2xl md:static md:z-auto md:w-[17.5rem] md:max-w-none md:bg-card/50 md:pb-0 md:pl-0 md:pt-0 md:shadow-none"
       >
-        <div className="space-y-3 p-3">
-          <BrandLockup className="px-1" />
-          <Button onClick={newChat} className="w-full justify-start gap-2 rounded-xl" size="sm">
+        <div className="space-y-4 p-4">
+          <BrandLockup className="px-0.5" />
+          <Button onClick={newChat} className="h-10 w-full justify-start gap-2.5 rounded-xl">
             <PenSquare className="size-4" /> New chat
           </Button>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search chats"
               aria-label="Search chats"
-              className="h-9 rounded-xl pl-9 text-sm"
+              className="h-10 rounded-xl pl-10 text-sm"
             />
           </div>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-2">
-          <div className="flex items-center justify-between px-2 py-1.5">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+        <div className="min-h-0 flex-1 overflow-y-auto px-3">
+          <div className="flex items-center justify-between px-2 pb-1.5 pt-1">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
               {query.trim() ? `Results (${filtered.length})` : "Recent chats"}
             </p>
             {chats.length > 0 ? (
               <button
                 onClick={() => setConfirmAll(true)}
-                className="text-[11px] text-muted-foreground transition-colors hover:text-destructive"
+                className="rounded-md px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground transition-colors hover:text-destructive"
               >
                 Clear all
               </button>
@@ -145,28 +145,43 @@ export function Sidebar() {
           </div>
 
           {filtered.length === 0 ? (
-            <div className="px-3 py-8 text-center text-xs text-muted-foreground">
+            <div className="px-3 py-10 text-center text-xs text-muted-foreground">
               {query.trim() ? "No chats match your search." : "No chats yet — start a new one."}
             </div>
           ) : (
-            <ul className="space-y-0.5">
+            <ul className="space-y-1">
               {filtered.map((c) => (
                 <li key={c.id}>
                   <div
                     className={cn(
-                      "group flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm transition-colors",
-                      c.id === activeId ? "bg-primary/12 text-brand-green-strong" : "hover:bg-accent",
+                      "group relative flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm transition-colors",
+                      c.id === activeId
+                        ? "font-medium text-brand-green-strong"
+                        : "text-foreground/80 hover:bg-accent hover:text-foreground",
                     )}
                   >
+                    {c.id === activeId ? (
+                      <motion.span
+                        layoutId="sidebar-active-chat"
+                        className="absolute inset-0 -z-10 rounded-xl bg-primary/12 ring-1 ring-inset ring-primary/15"
+                        transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                        aria-hidden
+                      />
+                    ) : null}
                     <button
                       onClick={() => {
                         setActive(c.id);
                         router.push("/chat");
                         closeOnMobile();
                       }}
-                      className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                      className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
                     >
-                      <MessageSquare className="size-4 shrink-0 opacity-70" />
+                      <MessageSquare
+                        className={cn(
+                          "size-4 shrink-0",
+                          c.id === activeId ? "opacity-100" : "opacity-60",
+                        )}
+                      />
                       <span className="truncate">{c.title}</span>
                     </button>
                     <DropdownMenu>
@@ -200,22 +215,22 @@ export function Sidebar() {
           )}
         </div>
 
-        <div className="space-y-2 p-3">
-          <UserCard />
-          <div className="flex items-center gap-2.5 rounded-xl border bg-background/60 px-3 py-2.5 s4f-elevate-sm">
+        <div className="space-y-3 border-t p-4">
+          <div className="flex items-center gap-2.5 rounded-xl border bg-background/70 px-3 py-2.5 s4f-elevate-sm">
             <span className="relative flex size-2.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-success/60" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-success/50" />
               <span className="relative inline-flex size-2.5 rounded-full bg-success" />
             </span>
             <div className="min-w-0 flex-1 leading-tight">
-              <div className="flex items-center gap-1.5 text-xs font-medium">
+              <div className="flex items-center gap-1.5 text-xs font-semibold">
                 <Database className="size-3.5 text-muted-foreground" /> Knowledge Base
               </div>
               <div className="text-[11px] text-muted-foreground">Version 1 · Active</div>
             </div>
           </div>
-          <Separator />
           <RoleAwareNav />
+          <Separator />
+          <UserCard />
           <div className="flex items-center gap-1">
             <AboutButton />
             <SettingsDialog
@@ -355,9 +370,9 @@ function RoleAwareNav() {
     }
   };
   const cls =
-    "flex items-center gap-2 rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground";
+    "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground [&_svg]:size-4 [&_svg]:opacity-70";
   return (
-    <nav aria-label="Pages" className="flex flex-col gap-1 py-1">
+    <nav aria-label="Pages" className="flex flex-col gap-0.5">
       <a href="/chat" className={cls} onClick={closeOnMobile}>
         <MessageSquare className="size-4" /> Chat
       </a>
