@@ -68,11 +68,44 @@ class KnowledgeBaseVersion(UUIDPrimaryKeyMixin, TimestampMixin, TenantScopedMixi
     __table_args__ = (
         UniqueConstraint("tenant_id", "version_number", name="uq_kb_versions_tenant_id_version"),
         Index("ix_kb_versions_active", "is_active", postgresql_where="is_active = true"),
+        # C-1 (ARB certification blocker): "exactly one active version" was enforced only by
+        # procedure — the previous index was NOT unique, and two versions were successfully
+        # activated during the audit. Two independent resolvers could then select DIFFERENT
+        # versions, letting space validation pass against version A while retrieval read
+        # version B — the cross-space serving ADR-015 exists to prevent.
+        #
+        # NULLS NOT DISTINCT (PostgreSQL 15+) is essential: tenant_id is nullable and every
+        # current row is NULL. With default NULLS DISTINCT, unlimited NULL-tenant rows could
+        # all be active and the constraint would enforce nothing.
+        Index(
+            "uq_kb_versions_single_active_per_tenant",
+            "tenant_id",
+            unique=True,
+            postgresql_where="is_active = true",
+            postgresql_nulls_not_distinct=True,
+        ),
     )
 
     version_number: Mapped[int] = mapped_column(Integer, nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    # --- Embedding space provenance (ADR-015) -------------------------------------------
+    # A KB version previously recorded nothing about how its vectors were produced, so
+    # nothing prevented activating a version the runtime could not legally query. These
+    # columns make the embedding space a first-class property of the version itself.
+    # Nullable so they deploy ahead of any migration and backfill from existing rows;
+    # `embedding_space_id` is the value runtime compatibility is actually decided on.
+    embedding_provider: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    embedding_model: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    embedding_dimension: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    distance_metric: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    normalization: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    embedding_schema_version: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    embedding_space_id: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
+    embedding_created_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
 
 class Document(
@@ -197,6 +230,17 @@ class Embedding(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             postgresql_with={"m": 16, "ef_construction": 64},
             postgresql_ops={"vector": "vector_cosine_ops"},
         ),
+        # Embedding Space Contract v2 (bge-m3, 1024). pgvector fixes a width per column and
+        # per index, so a second space needs its own storage and its own index. Same HNSW
+        # parameters and the same cosine operator class, so retrieval behaviour is identical
+        # — only the width differs.
+        Index(
+            "ix_embeddings_vector_1024_hnsw",
+            "vector_1024",
+            postgresql_using="hnsw",
+            postgresql_with={"m": 16, "ef_construction": 64},
+            postgresql_ops={"vector_1024": "vector_cosine_ops"},
+        ),
     )
 
     chunk_id: Mapped[uuid.UUID] = mapped_column(
@@ -206,7 +250,11 @@ class Embedding(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         index=True,
     )
     # Fixed dimension per embedding model (EDD §5). Mixed dims are not allowed in one index.
-    vector: Mapped[list[float]] = mapped_column(Vector(_EMBEDDING_DIM), nullable=False)
+    # Contract v1 storage (1536). Nullable since ADR-016: a row belongs to exactly ONE
+    # embedding space, so precisely one of the vector columns is populated.
+    vector: Mapped[list[float] | None] = mapped_column(Vector(1536), nullable=True)
+    # Contract v2 storage (1024, bge-m3 self-hosted).
+    vector_1024: Mapped[list[float] | None] = mapped_column(Vector(1024), nullable=True)
     embed_model_version: Mapped[str] = mapped_column(String(120), nullable=False)
 
     chunk: Mapped[Chunk] = relationship(back_populates="embedding", lazy="joined")

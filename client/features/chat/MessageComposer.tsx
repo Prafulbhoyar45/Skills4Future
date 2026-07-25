@@ -43,7 +43,7 @@ export function MessageComposer({
   };
 
   return (
-    <div className="border-t bg-gradient-to-b from-transparent to-background px-4 pb-4 pt-3">
+    <div className="border-t bg-gradient-to-b from-transparent to-background px-4 pb-safe-4 pt-3">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -53,7 +53,7 @@ export function MessageComposer({
       >
         <div
           className={cn(
-            "flex items-end gap-2 rounded-2xl border bg-card p-2 pl-4 shadow-sm transition-shadow focus-within:border-primary/40 focus-within:shadow-md",
+            "s4f-glass s4f-focus-glow flex items-end gap-2 rounded-2xl p-2 pl-4 shadow-sm transition-all",
           )}
         >
           <label htmlFor="composer" className="sr-only">
@@ -72,14 +72,14 @@ export function MessageComposer({
             className="max-h-[200px] flex-1 resize-none bg-transparent py-2 text-[15px] leading-6 outline-none placeholder:text-muted-foreground disabled:opacity-50"
           />
           {isStreaming ? (
-            <Button type="button" variant="secondary" size="icon" className="size-9 shrink-0 rounded-xl" onClick={onCancel} aria-label="Stop generating">
+            <Button type="button" variant="secondary" size="icon" className="size-11 shrink-0 rounded-xl sm:size-9" onClick={onCancel} aria-label="Stop generating">
               <Square className="size-4 fill-current" />
             </Button>
           ) : (
             <Button
               type="submit"
               size="icon"
-              className="size-9 shrink-0 rounded-xl"
+              className="size-11 shrink-0 rounded-xl transition-transform duration-150 hover:scale-105 active:scale-95 sm:size-9"
               disabled={!value.trim() || disabled}
               aria-label="Send message"
             >

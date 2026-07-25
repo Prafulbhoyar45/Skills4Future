@@ -56,6 +56,21 @@ class PromptValidationError(Exception):
     """Raised when required variables are missing or a template is malformed."""
 
 
+# Human-readable target-language names, so the prompt can issue an explicit, unambiguous
+# response-language directive (a bare ISO code like "gu" is too weak — the model must be told
+# "Gujarati", in its own script, or it drifts to the question's language or a neighbouring one).
+_LANGUAGE_NAMES = {
+    "en": "English",
+    "hi": "Hindi (हिन्दी, Devanagari script)",
+    "gu": "Gujarati (ગુજરાતી, Gujarati script)",
+}
+
+
+def _language_name(code: str | None) -> str:
+    code = (code or "en").lower()
+    return _LANGUAGE_NAMES.get(code, code)
+
+
 class PromptTemplateRenderer:
     def render(self, template: PromptTemplate, variables: PromptVariables) -> RenderedPrompt:
         if not variables.query.strip():
@@ -67,6 +82,7 @@ class PromptTemplateRenderer:
                 query=variables.query,
                 context=delimited_context,
                 language=variables.language,
+                language_name=_language_name(variables.language),
                 memory_summary=variables.memory_summary,
             )
         except KeyError as exc:
@@ -140,22 +156,23 @@ _GROUNDING_SYSTEM = (
     "the numbered [source i] markers shown in the context. Only cite sources you actually used.\n"
     "\n"
     "LANGUAGE:\n"
-    "- Detect the language and script of the user's question and RESPOND IN THAT SAME LANGUAGE AND "
-    "SCRIPT — English, Hindi (Devanagari), Gujarati, or romanized Hindi/Gujarati (Latin). Mirror the "
-    "user's script exactly (e.g., a romanized question gets a romanized answer).\n"
-    "- The knowledge base is in English; translate the grounded facts into the user's language, but keep "
-    'proper nouns, program names (e.g., "Skills4Future"), and URLs exactly as they appear in the context. '
-    "Do not translate citations.\n"
+    "- Write your ENTIRE response in the RESPONSE LANGUAGE stated in the user message. This is "
+    "mandatory and overrides the language of the question: even if the question is written in a "
+    "different language, you MUST answer in the stated RESPONSE LANGUAGE and its script, and never "
+    "in any other language.\n"
+    "- The knowledge base is in English; translate the grounded facts into the RESPONSE LANGUAGE, but "
+    'keep proper nouns, program names (e.g., "Skills4Future"), and URLs exactly as they appear in the '
+    "context. Do not translate the [source N] citation markers.\n"
     "\n"
     "STYLE: Be clear, concise, and helpful. Use Markdown (short paragraphs, bullet lists, and tables) "
     "where it improves readability."
 )
 _GROUNDING_BODY = (
-    "Language: $language\n"
+    "RESPONSE LANGUAGE (mandatory): write the entire answer in $language_name only.\n"
     "$context\n\n"
     "Conversation summary: $memory_summary\n\n"
     "Question: $query\n"
-    "Answer (grounded in the context only):"
+    "Answer (grounded in the context only, written entirely in $language_name):"
 )
 
 
@@ -164,7 +181,7 @@ def _default_registry() -> PromptRegistry:
     registry.register(
         PromptTemplate(
             name="system.grounding",
-            version="1.1.0",
+            version="1.2.0",
             system=_GROUNDING_SYSTEM,
             body=_GROUNDING_BODY,
         )

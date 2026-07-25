@@ -97,10 +97,18 @@ class EmbeddingService:
         Storing uses the existing persistence layer (EDD §5); this does NOT commit.
         """
         [vector] = await self.embed_texts([text])
+        # ADR-016: each embedding space has its own column (1536 → `vector`, 1024 →
+        # `vector_1024`). The retrieval side already routes by width via
+        # `vector_column_for`; the write side must match, or a 1024-dim model's vectors are
+        # rejected by the 1536-dim `vector` column. Set exactly the per-space column for
+        # this dimension (the CHECK constraint requires exactly one populated).
+        from app.ai.embeddings.space import vector_column_for
+
+        column = vector_column_for(len(vector))
         return Embedding(
             chunk_id=chunk_id,
-            vector=vector,
             embed_model_version=self.version.label,
+            **{column: vector},
         )
 
     def _validate_dimension(self, vector: list[float]) -> None:

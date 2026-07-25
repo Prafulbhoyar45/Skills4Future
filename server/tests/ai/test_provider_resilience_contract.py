@@ -24,27 +24,35 @@ from app.infrastructure.persistence.enums import ProviderType
 
 
 @pytest.mark.unit
-def test_no_circuit_breaker_is_implemented() -> None:
-    """Ground truth: there is no breaker in this module."""
+def test_circuit_breaker_is_implemented() -> None:
+    """Ground truth (updated): a real per-target breaker now exists and the router uses it.
+
+    Reliability debt R-1/H-2 was closed by implementing the breaker in ``failover.py`` and wiring
+    it into ``ProviderRouter``. This contract now pins the breaker's PRESENCE so docs/impl cannot
+    silently drift back to the breaker-less state.
+    """
+    from app.ai.providers.failover import BreakerState, CircuitBreaker
+
+    # the breaker has the real state machine (not a stub)
+    assert hasattr(CircuitBreaker, "allows")
+    assert {s.value for s in BreakerState} >= {"closed", "open", "half_open"}
+
     source = registry_module.__file__
     with open(source, encoding="utf-8") as fh:
         code = fh.read()
-    # A real breaker would need state; assert none of the usual machinery exists.
-    assert "class CircuitBreaker" not in code
-    assert "half_open" not in code
-    assert "_failure_count" not in code
+    # the router imports and uses the breaker
+    assert "CircuitBreaker" in code
+    assert "_breaker" in code
 
 
 @pytest.mark.unit
-def test_docstring_does_not_claim_circuit_breaking() -> None:
-    """Documentation must not advertise behaviour the code does not implement."""
+def test_docstring_describes_circuit_breaking() -> None:
+    """Documentation must now accurately describe the implemented breaker."""
     doc = registry_module.__doc__ or ""
     lowered = doc.lower()
-    assert (
-        "no circuit breaker is implemented" in lowered
-    ), "the module must state explicitly that no breaker exists"
-    # the historical false claim must not reappear as an assertion of capability
-    assert "manages the fallback chain + circuit-breaking" not in lowered
+    assert "circuit breaking is implemented" in lowered
+    # the old (now false) disclaimer must not linger
+    assert "no circuit breaker is implemented" not in lowered
 
 
 @pytest.mark.unit

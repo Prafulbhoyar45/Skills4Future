@@ -21,6 +21,23 @@ _ABSTENTION_MESSAGE = (
     "capstone projects, schedules, or FAQs."
 )
 
+# A provider outage is NOT a knowledge gap. Surfacing the KB-coverage message above for a
+# PROVIDER_UNAVAILABLE abstention misrepresents a transient generation failure as "the KB does
+# not cover this", which reads as a retrieval regression. Give outages their own honest, retriable
+# message so grounding/coverage semantics stay truthful.
+_PROVIDER_UNAVAILABLE_MESSAGE = (
+    "I'm temporarily unable to generate an answer because the language model is unavailable "
+    "right now. This is a service issue, not a gap in the Skills4Future knowledge base — "
+    "please try again in a moment."
+)
+
+# Per-reason user-facing message. Reasons not listed fall back to the KB-coverage message, which
+# is the correct default for the grounding/coverage abstention family (NO_CONTEXT, LOW_GROUNDING,
+# LOW_CONFIDENCE, UNFAITHFUL, OUT_OF_SCOPE).
+_MESSAGE_BY_REASON = {
+    AbstentionReason.PROVIDER_UNAVAILABLE: _PROVIDER_UNAVAILABLE_MESSAGE,
+}
+
 
 class PolicyEngine:
     def is_out_of_scope(self, query: str) -> bool:
@@ -49,7 +66,7 @@ def build_abstention(
     )
     return AnswerResult(
         outcome=outcome,
-        answer=message or _ABSTENTION_MESSAGE,
+        answer=message or _MESSAGE_BY_REASON.get(reason, _ABSTENTION_MESSAGE),
         language=language,
         confidence=confidence,
         citations=[],

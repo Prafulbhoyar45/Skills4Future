@@ -24,23 +24,108 @@ from collections import Counter
 if sys.platform == "win32":
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
+from scripts.kb_benchmark_500 import Q  # single source of truth for the benchmark
 from sqlalchemy import select
 
 from app.infrastructure.persistence.engine import get_sessionmaker
 from app.infrastructure.persistence.models import Chunk, Document
 from app.infrastructure.persistence.models.knowledge import KnowledgeBaseVersion
 
-from scripts.kb_benchmark_500 import Q  # single source of truth for the benchmark
-
 STOP = {
-    "what", "is", "the", "a", "an", "are", "do", "does", "did", "how", "who", "whom", "when",
-    "where", "which", "why", "can", "could", "should", "would", "will", "shall", "i", "me", "my",
-    "we", "our", "you", "your", "they", "them", "their", "it", "its", "of", "in", "on", "at", "to",
-    "for", "from", "by", "with", "and", "or", "but", "if", "then", "than", "that", "this", "these",
-    "those", "be", "been", "being", "was", "were", "am", "have", "has", "had", "get", "got", "any",
-    "all", "some", "there", "here", "about", "after", "before", "during", "into", "out", "up",
-    "down", "more", "most", "much", "many", "need", "want", "tell", "show", "give", "make", "know",
-    "s4f", "skills4future", "programme", "program", "please", "s",
+    "what",
+    "is",
+    "the",
+    "a",
+    "an",
+    "are",
+    "do",
+    "does",
+    "did",
+    "how",
+    "who",
+    "whom",
+    "when",
+    "where",
+    "which",
+    "why",
+    "can",
+    "could",
+    "should",
+    "would",
+    "will",
+    "shall",
+    "i",
+    "me",
+    "my",
+    "we",
+    "our",
+    "you",
+    "your",
+    "they",
+    "them",
+    "their",
+    "it",
+    "its",
+    "of",
+    "in",
+    "on",
+    "at",
+    "to",
+    "for",
+    "from",
+    "by",
+    "with",
+    "and",
+    "or",
+    "but",
+    "if",
+    "then",
+    "than",
+    "that",
+    "this",
+    "these",
+    "those",
+    "be",
+    "been",
+    "being",
+    "was",
+    "were",
+    "am",
+    "have",
+    "has",
+    "had",
+    "get",
+    "got",
+    "any",
+    "all",
+    "some",
+    "there",
+    "here",
+    "about",
+    "after",
+    "before",
+    "during",
+    "into",
+    "out",
+    "up",
+    "down",
+    "more",
+    "most",
+    "much",
+    "many",
+    "need",
+    "want",
+    "tell",
+    "show",
+    "give",
+    "make",
+    "know",
+    "s4f",
+    "skills4future",
+    "programme",
+    "program",
+    "please",
+    "s",
 }
 COVERED, PARTIAL, MISSING = "covered", "partial", "missing"
 
@@ -80,17 +165,25 @@ async def main() -> None:
         present = [t for t in ts if t in corpus]
         corpus_cov = len(present) / len(ts)
         best, best_title = 0.0, ""
-        for ch, ti in zip(chunks, titles):
+        for ch, ti in zip(chunks, titles, strict=False):
             hit = sum(1 for t in ts if t in ch) / len(ts)
             if hit > best:
                 best, best_title = hit, ti
         verdict = COVERED if best >= 0.60 else (PARTIAL if best >= 0.35 else MISSING)
-        results.append({
-            "n": idx, "topic": topic, "difficulty": diff, "question": q,
-            "terms": len(ts), "corpus_coverage": round(corpus_cov, 3),
-            "best_chunk": round(best, 3), "best_source": best_title[:58], "verdict": verdict,
-            "missing_terms": [t for t in ts if t not in corpus][:6],
-        })
+        results.append(
+            {
+                "n": idx,
+                "topic": topic,
+                "difficulty": diff,
+                "question": q,
+                "terms": len(ts),
+                "corpus_coverage": round(corpus_cov, 3),
+                "best_chunk": round(best, 3),
+                "best_source": best_title[:58],
+                "verdict": verdict,
+                "missing_terms": [t for t in ts if t not in corpus][:6],
+            }
+        )
 
     with open("kb_coverage_results.json", "w", encoding="utf-8") as fh:
         json.dump(results, fh, indent=1)
@@ -106,7 +199,9 @@ async def main() -> None:
         if sub:
             cov = sum(1 for r in sub if r["verdict"] == COVERED)
             mis = sum(1 for r in sub if r["verdict"] == MISSING)
-            print(f"  {d:7} n={len(sub):3}  covered={cov:3} ({cov / len(sub) * 100:5.1f}%)  missing={mis:3}")
+            print(
+                f"  {d:7} n={len(sub):3}  covered={cov:3} ({cov / len(sub) * 100:5.1f}%)  missing={mis:3}"
+            )
 
     print("\n=== TOPIC COVERAGE MATRIX (sorted worst-first) ===")
     print(f"  {'topic':22}{'n':>4}{'covered':>9}{'partial':>9}{'missing':>9}{'cov%':>7}")
@@ -130,8 +225,21 @@ async def main() -> None:
         print(f"  {term:22} absent, blocks {cnt} question(s)")
 
     with open("kb_coverage_matrix.json", "w", encoding="utf-8") as fh:
-        json.dump([{"topic": t, "n": ln, "covered": c, "partial": p, "missing": m,
-                    "coverage_pct": round(pct, 1)} for t, ln, c, p, m, pct in matrix], fh, indent=1)
+        json.dump(
+            [
+                {
+                    "topic": t,
+                    "n": ln,
+                    "covered": c,
+                    "partial": p,
+                    "missing": m,
+                    "coverage_pct": round(pct, 1),
+                }
+                for t, ln, c, p, m, pct in matrix
+            ],
+            fh,
+            indent=1,
+        )
     print("\nwrote kb_coverage_results.json + kb_coverage_matrix.json")
 
 

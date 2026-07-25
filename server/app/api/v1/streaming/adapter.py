@@ -61,6 +61,8 @@ async def stream_chat(
             "language": result.language,
             "kb_version": str(result.kb_version_id) if result.kb_version_id else None,
             "prompt_version": result.prompt_version,
+            # Hybrid Chat Mode: lets the UI badge KB vs General-AI answers.
+            "answer_source": result.answer_source.value,
         },
     )
     yield format_event(

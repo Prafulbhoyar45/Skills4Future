@@ -38,6 +38,9 @@ class ChatResponse(BaseModel):
     answer: str
     language: str
     confidence: float
+    # Hybrid Chat Mode: where an ANSWERED response came from. "knowledge_base" answers carry
+    # citations; "general_ai" answers never do. Lets the UI badge the two distinctly.
+    answer_source: str = Field(default="knowledge_base", examples=["knowledge_base", "general_ai"])
     citations: list[CitationSchema] = Field(default_factory=list)
     kb_version_id: uuid.UUID | None = None
     prompt_version: str | None = None

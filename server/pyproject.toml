@@ -34,6 +34,7 @@ dependencies = [
   # --- Phase 2.3: backend framework (AICD / LLD §5) ---
   "starlette==0.47.2",            # pinned: CVE remediation (transitive via fastapi)
   "fastapi==0.116.1",            # API framework (OpenAPI 3.1)
+  "python-multipart==0.0.20",    # multipart/form-data (document upload endpoint)
   "uvicorn[standard]==0.34.0",   # ASGI server
   # --- Phase 2.5: AI runtime (LLD §6, AIEO) ---
   "langgraph==0.3.15",           # orchestration state graph
@@ -56,6 +57,8 @@ ai-providers = [
 # reports a clear error if the extra is missing — the rest of ingestion works without it.
 ingestion-pdf = [
   "pypdf==6.14.2",               # PDF text extraction (no OCR, read-only)
+  "python-docx==1.1.2",          # DOCX text/heading extraction (Document Intelligence)
+  "python-pptx==1.0.2",          # PPTX slide/title extraction (Document Intelligence)
 ]
 # Developer tooling (code quality, testing) — installed in dev/CI.
 dev = [

@@ -23,7 +23,11 @@ RUN pip install --upgrade pip && pip install .
 # ---- Development image (includes dev tooling; used by docker-compose app profile) ----
 FROM base AS development
 COPY pyproject.toml ./
-RUN pip install --upgrade pip && pip install -e ".[dev]"
+# Deployment fix (Verification Sprint): the knowledge bootstrap (scripts/bootstrap_kb.sh,
+# shipped in this image) ingests committed PDFs via the PdfConnector, which requires the
+# 'ingestion-pdf' extra (pypdf). Without it the bootstrap fails immediately with
+# "PdfConnector requires the 'ingestion-pdf' extra". Include it here.
+RUN pip install --upgrade pip && pip install -e ".[dev,ingestion-pdf]"
 COPY . .
 # Non-root
 RUN useradd --create-home --uid 10001 appuser && chown -R appuser /app

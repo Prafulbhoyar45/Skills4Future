@@ -22,7 +22,7 @@ def test_settings_groups_present_and_flags_off() -> None:
     assert s.server.port == 8000
     assert s.security.rate_limit_enabled is False  # placeholder, not enforced
     assert s.observability.metrics_enabled is True
-    assert s.database.embedding_dimension == 1536  # [TBC OI-8]
+    assert s.database.embedding_dimension == 1024  # deployed: self-hosted bge-m3 (was 1536 pre-migration)
     assert s.feature_flags.voice_channel is False
     assert s.is_production is False
 

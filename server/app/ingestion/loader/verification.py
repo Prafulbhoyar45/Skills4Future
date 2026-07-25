@@ -79,11 +79,13 @@ class VerificationLoader:
             r.issues.append(f"{r.orphan_chunks} chunk(s) without an embedding")
         if r.chunks and r.embeddings != r.chunks:
             r.issues.append(f"embedding count {r.embeddings} != chunk count {r.chunks}")
-        # dimension consistency: sample one vector
+        # dimension consistency: sample one vector. ADR-016 stores a row in exactly one of
+        # the per-space columns, so coalesce them — otherwise a Contract v2 (1024) version's
+        # vectors all sit in `vector_1024` and this check silently samples NULL and passes.
         row = (
             (
                 await self._session.execute(
-                    select(Embedding.vector)
+                    select(func.coalesce(Embedding.vector, Embedding.vector_1024))
                     .join(Chunk, Chunk.id == Embedding.chunk_id)
                     .where(Chunk.kb_version_id == kb_version_id)
                     .limit(1)

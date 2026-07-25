@@ -31,7 +31,7 @@ export function Header() {
   const initials = email.slice(0, 2).toUpperCase();
 
   return (
-    <header className="flex h-14 items-center justify-between gap-2 border-b bg-card/60 px-3 backdrop-blur">
+    <header className="flex h-14 items-center justify-between gap-2 border-b bg-card/60 px-3 pt-safe backdrop-blur">
       <div className="flex items-center gap-2">
         <Button variant="ghost" size="icon" onClick={toggleSidebar} aria-label="Toggle sidebar">
           <Menu className="size-4" />

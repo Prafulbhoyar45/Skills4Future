@@ -59,7 +59,7 @@ async def test_store_scopes_to_active_version_when_unpinned() -> None:
 
     store = VectorStore(_FakeSession())  # type: ignore[arg-type]
     flt = RetrievalFilter(role=RoleType.TRAINER, language=None, kb_version_id=None)
-    result = await store.similarity_search([0.0] * 8, flt, top_k=3)
+    result = await store.similarity_search([0.0] * 1536, flt, top_k=3)
     assert result == []
     # the second statement is the ANN query; it must carry the active-version predicate
     rendered = str(captured["statements"][-1])  # type: ignore[index]
@@ -89,5 +89,5 @@ async def test_explicit_version_is_not_overridden() -> None:
 
     store = VectorStore(_FakeSession())  # type: ignore[arg-type]
     flt = RetrievalFilter(role=RoleType.TRAINER, language=None, kb_version_id=pinned)
-    await store.similarity_search([0.0] * 8, flt, top_k=3)
+    await store.similarity_search([0.0] * 1536, flt, top_k=3)
     assert str(pinned) in str(seen[-1]) or "kb_version_id" in str(seen[-1])

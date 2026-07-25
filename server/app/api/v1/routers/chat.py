@@ -36,6 +36,7 @@ def _to_response(outcome: ChatOutcome) -> ChatResponse:
         answer=r.answer,
         language=r.language,
         confidence=r.confidence,
+        answer_source=r.answer_source.value,
         citations=[
             CitationSchema(
                 chunk_id=c.chunk_id,

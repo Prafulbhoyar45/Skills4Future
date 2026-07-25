@@ -21,7 +21,7 @@ function CodeBlock({ children }: { children: React.ReactNode }) {
         type="button"
         onClick={copy}
         aria-label="Copy code"
-        className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/80 px-2 py-1 text-xs text-muted-foreground opacity-0 backdrop-blur transition group-hover:opacity-100 focus-visible:opacity-100"
+        className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/80 px-2 py-1 text-xs text-muted-foreground opacity-100 backdrop-blur transition sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
       >
         {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
         {copied ? "Copied" : "Copy"}

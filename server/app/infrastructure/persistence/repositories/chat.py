@@ -12,6 +12,8 @@ from collections.abc import Sequence
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.infrastructure.persistence.enums import ChannelType
+
 from app.infrastructure.persistence.models import (
     ChatSession,
     Citation,
@@ -34,8 +36,10 @@ class ChatRepository(BaseRepository[ChatSession]):
             stmt = stmt.where(ChatSession.user_id == user_id)
         return (await self._session.execute(stmt)).scalars().first()
 
-    async def create_conversation(self, *, user_id: uuid.UUID, language: str | None) -> ChatSession:
-        conversation = ChatSession(user_id=user_id, language=language)
+    async def create_conversation(
+        self, *, user_id: uuid.UUID, language: str | None, channel: ChannelType = ChannelType.WEB
+    ) -> ChatSession:
+        conversation = ChatSession(user_id=user_id, language=language, channel=channel)
         self._session.add(conversation)
         await self._session.flush()
         return conversation

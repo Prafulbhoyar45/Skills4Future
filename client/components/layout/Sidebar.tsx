@@ -2,8 +2,10 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  BarChart3,
   Database,
   Eraser,
+  GraduationCap,
   Info,
   MessageSquare,
   MoreHorizontal,
@@ -14,6 +16,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import * as React from "react";
 import {
   Button,
@@ -38,7 +41,15 @@ import { useAuthStore, useChatStore, useUiStore, type ChatSession } from "@/stor
 
 export function Sidebar() {
   const open = useUiStore((s) => s.sidebarOpen);
+  const setSidebar = useUiStore((s) => s.setSidebar);
   const router = useRouter();
+  // On mobile the sidebar is an overlay drawer — collapse it after a navigation so the tapped page
+  // is visible. No-op on desktop (inline sidebar stays open).
+  const closeOnMobile = React.useCallback(() => {
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches) {
+      setSidebar(false);
+    }
+  }, [setSidebar]);
 
   const chats = useChatStore((s) => s.chats);
   const activeId = useChatStore((s) => s.activeId);
@@ -66,6 +77,7 @@ export function Sidebar() {
   const newChat = () => {
     createChat();
     router.push("/chat");
+    closeOnMobile();
   };
 
   const doDelete = (chat: ChatSession) => {
@@ -86,12 +98,19 @@ export function Sidebar() {
 
   return (
     <>
+      {/* Mobile-only drawer backdrop; tap to close. Hidden on md+ where the sidebar is inline. */}
+      <button
+        type="button"
+        aria-label="Close navigation"
+        onClick={() => setSidebar(false)}
+        className="fixed inset-0 z-40 bg-background/70 backdrop-blur-sm md:hidden"
+      />
       <motion.nav
         aria-label="Primary"
         initial={{ opacity: 0, x: -8 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.25 }}
-        className="hidden w-72 shrink-0 flex-col border-r bg-card/40 md:flex"
+        transition={{ duration: 0.2 }}
+        className="fixed inset-y-0 left-0 z-50 flex w-[86vw] max-w-xs shrink-0 flex-col border-r bg-card pb-safe pl-safe pt-safe shadow-2xl md:static md:z-auto md:w-72 md:max-w-none md:bg-card/40 md:pb-0 md:pl-0 md:pt-0 md:shadow-none"
       >
         <div className="space-y-3 p-3">
           <BrandLockup className="px-1" />
@@ -143,6 +162,7 @@ export function Sidebar() {
                       onClick={() => {
                         setActive(c.id);
                         router.push("/chat");
+                        closeOnMobile();
                       }}
                       className="flex min-w-0 flex-1 items-center gap-2 text-left"
                     >
@@ -181,7 +201,8 @@ export function Sidebar() {
         </div>
 
         <div className="space-y-2 p-3">
-          <div className="flex items-center gap-2.5 rounded-xl border bg-background/60 px-3 py-2.5">
+          <UserCard />
+          <div className="flex items-center gap-2.5 rounded-xl border bg-background/60 px-3 py-2.5 s4f-elevate-sm">
             <span className="relative flex size-2.5">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-success/60" />
               <span className="relative inline-flex size-2.5 rounded-full bg-success" />
@@ -327,23 +348,56 @@ function RenameDialog({
 function RoleAwareNav() {
   const roles = useAuthStore((s) => s.user?.roles) ?? [];
   const isAdmin = roles.some((r) => String(r).toLowerCase() === "administrator");
+  const setSidebar = useUiStore((s) => s.setSidebar);
+  const closeOnMobile = () => {
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches) {
+      setSidebar(false);
+    }
+  };
+  const cls =
+    "flex items-center gap-2 rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground";
   return (
-    <nav aria-label="Primary" className="flex flex-col gap-1 py-1">
-      <a
-        href="/chat"
-        className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
-      >
+    <nav aria-label="Pages" className="flex flex-col gap-1 py-1">
+      <a href="/chat" className={cls} onClick={closeOnMobile}>
         <MessageSquare className="size-4" /> Chat
       </a>
+      <Link href="/my-learning" className={cls} onClick={closeOnMobile}>
+        <GraduationCap className="size-4" /> My Learning
+      </Link>
       {isAdmin ? (
-        <a
-          href="/admin"
-          className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
-        >
-          <Database className="size-4" /> Administration
-        </a>
+        <>
+          <Link href="/admin" className={cls} onClick={closeOnMobile}>
+            <Database className="size-4" /> Administration
+          </Link>
+          <Link href="/analytics" className={cls} onClick={closeOnMobile}>
+            <BarChart3 className="size-4" /> Analytics
+          </Link>
+        </>
       ) : null}
     </nav>
+  );
+}
+
+/**
+ * User profile card. Shows only what the session token actually carries — the role — plus a
+ * role-derived avatar initial. No name/email is invented (the JWT carries neither).
+ */
+function UserCard() {
+  const user = useAuthStore((s) => s.user);
+  const rawRole = user?.roles?.[0] ? String(user.roles[0]) : "guest";
+  const label = rawRole.charAt(0).toUpperCase() + rawRole.slice(1);
+  const initial = label.charAt(0) || "U";
+  return (
+    <div className="flex items-center gap-2.5 rounded-xl border bg-background/60 px-2.5 py-2 s4f-elevate-sm">
+      <span className="s4f-brand-gradient flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white ring-1 ring-inset ring-white/20">
+        {initial}
+      </span>
+      <div className="min-w-0 flex-1 leading-tight">
+        <div className="truncate text-xs font-semibold">{label}</div>
+        <div className="text-[11px] text-muted-foreground">Active session</div>
+      </div>
+      <span className="size-2 shrink-0 rounded-full bg-success" aria-hidden />
+    </div>
   );
 }
 

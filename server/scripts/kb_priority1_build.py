@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import re
 import shutil
 import sys
 from pathlib import Path
@@ -123,18 +122,43 @@ name**. Every definition restates official programme text already held in this k
 """
 
 
-def write_bundle(root: Path, doc_id: str, title: str, category: str, page_type: str,
-                 canonical: str, markdown: str, manifest: list) -> None:
+def write_bundle(
+    root: Path,
+    doc_id: str,
+    title: str,
+    category: str,
+    page_type: str,
+    canonical: str,
+    markdown: str,
+    manifest: list,
+) -> None:
     d = root / doc_id
     d.mkdir(parents=True, exist_ok=True)
     (d / "content.md").write_text(markdown, encoding="utf-8")
     checksum = hashlib.sha256(markdown.encode("utf-8", "replace")).hexdigest()
-    (d / "metadata.json").write_text(json.dumps({
-        "title": title, "language": "en", "category": category, "page_type": page_type,
-        "connector_version": "3.1.0", "normalized_checksum": checksum,
-    }, ensure_ascii=False, indent=2), encoding="utf-8")
-    manifest.append({"document_id": doc_id, "canonical_url": canonical,
-                     "path": doc_id, "normalized_checksum": checksum})
+    (d / "metadata.json").write_text(
+        json.dumps(
+            {
+                "title": title,
+                "language": "en",
+                "category": category,
+                "page_type": page_type,
+                "connector_version": "3.1.0",
+                "normalized_checksum": checksum,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    manifest.append(
+        {
+            "document_id": doc_id,
+            "canonical_url": canonical,
+            "path": doc_id,
+            "normalized_checksum": checksum,
+        }
+    )
 
 
 def main() -> None:
@@ -149,12 +173,22 @@ def main() -> None:
     i5 = blob(I5_BLOB)
     if not i5.strip():
         raise SystemExit("A1 FAILED: Internship 5 blob not found")
-    write_bundle(conn_dir, "a1-internship5-weekly",
-                 "Shell-Edunet Skills4Future AICTE Internship — Internship 5 — "
-                 "Weekly Milestones & Project Details",
-                 "program", "program", "https://skills4future.in/internship5", i5, manifest)
-    summary["A1"] = {"doc": "Internship 5 — Weekly Milestones & Project Details",
-                     "chars": len(i5), "source": "recovered from archived KB v1"}
+    write_bundle(
+        conn_dir,
+        "a1-internship5-weekly",
+        "Shell-Edunet Skills4Future AICTE Internship — Internship 5 — "
+        "Weekly Milestones & Project Details",
+        "program",
+        "program",
+        "https://skills4future.in/internship5",
+        i5,
+        manifest,
+    )
+    summary["A1"] = {
+        "doc": "Internship 5 — Weekly Milestones & Project Details",
+        "chars": len(i5),
+        "source": "recovered from archived KB v1",
+    }
 
     # ---- A2: ingest /register through the EXISTING website connector ----
     c = WebsiteConnector()
@@ -163,30 +197,68 @@ def main() -> None:
         raise SystemExit("A2 FAILED: /register not reachable")
     extracted = c.extract(raw)
     reg_md = c.clean(c.normalize(extracted))
-    write_bundle(conn_dir, "a2-register", extracted.title or "Register | Skills4Future Program",
-                 "program", "program", "https://skills4future.in/register", reg_md, manifest)
-    summary["A2"] = {"doc": extracted.title, "chars": len(reg_md),
-                     "source": "https://skills4future.in/register (HTTP 200)"}
+    write_bundle(
+        conn_dir,
+        "a2-register",
+        extracted.title or "Register | Skills4Future Program",
+        "program",
+        "program",
+        "https://skills4future.in/register",
+        reg_md,
+        manifest,
+    )
+    summary["A2"] = {
+        "doc": extracted.title,
+        "chars": len(reg_md),
+        "source": "https://skills4future.in/register (HTTP 200)",
+    }
 
     # ---- A3: eligibility matrix ----
-    write_bundle(conn_dir, "a3-eligibility-matrix",
-                 "Skills4Future — Eligibility Matrix (Students, Faculty, Internships)",
-                 "program", "eligibility", "https://skills4future.in/internship",
-                 ELIGIBILITY, manifest)
-    summary["A3"] = {"doc": "Eligibility Matrix", "chars": len(ELIGIBILITY),
-                     "source": "derived from official internship + FDP pages already in the KB"}
+    write_bundle(
+        conn_dir,
+        "a3-eligibility-matrix",
+        "Skills4Future — Eligibility Matrix (Students, Faculty, Internships)",
+        "program",
+        "eligibility",
+        "https://skills4future.in/internship",
+        ELIGIBILITY,
+        manifest,
+    )
+    summary["A3"] = {
+        "doc": "Eligibility Matrix",
+        "chars": len(ELIGIBILITY),
+        "source": "derived from official internship + FDP pages already in the KB",
+    }
 
     # ---- A4: terminology / acronym expansion ----
-    write_bundle(conn_dir, "a4-terminology",
-                 "Skills4Future — Programme Terminology and Acronyms",
-                 "program", "program", "https://skills4future.in/about-program",
-                 TERMINOLOGY, manifest)
-    summary["A4"] = {"doc": "Terminology and Acronyms", "chars": len(TERMINOLOGY),
-                     "source": "derived from official programme text already in the KB"}
+    write_bundle(
+        conn_dir,
+        "a4-terminology",
+        "Skills4Future — Programme Terminology and Acronyms",
+        "program",
+        "program",
+        "https://skills4future.in/about-program",
+        TERMINOLOGY,
+        manifest,
+    )
+    summary["A4"] = {
+        "doc": "Terminology and Acronyms",
+        "chars": len(TERMINOLOGY),
+        "source": "derived from official programme text already in the KB",
+    }
 
-    (conn_dir / "manifests" / "document_manifest.json").write_text(json.dumps(
-        {"connector_id": "website:skills4future.in", "connector_version": "3.1.0",
-         "documents": manifest}, ensure_ascii=False, indent=2), encoding="utf-8")
+    (conn_dir / "manifests" / "document_manifest.json").write_text(
+        json.dumps(
+            {
+                "connector_id": "website:skills4future.in",
+                "connector_version": "3.1.0",
+                "documents": manifest,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
 
     print("Priority-1 additions staged at:", STAGE)
     for k, v in summary.items():

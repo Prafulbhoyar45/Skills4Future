@@ -83,6 +83,39 @@ class AbstentionReason(str, Enum):
     PROVIDER_UNAVAILABLE = "provider_unavailable"
 
 
+class AnswerSource(str, Enum):
+    """Where an ANSWERED response's content came from (Hybrid Chat Mode).
+
+    ``KNOWLEDGE_BASE`` — the grounded RAG pipeline; carries verified citations.
+    ``GENERAL_AI`` — the configured LLM's general knowledge, used ONLY when the KB has no
+    coverage. NEVER carries citations. The distinction is surfaced to the UI so the two are
+    never confused, and so a general answer can never be mistaken for a grounded one.
+    ``UPLOADED_DOCUMENT`` — grounded in a user-uploaded document (Document Intelligence); carries
+    document citations (name/page/section/chunk). A SEPARATE index from the KB — never merged.
+    ``COMBINED`` — grounded in BOTH the KB and an uploaded document; every statement is labelled
+    with which source it came from.
+    """
+
+    KNOWLEDGE_BASE = "knowledge_base"
+    GENERAL_AI = "general_ai"
+    UPLOADED_DOCUMENT = "uploaded_document"
+    COMBINED = "combined"
+
+
+# Coverage-driven abstention reasons — the ONLY reasons that make Hybrid Chat Mode fall
+# back to general AI. Maps exactly to the task's triggers: "no documents OR confidence below
+# threshold OR insufficient grounding". Everything else (UNSAFE injection/moderation,
+# OUT_OF_SCOPE refusal, PROVIDER_UNAVAILABLE outage, UNFAITHFUL hallucination-block) must NOT
+# fall back — a safety refusal answered from general knowledge would defeat the guard.
+FALLBACK_ELIGIBLE_REASONS: frozenset[AbstentionReason] = frozenset(
+    {
+        AbstentionReason.NO_CONTEXT,
+        AbstentionReason.LOW_GROUNDING,
+        AbstentionReason.LOW_CONFIDENCE,
+    }
+)
+
+
 @dataclass(frozen=True)
 class AnswerRequest:
     """Input to the AI orchestrator (AICD §7)."""
@@ -114,6 +147,10 @@ class AnswerResult:
     trace_id: str | None = None
     abstention_reason: AbstentionReason | None = None
     usage: Usage = field(default_factory=Usage)
+    # Hybrid Chat Mode: which knowledge produced an ANSWERED result. Defaults to the KB so
+    # every existing construction site (the graph, tests) keeps its current meaning; only
+    # the general-AI fallback sets GENERAL_AI. Ignored for abstentions.
+    answer_source: AnswerSource = AnswerSource.KNOWLEDGE_BASE
 
     @property
     def is_answered(self) -> bool:
