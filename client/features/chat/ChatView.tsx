@@ -5,11 +5,12 @@ import * as React from "react";
 import { Button } from "@/components/ui";
 import { useChatStream } from "@/hooks";
 import { newCorrelationId } from "@/lib/utils";
-import { useChatStore } from "@/store";
+import { useChatStore, useUiStore } from "@/store";
 import { MessageBubble, type ChatTurn } from "@/features/chat/MessageBubble";
 import { MessageComposer } from "@/features/chat/MessageComposer";
 import { SuggestedFollowups } from "@/features/chat/SuggestedFollowups";
 import { TypingIndicator } from "@/features/chat/TypingIndicator";
+import { VoiceDock } from "@/features/chat/VoiceDock";
 import { WelcomeScreen } from "@/features/chat/WelcomeScreen";
 
 /**
@@ -21,6 +22,7 @@ export function ChatView({ chatId }: { chatId: string }) {
   const { state, send, cancel, reset } = useChatStream();
   const setMessages = useChatStore((s) => s.setMessages);
   const storedMessages = useChatStore((s) => s.chats.find((c) => c.id === chatId)?.messages);
+  const language = useUiStore((s) => s.language);
 
   const [turns, setTurns] = React.useState<ChatTurn[]>([]);
   const [lastQuestion, setLastQuestion] = React.useState<string | null>(null);
@@ -65,6 +67,7 @@ export function ChatView({ chatId }: { chatId: string }) {
           citations: state.citations,
           confidence: state.confidence,
           abstained: state.abstained,
+          answerSource: state.answerSource,
           messageId: state.messageId,
           createdAt: Date.now(),
         },
@@ -80,9 +83,9 @@ export function ChatView({ chatId }: { chatId: string }) {
       if (!t || state.isStreaming) return;
       applyTurns([...turnsRef.current, { id: newCorrelationId(), role: "user", content: t, createdAt: Date.now() }]);
       setLastQuestion(t);
-      send(t, { conversationId: chatId });
+      send(t, { conversationId: chatId, language });
     },
-    [send, chatId, state.isStreaming, applyTurns],
+    [send, chatId, state.isStreaming, applyTurns, language],
   );
 
   const handleRegenerate = React.useCallback(() => {
@@ -95,8 +98,8 @@ export function ChatView({ chatId }: { chatId: string }) {
       }
     }
     applyTurns(copy);
-    send(lastQuestion, { conversationId: chatId });
-  }, [lastQuestion, state.isStreaming, send, chatId, applyTurns]);
+    send(lastQuestion, { conversationId: chatId, language });
+  }, [lastQuestion, state.isStreaming, send, chatId, applyTurns, language]);
 
   // Fallback: if the chat was cleared/renamed elsewhere and messages shrank, resync.
   React.useEffect(() => {
@@ -104,7 +107,6 @@ export function ChatView({ chatId }: { chatId: string }) {
       const active = useChatStore.getState().activeId;
       if (active === chatId && storedMessages.length < turnsRef.current.length) setTurns(storedMessages);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [storedMessages, state.isStreaming, chatId]);
 
   const isEmpty = turns.length === 0 && !state.isStreaming && !state.error;
@@ -162,7 +164,10 @@ export function ChatView({ chatId }: { chatId: string }) {
         )}
       </div>
 
-      <MessageComposer onSend={handleSend} onCancel={cancel} isStreaming={state.isStreaming} />
+      <div className="relative">
+        <VoiceDock onSubmit={handleSend} disabled={state.isStreaming} />
+        <MessageComposer onSend={handleSend} onCancel={cancel} isStreaming={state.isStreaming} />
+      </div>
     </div>
   );
 }

@@ -217,7 +217,7 @@ class GraphNodes:
         update: GraphState = {
             "faithfulness_support": support,
             "_validation_pass": verdict.verdict is ValidationVerdict.PASS,
-        }  # type: ignore[typeddict-unknown-key]
+        }
         if verdict.verdict is not ValidationVerdict.PASS:
             update["abstention_reason"] = AbstentionReason.UNFAITHFUL
         return update
@@ -243,7 +243,7 @@ class GraphNodes:
             not self.d.threshold.should_abstain(confidence)
             and len(state.get("citations", [])) > 0  # citation-required invariant
         )
-        update: GraphState = {"confidence": confidence, "_answerable": answerable}  # type: ignore[typeddict-unknown-key]
+        update: GraphState = {"confidence": confidence, "_answerable": answerable}
         if not answerable:
             update["abstention_reason"] = AbstentionReason.LOW_CONFIDENCE
         return update
@@ -261,7 +261,7 @@ class GraphNodes:
             provider=state.get("provider"),
             trace_id=state.get("trace_id"),
             usage=state.get("usage")
-            or AnswerResult(  # type: ignore[arg-type]
+            or AnswerResult(
                 outcome=AnswerOutcome.ANSWERED, answer="", language="en", confidence=0.0
             ).usage,
         )
@@ -300,10 +300,10 @@ class GraphNodes:
         return "prompt_building" if state.get("grounding_passed") else "abstain"
 
     def route_after_validation(self, state: GraphState) -> str:
-        return "citation_generation" if state.get("_validation_pass") else "abstain"  # type: ignore[return-value]
+        return "citation_generation" if state.get("_validation_pass") else "abstain"
 
     def route_after_confidence(self, state: GraphState) -> str:
-        return "output_answer" if state.get("_answerable") else "abstain"  # type: ignore[return-value]
+        return "output_answer" if state.get("_answerable") else "abstain"
 
     # ---------- helpers ----------
     def _build_context(self, chunks) -> str:  # type: ignore[no-untyped-def]

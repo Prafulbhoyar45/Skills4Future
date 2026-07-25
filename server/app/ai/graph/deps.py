@@ -35,7 +35,7 @@ class GraphConfig:
     max_context_tokens: int
     chat_model: str
     prompt_name: str = "system.grounding"
-    prompt_version: str = "1.1.0"
+    prompt_version: str = "1.2.0"
     # RC3: enforce prompt-injection screening BEFORE retrieval. Configurable so an operator can
     # disable enforcement without a code change (S4F_AI_INJECTION_ENFORCE=false).
     injection_enforcement_enabled: bool = True

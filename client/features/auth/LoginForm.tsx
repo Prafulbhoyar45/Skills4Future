@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { Button, Input, Label, Separator } from "@/components/ui";
+import { Button, Input, Label } from "@/components/ui";
 import { BrandLockup, BrandMark } from "@/components/shared/Brand";
 import { useAuth, useToast } from "@/hooks";
 import { authService } from "@/services/authService";
@@ -18,8 +18,6 @@ const schema = z.object({
   password: z.string().min(1, "Password is required"),
 });
 type Values = z.infer<typeof schema>;
-
-const IS_DEV = process.env.NODE_ENV === "development";
 
 function decode(token: string): SessionUser | null {
   try {
@@ -34,7 +32,6 @@ export function LoginForm() {
   const router = useRouter();
   const { setSession } = useAuth();
   const { toast } = useToast();
-  const [devToken, setDevToken] = React.useState("");
 
   const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { email: "", password: "" } });
 
@@ -50,15 +47,8 @@ export function LoginForm() {
     }
   };
 
-  const useDevToken = () => {
-    const user = decode(devToken.trim());
-    if (!user) { toast({ title: "Invalid token", variant: "destructive" }); return; }
-    setSession(devToken.trim(), user);
-    router.replace("/chat");
-  };
-
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
+    <div className="grid min-h-dvh lg:grid-cols-2">
       {/* Brand panel */}
       <div className="s4f-brand-gradient relative hidden flex-col justify-between overflow-hidden p-10 text-white lg:flex">
         <div className="s4f-surface-grid absolute inset-0 opacity-20" aria-hidden />
@@ -124,23 +114,6 @@ export function LoginForm() {
               Sign in
             </Button>
           </form>
-
-          {IS_DEV ? (
-            <div className="mt-8">
-              <div className="flex items-center gap-3">
-                <Separator className="flex-1" />
-                <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Developer Login</span>
-                <Separator className="flex-1" />
-              </div>
-              <div className="mt-3 space-y-2">
-                <Input id="devtoken" placeholder="Paste a signed JWT" value={devToken} onChange={(e) => setDevToken(e.target.value)} />
-                <Button type="button" variant="outline" className="w-full" onClick={useDevToken} disabled={!devToken.trim()}>
-                  Use token
-                </Button>
-                <p className="text-center text-[11px] text-muted-foreground">Visible in development only.</p>
-              </div>
-            </div>
-          ) : null}
         </motion.div>
       </div>
     </div>

@@ -38,6 +38,16 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             "api_version": settings.api_version,
         },
     )
+    # AI runtime boot validation (operational safeguard). Fatal findings — unknown or
+    # unsupported provider, missing credentials, mock embeddings in production, a runtime
+    # embedding model incompatible with the stored vectors — abort startup, because none
+    # of them self-heal and serving under them produces wrong answers rather than errors.
+    # Quota exhaustion is deliberately NOT fatal: it is transient, and readiness carries
+    # the truth so the service can recover in place instead of crash-looping.
+    from app.core.boot_validation import enforce_boot_validation
+
+    await enforce_boot_validation(verify_capability=settings.ai.verify_providers_on_boot)
+
     try:
         yield
     finally:

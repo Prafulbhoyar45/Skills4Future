@@ -15,6 +15,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ai.contracts import RetrievalFilter, RetrievedChunk
+from app.ai.embeddings.space import vector_column_for
 from app.ai.retrieval.filters import build_conditions
 from app.ai.retrieval.similarity import SimilarityMetric, distance_to_score
 from app.infrastructure.persistence.models import Chunk, ChunkMetadata, Embedding
@@ -30,13 +31,26 @@ class VectorStore:
         self._metric = metric
 
     async def _active_kb_version_id(self):  # type: ignore[no-untyped-def]
-        """Resolve the published KB version (``is_active``)."""
+        """Resolve the published KB version (``is_active``).
+
+        Ordered by ``version_number DESC`` (C-1). The database now permits only one active
+        version per tenant, so this ordering is defence in depth: it guarantees that this
+        resolver and the embedding-space resolver agree on *which* version is active even
+        if the invariant were ever bypassed. Without it the two used ``.first()`` and
+        ``LIMIT 1`` with no ordering and could disagree — letting space validation pass
+        against one version while retrieval read another.
+
+        Retrieval behaviour is unchanged: with a single active version this selects exactly
+        the same row as before.
+        """
         from app.infrastructure.persistence.models.knowledge import KnowledgeBaseVersion
 
         return (
             (
                 await self._session.execute(
-                    select(KnowledgeBaseVersion.id).where(KnowledgeBaseVersion.is_active.is_(True))
+                    select(KnowledgeBaseVersion.id)
+                    .where(KnowledgeBaseVersion.is_active.is_(True))
+                    .order_by(KnowledgeBaseVersion.version_number.desc())
                 )
             )
             .scalars()
@@ -59,7 +73,13 @@ class VectorStore:
             active = await self._active_kb_version_id()
             if active is not None:
                 flt = replace(flt, kb_version_id=active)
-        distance = Embedding.vector.cosine_distance(query_vector).label("distance")
+        # ADR-016: pgvector fixes a width per column, so each embedding space has its own
+        # column and ANN index. Select the column from the QUERY VECTOR's width — the
+        # runtime guard has already established that this width matches the active KB's
+        # recorded space, so this cannot silently search the wrong space. Ranking, the
+        # pre-filter and the operator class are unchanged; only the column differs.
+        column = getattr(Embedding, vector_column_for(len(query_vector)))
+        distance = column.cosine_distance(query_vector).label("distance")
         stmt = (
             select(Chunk, ChunkMetadata, distance)
             .join(Embedding, Embedding.chunk_id == Chunk.id)

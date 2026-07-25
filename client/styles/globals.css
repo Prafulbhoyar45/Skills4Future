@@ -97,6 +97,12 @@
     outline-offset: 2px;
   }
 
+  /* Brand-tinted text selection — consistent across light/dark. */
+  ::selection {
+    background-color: hsl(var(--brand-green) / 0.28);
+    color: hsl(var(--foreground));
+  }
+
   /* Premium, unobtrusive scrollbars. */
   * {
     scrollbar-width: thin;
@@ -144,6 +150,95 @@
   .animate-fade-in {
     animation: s4f-fade-in 0.4s ease both;
   }
+
+  /* ── V2 premium design language (additive; presentation only) ─────────────── */
+
+  /* Soft, layered elevation scale — one shadow vocabulary across the app. */
+  .s4f-elevate-sm {
+    box-shadow:
+      0 1px 2px hsl(var(--foreground) / 0.04),
+      0 1px 3px hsl(var(--foreground) / 0.06);
+  }
+  .s4f-elevate-md {
+    box-shadow:
+      0 2px 8px -2px hsl(var(--foreground) / 0.08),
+      0 8px 24px -8px hsl(var(--foreground) / 0.1);
+  }
+  .s4f-elevate-lg {
+    box-shadow:
+      0 8px 30px -12px hsl(var(--foreground) / 0.18),
+      0 2px 8px -4px hsl(var(--foreground) / 0.1);
+  }
+
+  /* Glassmorphism surface — translucent, blurred, theme-aware. */
+  .s4f-glass {
+    background-color: hsl(var(--card) / 0.72);
+    backdrop-filter: blur(12px) saturate(1.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    border: 1px solid hsl(var(--border) / 0.7);
+  }
+  .s4f-glass-strong {
+    background-color: hsl(var(--card) / 0.85);
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    border: 1px solid hsl(var(--border) / 0.8);
+  }
+
+  /* Focus glow — a soft brand ring for the primary composer/inputs. */
+  .s4f-focus-glow:focus-within {
+    border-color: hsl(var(--ring) / 0.55);
+    box-shadow:
+      0 0 0 4px hsl(var(--brand-green) / 0.12),
+      0 10px 34px -14px hsl(var(--brand-green) / 0.3);
+  }
+
+  /* Animated aurora — a slow, subtle gradient drift for hero backgrounds. */
+  .s4f-aurora {
+    background:
+      radial-gradient(42% 42% at 18% 22%, hsl(var(--brand-green) / 0.16), transparent 70%),
+      radial-gradient(36% 36% at 82% 14%, hsl(var(--brand-blue) / 0.14), transparent 70%),
+      radial-gradient(46% 46% at 62% 82%, hsl(var(--brand-green-strong) / 0.1), transparent 70%);
+    background-size: 200% 200%;
+    animation: s4f-aurora-drift 20s ease-in-out infinite alternate;
+  }
+
+  /* Floating blob — decorative, blurred, gently drifting. Always aria-hidden. */
+  .s4f-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(52px);
+    opacity: 0.5;
+    pointer-events: none;
+    animation: s4f-blob-float 16s ease-in-out infinite alternate;
+  }
+
+  /* Hover lift — consistent card elevation on hover. */
+  .s4f-lift {
+    transition:
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .s4f-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  /* ── Mobile: dynamic viewport height + safe-area insets (notch / home indicator) ──── */
+  /* Dynamic viewport height avoids the mobile URL-bar 100vh jump. */
+  .h-dvh { height: 100dvh; }
+  .min-h-dvh { min-height: 100dvh; }
+  /* Safe-area padding. env() resolves to 0 on devices without insets, so these are no-ops there. */
+  .pt-safe { padding-top: env(safe-area-inset-top); }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .pl-safe { padding-left: env(safe-area-inset-left); }
+  .pr-safe { padding-right: env(safe-area-inset-right); }
+  .px-safe {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  /* Base padding + inset, so content clears the notch/home-indicator without losing its own gap. */
+  .pb-safe-3 { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
+  .pb-safe-4 { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  .pt-safe-2 { padding-top: calc(0.5rem + env(safe-area-inset-top)); }
 }
 
 @keyframes s4f-fade-in-up {
@@ -160,4 +255,13 @@
 }
 @keyframes s4f-shimmer {
   100% { transform: translateX(100%); }
+}
+@keyframes s4f-aurora-drift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+@keyframes s4f-blob-float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(14px, -20px) scale(1.08); }
+  100% { transform: translate(-10px, 14px) scale(0.95); }
 }

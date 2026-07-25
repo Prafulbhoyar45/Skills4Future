@@ -97,12 +97,18 @@ test.describe("chat contract", () => {
     }
   });
 
-  test("out-of-scope questions abstain without fabricating", async ({ request }) => {
+  test("out-of-scope questions never fabricate knowledge-base grounding", async ({ request }) => {
     const token = await login(request, "trainer");
     const res = await ask(request, token, "What is the price of a Tesla Model 3?");
     const body = await res.json();
-    expect(body.outcome).not.toBe("answered");
+    // Shipped behaviour = Hybrid Chat Mode: an out-of-KB question is EITHER abstained, OR answered
+    // by clearly-labelled General AI (answer_source=general_ai). The safety invariant — what this
+    // test guards — is that it is NEVER presented as a knowledge-base answer and NEVER carries
+    // citations it did not ground. (Updated 2026-07-25: the prior assertion predated Hybrid Mode.)
     expect(body.citations).toHaveLength(0);
+    if (body.outcome === "answered") {
+      expect(body.answer_source).toBe("general_ai");
+    }
   });
 });
 

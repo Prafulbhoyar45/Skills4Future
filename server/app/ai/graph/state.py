@@ -50,6 +50,19 @@ class GraphState(TypedDict, total=False):
     kb_version_id: uuid.UUID | None
     abstention_reason: AbstentionReason | None
 
+    # --- routing flags ---
+    # Written by response_validation / confidence_calculation and read by
+    # route_after_validation / route_after_confidence.
+    #
+    # These MUST be declared here. LangGraph coerces the state handed to a callable
+    # annotated ``state: GraphState`` down to this schema, so an undeclared key reads back
+    # as None inside the routes — both of which then take their `abstain` branch
+    # unconditionally, and the graph can never reach `output_answer`. They were previously
+    # written with `# type: ignore[typeddict-unknown-key]`; the type checker was correct
+    # and the suppression hid a defect that made every answer an abstention.
+    _validation_pass: bool
+    _answerable: bool
+
     # --- output ---
     result: AnswerResult
     error: str | None

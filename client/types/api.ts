@@ -14,6 +14,9 @@ export type Role = "student" | "trainer" | "administrator" | "stakeholder" | "su
 
 export type AnswerOutcome = "answered" | "abstained" | "refused";
 
+/** Hybrid Chat Mode: where an answer came from. General-AI answers never carry citations. */
+export type AnswerSource = "knowledge_base" | "general_ai";
+
 /** Canonical error envelope (AICD §12) — unchanged across the platform. */
 export interface ErrorEnvelope {
   code: string;
@@ -45,6 +48,7 @@ export interface ChatResponse {
   answer: string;
   language: string;
   confidence: number;
+  answer_source: AnswerSource;
   citations: Citation[];
   kb_version_id?: string | null;
   prompt_version?: string | null;

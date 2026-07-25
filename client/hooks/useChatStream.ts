@@ -3,7 +3,7 @@
 import * as React from "react";
 import { newCorrelationId } from "@/lib/utils";
 import { streamChat } from "@/services";
-import type { AnswerOutcome, Citation, SSEEvent } from "@/types/api";
+import type { AnswerOutcome, AnswerSource, Citation, SSEEvent } from "@/types/api";
 
 /**
  * Chat streaming hook (AICD §5). Consumes the SSE stream from the API and accumulates the
@@ -18,6 +18,7 @@ export interface ChatStreamState {
   outcome: AnswerOutcome | null;
   abstained: boolean;
   abstentionReason: string | null;
+  answerSource: AnswerSource;
   messageId: string | null;
   error: string | null;
 }
@@ -30,6 +31,7 @@ const INITIAL: ChatStreamState = {
   outcome: null,
   abstained: false,
   abstentionReason: null,
+  answerSource: "knowledge_base",
   messageId: null,
   error: null,
 };
@@ -78,6 +80,10 @@ function reduce(state: ChatStreamState, evt: SSEEvent): ChatStreamState {
     case "token": {
       const { delta } = evt.data as { delta: string };
       return { ...state, answer: state.answer + delta };
+    }
+    case "metadata": {
+      const d = evt.data as { answer_source?: AnswerSource };
+      return { ...state, answerSource: d.answer_source ?? "knowledge_base" };
     }
     case "citations": {
       const { citations } = evt.data as { citations: Citation[] };

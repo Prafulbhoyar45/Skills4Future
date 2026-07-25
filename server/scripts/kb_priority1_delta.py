@@ -21,6 +21,8 @@ from collections import Counter
 if sys.platform == "win32":
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
+from scripts.kb_benchmark_500 import Q
+from scripts.kb_coverage_analysis import COVERED, MISSING, PARTIAL, terms
 from sqlalchemy import select
 
 from app.config import get_settings
@@ -30,9 +32,6 @@ from app.infrastructure.persistence.models.knowledge import KnowledgeBaseVersion
 from app.ingestion.loader.manifest_reader import read_manifest
 from app.knowledge.chunking.base import ChunkingConfig
 from app.knowledge.chunking.strategies import FixedSizeChunkStrategy
-
-from scripts.kb_benchmark_500 import Q
-from scripts.kb_coverage_analysis import COVERED, MISSING, PARTIAL, terms
 
 ACTIONS = {
     "A1": "a1-internship5-weekly",
@@ -103,17 +102,23 @@ async def main() -> None:
     n = len(baseline)
     print(f"\n=== COVERAGE ({n} questions) ===")
     b = dist(baseline)
-    print(f"  baseline      covered={b[COVERED]:3} ({b[COVERED] / n * 100:5.1f}%)  "
-          f"partial={b[PARTIAL]:3}  missing={b[MISSING]:3}")
+    print(
+        f"  baseline      covered={b[COVERED]:3} ({b[COVERED] / n * 100:5.1f}%)  "
+        f"partial={b[PARTIAL]:3}  missing={b[MISSING]:3}"
+    )
     for code in ACTIONS:
         d = dist(variants[code])
-        print(f"  +{code} only     covered={d[COVERED]:3} ({d[COVERED] / n * 100:5.1f}%)  "
-              f"partial={d[PARTIAL]:3}  missing={d[MISSING]:3}   "
-              f"[covered {d[COVERED] - b[COVERED]:+d}]")
+        print(
+            f"  +{code} only     covered={d[COVERED]:3} ({d[COVERED] / n * 100:5.1f}%)  "
+            f"partial={d[PARTIAL]:3}  missing={d[MISSING]:3}   "
+            f"[covered {d[COVERED] - b[COVERED]:+d}]"
+        )
     c = dist(combined)
-    print(f"  ALL ACTIONS   covered={c[COVERED]:3} ({c[COVERED] / n * 100:5.1f}%)  "
-          f"partial={c[PARTIAL]:3}  missing={c[MISSING]:3}   "
-          f"[covered {c[COVERED] - b[COVERED]:+d}]")
+    print(
+        f"  ALL ACTIONS   covered={c[COVERED]:3} ({c[COVERED] / n * 100:5.1f}%)  "
+        f"partial={c[PARTIAL]:3}  missing={c[MISSING]:3}   "
+        f"[covered {c[COVERED] - b[COVERED]:+d}]"
+    )
 
     # ---- per-question transitions (combined) + attribution ----
     changed = []
@@ -125,23 +130,35 @@ async def main() -> None:
         if before == after:
             continue
         credit = [code for code in ACTIONS if variants[code][idx][0] != before]
-        changed.append({"n": idx, "topic": topic, "difficulty": diff, "question": q,
-                        "before": before, "after": after,
-                        "before_score": round(bscore, 3), "after_score": round(ascore, 3),
-                        "attributed_to": credit or ["combined"]})
+        changed.append(
+            {
+                "n": idx,
+                "topic": topic,
+                "difficulty": diff,
+                "question": q,
+                "before": before,
+                "after": after,
+                "before_score": round(bscore, 3),
+                "after_score": round(ascore, 3),
+                "attributed_to": credit or ["combined"],
+            }
+        )
 
     print(f"\n=== QUESTIONS THAT CHANGED STATUS: {len(changed)} ===")
     for r in changed:
-        print(f"  [{r['before']:7} -> {r['after']:7}] ({','.join(r['attributed_to'])}) "
-              f"{r['question'][:62]}")
+        print(
+            f"  [{r['before']:7} -> {r['after']:7}] ({','.join(r['attributed_to'])}) "
+            f"{r['question'][:62]}"
+        )
 
     print("\n=== ATTRIBUTION (questions improved by each action, in isolation) ===")
     for code, doc in ACTIONS.items():
-        imp = [i for i in baseline
-               if variants[code][i][0] != baseline[i][0]]
+        imp = [i for i in baseline if variants[code][i][0] != baseline[i][0]]
         upgraded = sum(1 for i in imp if variants[code][i][0] == COVERED)
-        print(f"  {code} ({doc:24}) improved {len(imp):3} question(s), "
-              f"{upgraded} reaching COVERED")
+        print(
+            f"  {code} ({doc:24}) improved {len(imp):3} question(s), "
+            f"{upgraded} reaching COVERED"
+        )
 
     # topic-level delta
     print("\n=== TOPIC COVERAGE DELTA (only topics that moved) ===")
@@ -158,12 +175,16 @@ async def main() -> None:
             print(f"  {t:22} {pb:5.0f}% -> {pa:5.0f}%   ({pa - pb:+.0f} pts)")
 
     with open("kb_p1_delta.json", "w", encoding="utf-8") as fh:
-        json.dump({
-            "baseline": {k: v for k, v in dist(baseline).items()},
-            "combined": {k: v for k, v in dist(combined).items()},
-            "changed": changed,
-            "chunks_added": {c: len(v) for c, v in added.items()},
-        }, fh, indent=1)
+        json.dump(
+            {
+                "baseline": dict(dist(baseline)),
+                "combined": dict(dist(combined)),
+                "changed": changed,
+                "chunks_added": {c: len(v) for c, v in added.items()},
+            },
+            fh,
+            indent=1,
+        )
     print("\nwrote kb_p1_delta.json")
 
 

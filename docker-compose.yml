@@ -1,13 +1,15 @@
 # ─────────────────────────────────────────────────────────────
-# docker-compose.yml — LOCAL development platform (SIDA §3).
-# Phase 2.1 brings up the DATASTORES needed by later phases (Postgres+pgvector,
-# Redis) so developers have a real local platform. The app services (server/client)
-# are under the "app" profile and are placeholders until their phases add a running
-# process. NO schema/migrations are applied here (that is the Database phase).
+# docker-compose.yml — Skills4Future AI Assistant
 #
-# Usage:
-#   docker compose up -d db cache          # datastores only (default dev)
-#   docker compose --profile app up -d     # + app container shells (later phases)
+# First deployment:
+#   git clone <repo> && cd skills4future-chat-agent
+#   cp .env.example .env          # then populate credentials (D-3)
+#   docker compose --profile app up -d
+#
+# One-time knowledge bootstrap (D-2), for a brand-new database:
+#   docker compose --profile bootstrap run --rm kb-bootstrap
+#
+# Ports are configurable (D-4); see .env.example for overrides.
 # ─────────────────────────────────────────────────────────────
 
 name: skills4future
@@ -15,16 +17,17 @@ name: skills4future
 services:
   db:
     image: pgvector/pgvector:pg16 # PostgreSQL 16 with pgvector (EDD §5)
+    restart: unless-stopped # production resilience: auto-recover on crash / host reboot
     environment:
-      POSTGRES_USER: s4f
-      POSTGRES_PASSWORD: s4f_local_dev # LOCAL non-secret only (SIDA §5); vault in prod
-      POSTGRES_DB: skills4future
+      POSTGRES_USER: ${POSTGRES_USER:-s4f}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-s4f_local_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-skills4future}
     ports:
-      - "5432:5432"
+      - "${DB_PORT:-5432}:5432" # D-4: configurable host port
     volumes:
       - db_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U s4f -d skills4future"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-s4f} -d ${POSTGRES_DB:-skills4future}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -33,9 +36,10 @@ services:
 
   cache:
     image: redis:7-alpine # Redis (EDD §11 cache tier)
+    restart: unless-stopped # production resilience: auto-recover on crash / host reboot
     command: ["redis-server", "--save", "", "--appendonly", "no"]
     ports:
-      - "6379:6379"
+      - "${CACHE_PORT:-6379}:6379" # D-4
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -44,29 +48,140 @@ services:
     networks:
       - s4f_net
 
-  # ---- App service shells (profile: app) — enabled in later phases ----
-  server:
-    profiles: ["app"]
+  # ---- Embedding Space Contract v2 (ADR-016): self-hosted embeddings ----
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped # production resilience: auto-recover on crash / host reboot
+    volumes:
+      - ollama_models:/root/.ollama # models persist; pulled once
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434" # D-4
+    healthcheck:
+      # Healthy only once the embedding model is PULLED — not merely when the daemon
+      # answers. Backend `depends_on: service_healthy` then cannot start against an
+      # Ollama that is unable to embed.
+      test: ["CMD-SHELL", "ollama list | grep -q ${S4F_AI_EMBEDDING_MODEL:-bge-m3} || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 60 # first pull of bge-m3 (~1.2 GB) can take several minutes
+      start_period: 30s
+    networks:
+      - s4f_net
+
+  ollama-init:
+    image: ollama/ollama:latest
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until ollama list >/dev/null 2>&1; do echo "waiting for ollama..."; sleep 2; done
+        ollama pull ${S4F_AI_EMBEDDING_MODEL:-bge-m3}
+        echo "${S4F_AI_EMBEDDING_MODEL:-bge-m3} ready"
+    restart: "no"
+    networks:
+      - s4f_net
+
+  # ---- D-1: schema migration gate ----------------------------------------------
+  # A fresh PostgreSQL volume has zero tables. This service runs Alembic to head and
+  # EXITS. `server` depends on it with `condition: service_completed_successfully`, so
+  # the backend cannot start unless migrations succeeded — a failed migration leaves
+  # this container non-zero and the backend never starts.
+  migrate:
+    profiles: ["app", "bootstrap"]
     build:
       context: ./server
       target: development
     env_file:
-      - ./server/.env.example # local dev only; real secrets via vault (SIDA §5)
+      - ./server/.env
+    environment:
+      S4F_DB_HOST: db
+      S4F_DB_PORT: "5432"
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+    networks:
+      - s4f_net
+
+  # ---- D-2: knowledge bootstrap (opt-in profile) --------------------------------
+  # Rebuilds a knowledge base from COMMITTED SOURCE KNOWLEDGE ONLY
+  # (server/knowledge_sources). No vectors, no dumps and no .knowledge-store are
+  # committed. Runs the existing ingestion pipeline unchanged, so ADR-015 (embedding
+  # space recorded per KB version) and ADR-016 (per-space storage) are preserved.
+  #
+  #   docker compose --profile bootstrap run --rm kb-bootstrap
+  kb-bootstrap:
+    profiles: ["bootstrap"]
+    build:
+      context: ./server
+      target: development
+    env_file:
+      - ./server/.env
+    environment:
+      S4F_DB_HOST: db
+      S4F_DB_PORT: "5432"
+      S4F_AI_EMBEDDING_PROVIDER: ollama
+      S4F_AI_EMBEDDING_MODEL: ${S4F_AI_EMBEDDING_MODEL:-bge-m3}
+      S4F_AI_OLLAMA_BASE_URL: http://ollama:11434
+      S4F_DB_EMBEDDING_DIMENSION: "${S4F_DB_EMBEDDING_DIMENSION:-1024}"
+      # Credential profile: 'development'. Under Contract v2 embeddings are self-hosted
+      # (Ollama, no quota) and the bootstrap never calls generation, so the anti-quota
+      # 'benchmark' profile — which would demand its own cloud keys — is spurious here and
+      # would block a valid deployment. The MASS_EMBEDDING governance guard still runs and
+      # still refuses the 'production' profile; 'development' passes.
+      S4F_AI_CREDENTIAL_PROFILE: development
+    command: ["bash", "/app/scripts/bootstrap_kb.sh"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      ollama:
+        condition: service_healthy
+    restart: "no"
+    networks:
+      - s4f_net
+
+  server:
+    profiles: ["app"]
+    restart: unless-stopped # production resilience: auto-recover on crash / host reboot
+    build:
+      context: ./server
+      target: development
+    ports:
+      - "${SERVER_PORT:-8000}:8000" # D-4
+    environment:
+      S4F_DB_HOST: db
+      S4F_DB_PORT: "5432"
+      S4F_AI_EMBEDDING_PROVIDER: ollama
+      S4F_AI_EMBEDDING_MODEL: ${S4F_AI_EMBEDDING_MODEL:-bge-m3}
+      S4F_AI_OLLAMA_BASE_URL: http://ollama:11434
+      S4F_DB_EMBEDDING_DIMENSION: "${S4F_DB_EMBEDDING_DIMENSION:-1024}"
+      S4F_DB_DISTANCE_METRIC: cosine
+    env_file:
+      - ./server/.env # D-3: operator-supplied credentials; never committed
     depends_on:
       db:
         condition: service_healthy
       cache:
         condition: service_healthy
+      ollama:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully # D-1: no schema, no backend
     networks:
       - s4f_net
 
   client:
     profiles: ["app"]
+    restart: unless-stopped # production resilience: auto-recover on crash / host reboot
     build:
       context: ./client
       target: development
     ports:
-      - "3000:3000"
+      - "${CLIENT_PORT:-3000}:3000" # D-4: was hard-bound; caused a host conflict
     env_file:
       - ./client/.env.example
     depends_on:
@@ -74,8 +189,34 @@ services:
     networks:
       - s4f_net
 
+  # ---- D-5: scheduled backups ---------------------------------------------------
+  # Periodic pg_dump into a named volume with retention. Restore + verification is
+  # scripted in ops/restore.sh (see DISASTER_RECOVERY.md).
+  backup:
+    profiles: ["app", "backup"]
+    image: pgvector/pgvector:pg16 # same major version as db — required by pg_dump
+    volumes:
+      - backups:/backups
+      - ./ops:/ops:ro
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:-s4f}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-s4f_local_dev}
+      PGDATABASE: ${POSTGRES_DB:-skills4future}
+      BACKUP_INTERVAL_SECONDS: "${BACKUP_INTERVAL_SECONDS:-86400}"
+      BACKUP_RETENTION_DAYS: "${BACKUP_RETENTION_DAYS:-14}"
+    entrypoint: ["/bin/sh", "/ops/backup_loop.sh"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - s4f_net
+
 volumes:
   db_data:
+  ollama_models: # embedding model persists here; pulled once by ollama-init
+  backups: # D-5: pg_dump archives with retention
 
 networks:
   s4f_net:

@@ -65,6 +65,16 @@ class KnowledgeLoader:
         return self._sessionmaker
 
     def _embedding_service(self) -> EmbeddingService:
+        # ADR-015 TASK 8: the loader embeds a whole corpus, which is precisely the volume
+        # that exhausted the serving quota on 2026-07-24. Enforced here, at the point the
+        # embedder is constructed, so every caller is covered — not only the scripts that
+        # remembered to ask.
+        from app.ai.embeddings.workload_governance import (
+            BulkWorkload,
+            require_non_production_credentials,
+        )
+
+        require_non_production_credentials(BulkWorkload.MASS_EMBEDDING)
         s = get_settings()
         provider = build_embedding_adapter(ProviderType(s.ai.embedding_provider))
         return EmbeddingService(

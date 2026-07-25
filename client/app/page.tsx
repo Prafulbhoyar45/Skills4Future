@@ -25,13 +25,13 @@ const FEATURES = [
 
 export default function Landing() {
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden">
+    <div className="relative flex min-h-dvh flex-col overflow-hidden px-safe">
       <div className="s4f-hero-glow pointer-events-none absolute inset-0" aria-hidden />
       <div className="s4f-surface-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden />
 
-      <header className="relative z-10 flex items-center justify-between px-6 py-5">
+      <header className="relative z-10 flex items-center justify-between px-6 pt-safe-2 pb-3">
         <BrandLockup />
-        <Button asChild variant="ghost" size="sm">
+        <Button asChild variant="ghost" className="h-11 rounded-xl px-4">
           <Link href="/chat">Sign in</Link>
         </Button>
       </header>
@@ -111,7 +111,7 @@ export default function Landing() {
         </motion.div>
       </main>
 
-      <footer className="relative z-10 px-6 py-6 text-center text-xs text-muted-foreground">
+      <footer className="relative z-10 px-6 pb-safe-4 pt-6 text-center text-xs text-muted-foreground">
         Skills4Future · Edunet Foundation × Shell — Green Skills &amp; AI
       </footer>
     </div>

@@ -45,6 +45,14 @@ class PublicationLoader:
         if verification.chunks == 0 or verification.embeddings == 0:
             raise PublicationBlocked("no chunks/embeddings to publish")
 
+        # ADR-015: stamp the version's embedding space from the vectors actually written,
+        # so the runtime guard can verify runtime-vs-KB compatibility. Derived from the
+        # stored embeddings (not from config) so it cannot disagree with them. Previously
+        # only the custom KB-build script recorded this; the ingestion publish path left the
+        # columns NULL, which made a bootstrapped KB unservable (guard rejects a space-less
+        # version).
+        await self._stamp_embedding_space(kb_version_id)
+
         versions = await self._kb.list_versions()
         archived = 0
         for v in versions:
@@ -67,6 +75,56 @@ class PublicationLoader:
                 },
             )
         )
+
+    async def _stamp_embedding_space(self, kb_version_id: uuid.UUID) -> None:
+        """Record the version's embedding space (ADR-015), derived from its stored vectors."""
+        from datetime import UTC, datetime
+
+        from sqlalchemy import func, select
+
+        from app.ai.embeddings.space import (
+            EmbeddingSpace,
+            runtime_embedding_space,
+        )
+        from app.infrastructure.persistence.models import Chunk, Embedding
+
+        # Dimension comes from the vectors themselves; provider/model/metric/normalization
+        # from the runtime that produced them (they are the process that just embedded).
+        dim = (
+            await self._session.execute(
+                select(
+                    func.coalesce(
+                        func.vector_dims(Embedding.vector),
+                        func.vector_dims(Embedding.vector_1024),
+                    )
+                )
+                .join(Chunk, Chunk.id == Embedding.chunk_id)
+                .where(Chunk.kb_version_id == kb_version_id)
+                .limit(1)
+            )
+        ).scalar_one_or_none()
+        if dim is None:
+            return  # no embeddings — publication is already blocked upstream
+
+        runtime = runtime_embedding_space()
+        space = EmbeddingSpace(
+            provider=runtime.provider,
+            model=runtime.model,
+            dimension=int(dim),
+            metric=runtime.metric,
+            normalization=runtime.normalization,
+        )
+        version = next((v for v in await self._kb.list_versions() if v.id == kb_version_id), None)
+        if version is None:
+            return
+        version.embedding_provider = space.provider
+        version.embedding_model = space.model
+        version.embedding_dimension = space.dimension
+        version.distance_metric = space.metric.value
+        version.normalization = space.normalization.value
+        version.embedding_schema_version = space.schema_version
+        version.embedding_space_id = space.space_id
+        version.embedding_created_at = datetime.now(UTC)
 
 
 __all__ = ["PublicationBlocked", "PublicationLoader"]
