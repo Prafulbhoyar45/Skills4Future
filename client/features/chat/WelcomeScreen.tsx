@@ -85,27 +85,28 @@ export function WelcomeScreen({ onPick }: { onPick: (prompt: string) => void }) 
       </div>
       <motion.header {...rise(0)} className="flex flex-col items-center text-center">
         <div className="relative">
-          <div aria-hidden className="absolute -inset-6 -z-10 rounded-full bg-[hsl(var(--brand-green)/0.18)] blur-2xl" />
-          <BrandMark size={52} />
+          <div aria-hidden className="absolute -inset-8 -z-10 rounded-full bg-[hsl(var(--brand-green)/0.16)] blur-3xl" />
+          <BrandMark size={56} />
         </div>
-        <h1 className="mt-5 text-2xl font-semibold tracking-tight sm:text-4xl">
+        <h1 className="mt-7 text-3xl font-semibold tracking-tight sm:text-5xl">
           Welcome back <span className="inline-block">👋</span>
         </h1>
-        <p className="mt-2 text-lg font-medium sm:text-xl">
-          Your <span className="s4f-gradient-text">Skills4Future AI</span> assistant
-        </p>
-        <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-          Ask anything about the program — grounded in the official knowledge base, with citations.
-          Type below, or use voice.
+        <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
+          Your <span className="s4f-gradient-text font-semibold">Skills4Future AI</span> assistant —
+          ask anything about the program, grounded in the official knowledge base with citations.
         </p>
 
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           <StatPill icon={<Database className="size-3.5" />} label="Knowledge Base" value="grounded + cited" />
-          <StatPill icon={<MessagesSquare className="size-3.5" />} label="Conversations" value={String(conversations)} />
-          <StatPill icon={<Sparkles className="size-3.5" />} label="Answers" value={String(answers)} />
+          {conversations > 0 ? (
+            <StatPill icon={<MessagesSquare className="size-3.5" />} label="Conversations" value={String(conversations)} />
+          ) : null}
+          {answers > 0 ? (
+            <StatPill icon={<Sparkles className="size-3.5" />} label="Answers" value={String(answers)} />
+          ) : null}
         </div>
 
-        <div id="lang-switch" className="mt-4 inline-flex items-center gap-1 rounded-full border bg-card/70 p-1 backdrop-blur">
+        <div id="lang-switch" className="mt-5 inline-flex items-center gap-1 rounded-full border bg-card/70 p-1 backdrop-blur">
           {LANGS.map((l) => (
             <button
               key={l.code}
@@ -132,21 +133,21 @@ export function WelcomeScreen({ onPick }: { onPick: (prompt: string) => void }) 
 
       {mode === "hub" ? (
         <>
-          <motion.div {...rise(1)} className="mt-6 flex flex-wrap items-center justify-center gap-2">
+          <motion.div {...rise(1)} className="mt-9 flex flex-wrap items-center justify-center gap-2.5">
             {STARTER_CHIPS.map((c) => (
               <button
                 key={c}
                 type="button"
                 onClick={() => onPick(c)}
-                className="group inline-flex items-center gap-1.5 rounded-full border bg-card/60 px-3 py-1.5 text-xs font-medium text-foreground/80 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary hover:shadow-sm"
+                className="group inline-flex items-center gap-1.5 rounded-full border bg-card/70 px-3.5 py-2 text-[13px] font-medium text-foreground/80 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:text-brand-green-strong hover:shadow-[0_6px_18px_-8px_hsl(var(--brand-green)/0.4)]"
               >
-                <Quote className="size-3 opacity-50 group-hover:opacity-100" />
+                <Quote className="size-3 opacity-40 transition-opacity group-hover:opacity-100" />
                 {c}
               </button>
             ))}
           </motion.div>
 
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {FEATURES.map((f, i) => (
               <FeatureCard key={f.id} feature={f} onActivate={activate} anim={rise(2 + i)} />
             ))}

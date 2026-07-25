@@ -110,7 +110,7 @@ export function MessageBubble({
         transition={{ duration: 0.25 }}
         className="flex justify-end gap-3"
       >
-        <div dir="auto" className="max-w-[85%] rounded-2xl rounded-tr-md bg-primary px-4 py-2.5 text-[15px] leading-7 text-primary-foreground shadow-sm">
+        <div dir="auto" className="max-w-[78%] rounded-2xl rounded-tr-md border border-[hsl(var(--brand-green)/0.22)] bg-[hsl(var(--brand-green)/0.12)] px-4 py-2.5 text-[15px] leading-7 text-foreground">
           {turn.content}
         </div>
         <Avatar className="size-8 shrink-0">
@@ -129,27 +129,35 @@ export function MessageBubble({
     >
       <BrandMark size={32} className="mt-0.5 shrink-0" />
       <div className="min-w-0 flex-1">
-        <div className="mb-1 flex items-center gap-2">
+        <div className="mb-1.5 flex items-center gap-2">
           <span className="text-sm font-semibold">Skills4Future</span>
           {turn.createdAt ? <span className="text-xs text-muted-foreground">{formatTime(turn.createdAt)}</span> : null}
         </div>
 
-        <Markdown content={turn.content || (streaming ? "" : "")} />
-        {streaming ? (
-          <span className="ml-0.5 inline-block h-4 w-[3px] translate-y-0.5 animate-pulse rounded-full bg-primary align-middle" aria-hidden />
-        ) : null}
+        {/* Assistant answer card — white surface, soft elevation, generous typography. */}
+        <div className="rounded-2xl rounded-tl-md border bg-card px-4 py-3 s4f-elevate-sm">
+          <Markdown content={turn.content || (streaming ? "" : "")} />
+          {streaming ? (
+            <span
+              className="ml-0.5 inline-block h-[1.15em] w-[3px] translate-y-[0.15em] animate-pulse rounded-full bg-primary align-middle"
+              aria-hidden
+            />
+          ) : null}
+
+          {/* Hybrid Chat Mode source badge — only assistant answers, never abstentions. */}
+          {!streaming && !turn.abstained ? (
+            <SourceBadge source={turn.answerSource ?? "knowledge_base"} />
+          ) : null}
+
+          {/* Citations belong to KB answers ONLY. A general-AI answer never carries them,
+              and this guard makes that impossible to violate in the UI. */}
+          {!streaming && turn.answerSource !== "general_ai" && turn.citations && turn.citations.length > 0 ? (
+            <SourcesAccordion citations={turn.citations} />
+          ) : null}
+        </div>
 
         {!streaming ? (
           <>
-            {/* Hybrid Chat Mode source badge — only assistant answers, never abstentions. */}
-            {!turn.abstained ? <SourceBadge source={turn.answerSource ?? "knowledge_base"} /> : null}
-
-            {/* Citations belong to KB answers ONLY. A general-AI answer never carries them,
-                and this guard makes that impossible to violate in the UI. */}
-            {turn.answerSource !== "general_ai" && turn.citations && turn.citations.length > 0 ? (
-              <SourcesAccordion citations={turn.citations} />
-            ) : null}
-
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
               <ConfidenceIndicator confidence={turn.confidence ?? null} abstained={!!turn.abstained} />
               {/* Always reachable on touch (no hover); hover-reveal only where a pointer exists. */}

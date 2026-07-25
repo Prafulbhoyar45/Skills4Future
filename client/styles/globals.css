@@ -5,39 +5,41 @@
 /* Design tokens (shadcn/ui) — light + dark. Theme-aware per HLD §4.
    WCAG AA contrast targeted for text/background pairs. */
 @layer base {
+  /* ── Light theme (DEFAULT) — premium, airy, slate-neutral. White dominates;
+       green (#84CC16) and blue (#2563EB) are accents only, never backgrounds. ── */
   :root {
     --font-sans: ui-sans-serif, system-ui, sans-serif;
     --font-mono: ui-monospace, monospace;
-    --radius: 1rem;                       /* 16px — premium rounded corners */
+    --radius: 0.875rem;                   /* 14px — modern rounded corners */
 
-    /* Skills4Future brand: green #7AC70C · blue #1E4FBF */
-    --brand-green: 85 89% 41%;
-    --brand-green-strong: 88 90% 33%;
-    --brand-blue: 222 73% 43%;
+    /* Accents (used sparingly): green #84CC16 · blue #2563EB */
+    --brand-green: 84 81% 44%;            /* #84CC16 */
+    --brand-green-strong: 84 76% 37%;
+    --brand-blue: 221 83% 53%;            /* #2563EB */
 
-    --background: 0 0% 100%;              /* pure white */
-    --foreground: 155 30% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 155 30% 10%;
+    --background: 210 40% 98%;            /* #F8FAFC — primary background */
+    --foreground: 221 39% 11%;           /* #111827 — primary text */
+    --card: 0 0% 100%;                    /* #FFFFFF — cards dominate */
+    --card-foreground: 221 39% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 155 30% 10%;
-    --primary: 85 89% 41%;               /* Skills4Future green */
-    --primary-foreground: 120 45% 11%;   /* dark text on lime green (AA contrast) */
-    --secondary: 100 30% 96%;
-    --secondary-foreground: 155 30% 12%;
-    --muted: 108 33% 97%;                /* #F8FBF6 secondary background */
-    --muted-foreground: 150 8% 42%;
-    --accent: 100 40% 94%;
-    --accent-foreground: 155 30% 12%;
-    --destructive: 0 72% 45%;
+    --popover-foreground: 221 39% 11%;
+    --primary: 84 81% 44%;               /* #84CC16 green accent */
+    --primary-foreground: 84 90% 10%;    /* deep green-black text on lime (AA) */
+    --secondary: 210 40% 96%;            /* #F1F5F9 — secondary background */
+    --secondary-foreground: 221 39% 11%;
+    --muted: 210 40% 96%;                /* #F1F5F9 */
+    --muted-foreground: 220 9% 46%;      /* #6B7280 — secondary text */
+    --accent: 210 40% 96%;               /* neutral hover surface (keeps it airy) */
+    --accent-foreground: 221 39% 11%;
+    --destructive: 0 84% 60%;            /* #EF4444 */
     --destructive-foreground: 0 0% 100%;
-    --success: 142 65% 33%;
+    --success: 142 71% 45%;              /* #22C55E */
     --success-foreground: 0 0% 100%;
-    --warning: 38 92% 40%;
-    --warning-foreground: 0 0% 100%;
-    --border: 140 16% 88%;
-    --input: 140 16% 88%;
-    --ring: 85 89% 38%;
+    --warning: 38 92% 50%;               /* #F59E0B */
+    --warning-foreground: 221 39% 11%;   /* dark text on amber (AA) */
+    --border: 220 13% 91%;               /* #E5E7EB — subtle borders */
+    --input: 220 13% 91%;
+    --ring: 84 81% 44%;                  /* green focus ring */
   }
 
   :root[data-theme="dark"],
