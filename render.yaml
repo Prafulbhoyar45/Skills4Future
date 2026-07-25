@@ -1,0 +1,74 @@
+# Render Blueprint — Skills4Future FastAPI backend (Docker Web Service).
+# Deploy: Render Dashboard → New → Blueprint → select this repo. Then set the
+# `sync: false` vars (secrets + environment-specific values) in the service's
+# Environment tab. Frontend is on Netlify (see netlify.toml) — not defined here.
+services:
+  - type: web
+    name: skills4future-api
+    runtime: docker            # if your Render account predates this field, use: env: docker
+    region: singapore          # co-located with Neon ap-southeast-1
+    plan: starter              # 512 MB / 0.5 CPU. Do NOT use free (sleeps + boot-time provider probe).
+    branch: master            # repo default branch is 'master' (verified). Rename to 'main' → update this.
+    autoDeploy: true
+    numInstances: 1
+    dockerfilePath: ./server/Dockerfile   # builds the final stage (production)
+    dockerContext: ./server
+    dockerCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT   # overrides the image CMD (hardcoded 8000)
+    healthCheckPath: /api/v1/health/live
+    envVars:
+      # ----- App / environment (non-secret) -----
+      - key: S4F_ENVIRONMENT
+        value: production
+      - key: S4F_AI_CREDENTIAL_PROFILE
+        value: production
+      # ----- Database: Neon pooled (non-secret parts) -----
+      - key: S4F_DB_HOST
+        value: ep-empty-bonus-azjd9r41-pooler.c-3.ap-southeast-1.aws.neon.tech
+      - key: S4F_DB_PORT
+        value: "5432"
+      - key: S4F_DB_NAME
+        value: neondb
+      - key: S4F_DB_USER
+        value: neondb_owner
+      - key: S4F_DB_EMBEDDING_DIMENSION
+        value: "1536"
+      - key: S4F_DB_POOL_PRE_PING
+        value: "true"
+      - key: S4F_DB_POOL_RECYCLE_SECONDS
+        value: "240"
+      - key: PGSSLMODE
+        value: require
+      - key: PGCHANNELBINDING
+        value: require
+      # ----- Embeddings: Gemini (non-secret parts) -----
+      - key: S4F_AI_EMBEDDING_PROVIDER
+        value: gemini
+      - key: S4F_AI_EMBEDDING_MODEL
+        value: gemini-embedding-001
+      # ----- Generation: Groq via grok provider (non-secret parts) -----
+      - key: S4F_AI_LLM_PROVIDER
+        value: grok
+      - key: GROK_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: S4F_AI_CHAT_MODEL
+        value: llama-3.1-8b-instant
+      - key: S4F_AI_GENERATION_CHAIN
+        value: grok:llama-3.1-8b-instant,grok:llama-3.3-70b-versatile,grok:openai/gpt-oss-120b
+      - key: S4F_AI_CIRCUIT_BREAKER_THRESHOLD
+        value: "2"
+      - key: S4F_AI_CIRCUIT_BREAKER_COOLDOWN_SECONDS
+        value: "30"
+      # ----- SECRETS — set in the Render dashboard (never in the blueprint) -----
+      - key: S4F_DB_PASSWORD
+        sync: false
+      - key: S4F_SECURITY_JWT_SECRET
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GROK_API_KEY
+        sync: false
+      # ----- Environment-specific (set in dashboard: your real URLs) -----
+      - key: S4F_SECURITY_CORS_ALLOW_ORIGINS
+        sync: false            # e.g. ["https://your-site.netlify.app"]
+      - key: S4F_SECURITY_TRUSTED_HOSTS
+        sync: false            # e.g. ["skills4future-api.onrender.com"]

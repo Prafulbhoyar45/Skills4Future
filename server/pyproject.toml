@@ -36,11 +36,21 @@ dependencies = [
   "fastapi==0.116.1",            # API framework (OpenAPI 3.1)
   "python-multipart==0.0.20",    # multipart/form-data (document upload endpoint)
   "uvicorn[standard]==0.34.0",   # ASGI server
+  "httpx==0.28.1",               # RUNTIME HTTP client for AI adapters (Ollama /api/embed +
+                                 # Groq/OpenAI-compatible /chat/completions). The deployed
+                                 # providers call HTTP directly (no vendor SDK), so httpx is a
+                                 # runtime dependency — declared here so the production image
+                                 # (which excludes the dev extra) includes it. Also used by the
+                                 # FastAPI TestClient in dev.
   # --- Phase 2.5: AI runtime (LLD §6, AIEO) ---
   "langgraph==0.3.15",           # orchestration state graph
   "langchain-core==0.3.85",      # core message/runnable primitives
   # --- Phase 2.6: API layer (AICD §6/§13) ---
   "pyjwt==2.12.1",               # JWT validation/signing (HS256 now; RS256/OIDC seam)
+  # --- Embeddings migration (Ollama→Gemini): the GeminiEmbeddingAdapter uses the
+  #     google-generativeai SDK (Matryoshka output_dimensionality). Required at runtime
+  #     once the embedding provider is Gemini. Generation stays on Groq (httpx). ---
+  "google-generativeai==0.8.3",  # Gemini embeddings (hosted; removes the self-hosted Ollama dep)
 ]
 
 [project.optional-dependencies]

@@ -17,8 +17,11 @@ WORKDIR /app
 # ---- Builder ----
 FROM base AS builder
 COPY pyproject.toml ./
-# Install runtime deps only (dev extras excluded from the image).
-RUN pip install --upgrade pip && pip install .
+# Install RUNTIME deps + the 'ingestion-pdf' runtime extra (pypdf / python-docx / python-pptx).
+# These power the Document-Intelligence upload feature (PDF/DOCX/PPTX). They are a runtime
+# dependency, NOT dev tooling, so the production image must include them — omitting them makes
+# Ask-PDF crash on non-plaintext uploads. Dev-only tooling ([dev]) is still excluded from prod.
+RUN pip install --upgrade pip && pip install ".[ingestion-pdf]"
 
 # ---- Development image (includes dev tooling; used by docker-compose app profile) ----
 FROM base AS development

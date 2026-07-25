@@ -1,0 +1,76 @@
+# ─────────────────────────────────────────────────────────────
+# Production override — Oracle Cloud Always-Free ARM (Ubuntu 24.04, Ampere A1).
+#
+# Applies production-grade settings ON TOP OF the base docker-compose.yml WITHOUT
+# changing application code:
+#   • server runs the `production` build target (uvicorn, no --reload)
+#   • bounded json-file logging so container logs cannot fill the 200 GB disk
+#   • explicit UTC timezone for consistent log timestamps
+#   • explicit server healthcheck (image already ships one; declared here for ops visibility)
+#
+# The frontend is hosted on Netlify — the `client` service is NOT started on the VM.
+#
+# Usage (see deploy/production-deploy.sh):
+#   docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml \
+#     --profile app up -d --build server backup
+# (naming server+backup starts only the backend stack + their deps: db, cache, ollama,
+#  ollama-init, migrate — never the client.)
+# ─────────────────────────────────────────────────────────────
+
+services:
+  server:
+    build:
+      target: production            # uvicorn app.main:app (no --reload) — production ASGI
+    environment:
+      TZ: UTC
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health/live').status==200 else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 45s
+
+  db:
+    environment:
+      TZ: UTC
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  cache:
+    environment:
+      TZ: UTC
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  ollama:
+    environment:
+      TZ: UTC
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backup:
+    environment:
+      TZ: UTC
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

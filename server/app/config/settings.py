@@ -227,7 +227,10 @@ class AISettings(BaseSettings):
         validation_alias=AliasChoices("S4F_AI_LLM_PROVIDER", "LLM_PROVIDER"),
     )  # gemini | openai | claude | ollama
     embedding_provider: str = Field(
-        default="ollama",
+        # Default = hosted Gemini embeddings (Ollama→Gemini migration): the backend no longer
+        # requires a self-hosted embedding server, so it runs on any small container host.
+        # Override to "ollama"/"openai" via env for a different embedding space (needs a KB rebuild).
+        default="gemini",
         validation_alias=AliasChoices("S4F_AI_EMBEDDING_PROVIDER", "EMBEDDING_PROVIDER"),
     )
     fallback_providers: list[str] = Field(default_factory=lambda: ["ollama"])
@@ -262,7 +265,7 @@ class AISettings(BaseSettings):
         validation_alias=AliasChoices("S4F_AI_DOCUMENT_WORKSPACE_TTL_SECONDS"),
     )
     embedding_model: str = Field(
-        default="nomic-embed-text",
+        default="gemini-embedding-001",
         validation_alias=AliasChoices("S4F_AI_EMBEDDING_MODEL", "EMBEDDING_MODEL"),
     )
     # Provider API keys — SECRETS. Loaded from env/vault only; never logged or committed.
