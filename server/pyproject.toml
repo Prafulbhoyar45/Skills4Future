@@ -73,7 +73,7 @@ ingestion-pdf = [
 # Developer tooling (code quality, testing) — installed in dev/CI.
 dev = [
   "ruff==0.8.4",
-  "mypy==1.13.0",
+  "mypy==2.3.0",
   "pytest==8.3.4",
   "pytest-cov==6.0.0",
   "pytest-asyncio==0.24.0",      # async repository/session tests (Phase 2.2)
