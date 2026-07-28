@@ -4,7 +4,7 @@
 # (SIDA §8); this image supports containerized dev/CI parity.
 # ─────────────────────────────────────────────────────────────
 
-FROM node:20-slim AS base
+FROM node:26-slim AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
