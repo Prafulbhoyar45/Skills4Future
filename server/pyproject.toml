@@ -59,7 +59,7 @@ dependencies = [
 # providers (AIEO §3). Vendor selection is config-driven (NFR-15).
 ai-providers = [
   "google-generativeai==0.8.3",  # Gemini
-  "openai==1.58.1",              # OpenAI
+  "openai==2.49.0",              # OpenAI
   "anthropic==0.42.0",           # Claude
   "ollama==0.4.4",               # Ollama (self-hosted)
 ]
